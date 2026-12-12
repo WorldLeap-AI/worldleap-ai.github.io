@@ -3,71 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WorldLeap — Deployment-First Full-Stack Physical AI</title>
-<meta name="description" content="WorldLeap is a deployment-first, full-stack Physical AI company building across task reasoning (System 2), pre-trained and post-trained manipulation foundation models (System 1), whole-body control and hardware (System 0), and a closed-loop production data flywheel.">
+<title>WorldLeap — Full-Stack Physical AI Built for Production</title>
+<meta name="description" content="WorldLeap builds full-stack Physical AI across task reasoning (System 2), manipulation foundation models (System 1), and whole-body control & hardware (System 0) for 24/7 industrial and logistics operations.">
+<link rel="preload" as="image" href="./assets/hero-robot-dark.jpg">
 <link rel="stylesheet" href="./assets/fonts.css">
 <style>
 :root{
-  --bg:#090b0e;
-  --surface:#0e1217;
-  --surface-2:#131921;
-  --line:#1d2530;
-  --line-bright:#2c3848;
-  --ink:#e8edf2;
-  --sub:#94a1b2;
-  --muted:#5c6878;
+  --bg:#07090d;
+  --surface:#0d1117;
+  --surface-2:#131922;
+  --line:#1c2430;
+  --line-bright:#2c3849;
+  --ink:#f0f4f8;
+  --sub:#9aa7b8;
+  --muted:#5f6c7d;
   --accent:#2ee59d;
-  --accent-dim:rgba(46,229,157,.11);
+  --accent-dim:rgba(46,229,157,.12);
+  --accent-border:rgba(46,229,157,.30);
   --cyan:#7dd3fc;
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --mono:"IBM Plex Mono","JetBrains Mono","SFMono-Regular",Consolas,"PingFang SC",monospace;
 }
 
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body{
   min-height:100dvh;
   display:flex;
   flex-direction:column;
-  background-image:
-    radial-gradient(circle at 50% 0%,rgba(46,229,157,.055),transparent 52%),
-    linear-gradient(to right,rgba(255,255,255,.022) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(255,255,255,.022) 1px,transparent 1px);
-  background-size:100% 100%, 48px 48px, 48px 48px;
 }
 
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:1.5px solid var(--accent);outline-offset:3px}
-.wrap{width:100%;max-width:940px;margin:0 auto;padding-inline:24px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-inline:clamp(20px,3.6vw,44px)}
+.wrap-narrow{width:100%;max-width:1020px;margin:0 auto;padding-inline:clamp(20px,3.6vw,36px)}
 
 /* Language visibility */
 html[data-lang="en"] [data-zh]{display:none !important}
 html[data-lang="zh"] [data-en]{display:none !important}
 
-/* Top bar */
+/* =========================================================
+   FLOATING OVERLAY TOPBAR (Instinct-style hero overlay nav)
+   ========================================================= */
 header{
-  border-bottom:1px solid var(--line);
-  background:rgba(9,11,14,.84);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-  position:sticky;
+  position:fixed;
   top:0;
-  z-index:20;
+  left:0;
+  right:0;
+  z-index:40;
+  border-bottom:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(180deg,rgba(6,8,12,.76) 0%,rgba(6,8,12,.28) 100%);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  transition:background .22s ease,border-color .22s ease;
+}
+header.solid{
+  background:rgba(7,9,13,.90);
+  border-bottom-color:var(--line);
 }
 .topbar{
-  height:58px;
+  height:62px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:16px;
+  gap:14px;
 }
 .brand{
   display:inline-flex;
   align-items:center;
   gap:10px;
-  font:500 14.5px/1 var(--mono);
-  letter-spacing:-.01em;
-  color:var(--ink);
+  font:600 15.5px/1 var(--mono);
+  letter-spacing:-.015em;
+  color:#fff;
 }
 .brand-mark{
   width:15px;
@@ -84,22 +92,18 @@ header{
   inset:3px;
   background:var(--accent);
 }
-.brand-zh{
-  color:var(--muted);
-  font-size:12.5px;
-  padding-left:2px;
-}
 
 .nav-right{
   display:flex;
   align-items:center;
-  gap:6px;
+  gap:8px;
 }
+
 .tabs{
   display:inline-flex;
   align-items:center;
-  background:var(--surface);
-  border:1px solid var(--line);
+  background:rgba(13,17,23,.76);
+  border:1px solid rgba(255,255,255,.13);
   border-radius:6px;
   padding:3px;
   gap:2px;
@@ -118,11 +122,11 @@ header{
   gap:7px;
   transition:color .14s ease,background .14s ease;
 }
-.tab-btn:hover{color:var(--ink)}
+.tab-btn:hover{color:#fff}
 .tab-btn[aria-selected="true"]{
-  background:var(--surface-2);
-  color:var(--ink);
-  box-shadow:inset 0 0 0 1px var(--line-bright);
+  background:rgba(255,255,255,.09);
+  color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
 }
 .tab-idx{color:var(--muted);font-size:11px}
 .tab-btn[aria-selected="true"] .tab-idx{color:var(--accent)}
@@ -134,48 +138,270 @@ header{
 
 .lang-btn{
   appearance:none;
-  border:1px solid var(--line);
-  background:transparent;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(13,17,23,.65);
   color:var(--sub);
   font:500 11.5px/1 var(--mono);
   padding:8px 10px;
   border-radius:6px;
   cursor:pointer;
-  margin-left:6px;
   transition:border-color .14s ease,color .14s ease;
 }
-.lang-btn:hover{border-color:var(--line-bright);color:var(--ink)}
+.lang-btn:hover{border-color:rgba(255,255,255,.32);color:#fff}
 
 /* Views */
 main{flex:1;display:flex;flex-direction:column}
 .view{display:none;flex:1}
-.view.active{display:flex;flex-direction:column;justify-content:center}
+.view.active{display:block}
 
-/* Shared coding elements */
-.sys-tag{
+/* =========================================================
+   VIEW 00: FULL-BLEED 100SVH HERO + COMPACT ARCHITECTURE BAND
+   ========================================================= */
+.hero-stage{
+  position:relative;
+  min-height:100svh;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+  background:#05070a;
+}
+
+/* Full-bleed background media layer */
+.hero-media{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+.hero-media img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:70% center;
+}
+.hero-media::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,rgba(6,8,12,.92) 0%,rgba(6,8,12,.72) 38%,rgba(6,8,12,.14) 68%,rgba(6,8,12,.36) 100%),
+    linear-gradient(180deg,rgba(6,8,12,.45) 0%,transparent 24%,transparent 72%,rgba(7,9,13,.92) 100%);
+}
+
+/* Subtle architectural corner source caption on right */
+.hero-source-note{
+  position:absolute;
+  right:clamp(20px,3.6vw,44px);
+  bottom:108px;
+  z-index:2;
+  font:400 10.5px/1.3 var(--mono);
+  letter-spacing:.05em;
+  color:rgba(235,240,245,.46);
+  background:rgba(7,9,13,.52);
+  border:1px solid rgba(255,255,255,.09);
+  padding:4px 9px;
+  border-radius:4px;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+
+/* Foreground Hero Pitch */
+.hero-content{
+  position:relative;
+  z-index:2;
+  flex:1;
+  display:flex;
+  align-items:center;
+  padding-top:88px;
+  padding-bottom:28px;
+}
+.hero-pitch{
+  max-width:610px;
+  display:grid;
+  gap:18px;
+}
+.eyebrow-tag{
   display:inline-flex;
   align-items:center;
   gap:9px;
+  font:500 11.5px/1.3 var(--mono);
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.eyebrow-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 10px var(--accent);
+  flex:none;
+}
+.hero-h1{
+  margin:0;
+  font:600 clamp(36px,4.9vw,60px)/1.05 var(--sans);
+  letter-spacing:-.038em;
+  color:#fff;
+}
+.hero-sub{
+  margin:0;
+  font:400 clamp(15.5px,1.35vw,18px)/1.62 var(--sans);
+  color:rgba(226,234,243,.80);
+  max-width:560px;
+}
+.hero-sub strong{
+  color:#fff;
+  font-weight:500;
+}
+.hero-sub code{
+  font:400 .84em var(--mono);
+  color:var(--accent);
+  background:rgba(46,229,157,.12);
+  border:1px solid rgba(46,229,157,.26);
+  padding:1px 6px;
+  border-radius:4px;
+  white-space:nowrap;
+}
+
+.hero-ctas{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:11px;
+  padding-top:6px;
+}
+.cta-primary{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:12px 18px;
+  border-radius:5px;
+  background:#f0f4f8;
+  color:#06090d;
+  font:600 12.5px/1 var(--mono);
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  transition:background .16s ease,transform .16s ease;
+}
+.cta-primary .cta-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#059669;
+}
+.cta-primary:hover{
+  background:var(--accent);
+  color:#04110b;
+  transform:translateY(-1px);
+}
+.cta-primary:hover .cta-dot{background:#04110b}
+
+.cta-ghost{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 16px;
+  border-radius:5px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(13,17,23,.52);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  color:#fff;
+  font:500 12.5px/1 var(--mono);
+  transition:border-color .16s ease,color .16s ease,background .16s ease;
+}
+.cta-ghost:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+  background:rgba(13,17,23,.82);
+}
+
+.cta-scroll{
+  font:400 12px/1 var(--mono);
+  color:rgba(226,234,243,.58);
+  padding:8px 6px;
+  transition:color .15s ease;
+}
+.cta-scroll:hover{color:#fff}
+
+/* Bottom-Anchored Instinct-Style Proof Metrics Bar */
+.hero-proof-bar{
+  position:relative;
+  z-index:2;
+  border-top:1px solid rgba(255,255,255,.11);
+  background:rgba(7,9,13,.64);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.proof-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.proof-item{
+  padding:16px 20px;
+  border-left:1px solid rgba(255,255,255,.09);
+  display:grid;
+  gap:3px;
+}
+.proof-item:first-child{
+  border-left:0;
+  padding-left:0;
+}
+.proof-val{
+  font:600 clamp(20px,2.1vw,26px)/1.12 var(--mono);
+  letter-spacing:-.03em;
+  color:#fff;
+  font-variant-numeric:tabular-nums;
+}
+.proof-val.accent{color:var(--accent)}
+.proof-val.cyan{color:var(--cyan)}
+.proof-lbl{
+  font:400 12.5px/1.4 var(--sans);
+  color:rgba(205,216,229,.74);
+}
+
+/* =========================================================
+   BELOW-THE-FOLD COMPACT FULL-STACK MANIFEST BAND (Zero clutter)
+   ========================================================= */
+.stack-band{
+  border-top:1px solid var(--line);
+  background:
+    linear-gradient(to right,rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(255,255,255,.018) 1px,transparent 1px),
+    var(--bg);
+  background-size:48px 48px;
+  padding-block:54px 60px;
+  scroll-margin-top:62px;
+}
+.band-inner{
+  display:grid;
+  gap:22px;
+}
+.band-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px 20px;
+}
+.band-head h2{
+  margin:0;
+  font:600 clamp(20px,2.3vw,25px)/1.25 var(--sans);
+  letter-spacing:-.022em;
+  color:var(--ink);
+}
+.band-head span{
   font:400 12px/1.3 var(--mono);
-  color:var(--sub);
+  color:var(--muted);
   letter-spacing:.04em;
 }
-.cursor{
-  display:inline-block;
-  width:7px;
-  height:13px;
-  background:var(--accent);
-  animation:blink 1.15s steps(1) infinite;
-}
-@keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.cursor{animation:none}}
 
 .code-card{
   background:var(--surface);
   border:1px solid var(--line);
   border-radius:8px;
   overflow:hidden;
-  position:relative;
 }
 .code-bar{
   display:flex;
@@ -183,7 +409,7 @@ main{flex:1;display:flex;flex-direction:column}
   align-items:center;
   justify-content:space-between;
   gap:8px 12px;
-  padding:9px 14px;
+  padding:9px 15px;
   border-bottom:1px solid var(--line);
   background:rgba(255,255,255,.018);
   font:400 11.5px/1.2 var(--mono);
@@ -191,74 +417,17 @@ main{flex:1;display:flex;flex-direction:column}
 }
 .code-bar .file{color:var(--sub)}
 .code-bar .status{color:var(--accent)}
-.code-body{
-  margin:0;
-  padding:16px 18px;
-  font:400 13px/1.75 var(--mono);
-  color:var(--sub);
-  overflow-x:auto;
-}
-.ln{color:#3d4856;user-select:none;display:inline-block;width:2.2em}
-.kw{color:var(--cyan)}
-.fn{color:#e8edf2}
-.cm{color:#5e6c7e}
-.ok{color:var(--accent)}
 
-/* VIEW 00: HOME (Full-Stack Deployment-First Identity) */
-.home-inner{
-  padding-block:38px 34px;
-  display:grid;
-  gap:26px;
-}
-.company-h1{
-  margin:14px 0 0;
-  font:600 clamp(34px,5.2vw,54px)/1.08 var(--sans);
-  letter-spacing:-.038em;
-  color:var(--ink);
-}
-.company-h1 .sub-cn{
-  font-weight:500;
-  font-size:.5em;
-  letter-spacing:-.01em;
-  color:var(--muted);
-  margin-left:12px;
-  vertical-align:middle;
-}
-
-.statement{
-  margin:20px 0 0;
-  max-width:840px;
-  font:400 clamp(18px,2.2vw,23.5px)/1.56 var(--sans);
-  letter-spacing:-.016em;
-  color:var(--sub);
-}
-.statement strong{
-  color:var(--ink);
-  font-weight:500;
-}
-.statement code{
-  font:400 .8em var(--mono);
-  color:var(--accent);
-  background:var(--accent-dim);
-  border:1px solid rgba(46,229,157,.24);
-  padding:1px 6px;
-  border-radius:4px;
-  white-space:nowrap;
-}
-
-/* Concise 4-layer Full-Stack Spec Table inside code-card */
-.stack-rows{
-  display:grid;
-}
+.stack-rows{display:grid}
 .srow{
   display:grid;
-  grid-template-columns:6.8em minmax(0,12.2em) minmax(0,1fr);
+  grid-template-columns:6.8em minmax(0,12.5em) minmax(0,1fr);
   gap:14px;
   align-items:baseline;
-  padding:11px 16px;
+  padding:12px 16px;
   border-top:1px solid var(--line);
   font-size:13.5px;
-  line-height:1.5;
+  line-height:1.52;
 }
 .srow:first-child{border-top:0}
 .srow-id{
@@ -271,55 +440,75 @@ main{flex:1;display:flex;flex-direction:column}
   font:500 13.5px/1.4 var(--mono);
   color:var(--ink);
 }
-.srow-desc{
-  color:var(--sub);
-  font-size:13.5px;
-}
+.srow-desc{color:var(--sub)}
 
-/* Latest research pointer row on Home */
-.release-row{
+/* Compact Dual Bottom Strip */
+.bottom-strip{
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  gap:14px;
+}
+.action-row{
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
   align-items:center;
-  gap:18px;
-  padding:15px 18px;
+  gap:14px;
+  padding:14px 17px;
   border:1px solid var(--line);
-  border-left:2px solid var(--accent);
   border-radius:8px;
-  background:linear-gradient(90deg,rgba(46,229,157,.05),transparent 55%),var(--surface);
+  background:var(--surface);
   cursor:pointer;
   transition:border-color .15s ease;
 }
-.release-row:hover{
-  border-color:var(--line-bright);
-  border-left-color:var(--accent);
+.action-row.res{
+  border-left:2px solid var(--accent);
+  background:linear-gradient(90deg,rgba(46,229,157,.045),transparent 58%),var(--surface);
 }
-.rel-left{display:grid;gap:4px;min-width:0}
-.rel-meta{
-  font:500 11px/1.3 var(--mono);
+.action-row.biz{
+  border-left:2px solid var(--cyan);
+  background:linear-gradient(90deg,rgba(125,211,252,.045),transparent 58%),var(--surface);
+}
+.action-row:hover{border-color:var(--line-bright)}
+.act-left{display:grid;gap:3px;min-width:0}
+.act-meta{
+  font:500 10.5px/1.25 var(--mono);
   letter-spacing:.06em;
   color:var(--accent);
   text-transform:uppercase;
 }
-.rel-title{
-  font:500 15px/1.4 var(--sans);
+.action-row.biz .act-meta{color:var(--cyan)}
+.act-title{
+  font:500 14px/1.38 var(--sans);
   color:var(--ink);
 }
-.rel-cta{
-  font:500 12px/1 var(--mono);
+.act-cta{
+  font:500 11.5px/1 var(--mono);
   color:var(--ink);
   background:var(--surface-2);
   border:1px solid var(--line-bright);
-  padding:9px 13px;
+  padding:8px 12px;
   border-radius:5px;
   white-space:nowrap;
+  transition:border-color .14s ease,color .14s ease;
 }
-.release-row:hover .rel-cta{border-color:var(--accent);color:var(--accent)}
+.action-row.res:hover .act-cta{border-color:var(--accent);color:var(--accent)}
+.action-row.biz:hover .act-cta{border-color:var(--cyan);color:var(--cyan)}
 
-/* VIEW 01: RESEARCH (Preserving the Hero Coding Banner as the Top Visual of Release 01) */
-.view.research-view.active{justify-content:flex-start}
+/* =========================================================
+   VIEW 01: RESEARCH (Preserving Hero Coding Banner of Release 01)
+   ========================================================= */
+.res-wrap{
+  padding-top:96px;
+  padding-bottom:64px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(46,229,157,.055),transparent 52%),
+    linear-gradient(to right,rgba(255,255,255,.02) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(255,255,255,.02) 1px,transparent 1px),
+    var(--bg);
+  background-size:100% 100%, 48px 48px, 48px 48px;
+  min-height:calc(100dvh - 54px);
+}
 .res-inner{
-  padding-block:40px 64px;
   display:grid;
   gap:24px;
 }
@@ -352,8 +541,6 @@ main{flex:1;display:flex;flex-direction:column}
   display:grid;
   gap:20px;
 }
-
-/* Hero Top Visual Banner inside Research Release 01 (preserved from v1 first page!) */
 .res-hero-banner{
   background:
     radial-gradient(circle at 85% 0%,rgba(46,229,157,.09),transparent 55%),
@@ -395,14 +582,22 @@ main{flex:1;display:flex;flex-direction:column}
   font:400 .88em var(--mono);
   color:var(--accent);
   background:var(--accent-dim);
-  border:1px solid rgba(46,229,157,.24);
+  border:1px solid var(--accent-border);
   padding:1px 6px;
   border-radius:4px;
 }
-.res-hero-banner .code-card{
-  background:var(--surface);
-  border-color:var(--line);
+.code-body{
+  margin:0;
+  padding:16px 18px;
+  font:400 13px/1.75 var(--mono);
+  color:var(--sub);
+  overflow-x:auto;
 }
+.ln{color:#3d4856;user-select:none;display:inline-block;width:2.2em}
+.kw{color:var(--cyan)}
+.fn{color:#e8edf2}
+.cm{color:#5e6c7e}
+.ok{color:var(--accent)}
 
 .paper-abs{
   margin:0;
@@ -504,7 +699,8 @@ main{flex:1;display:flex;flex-direction:column}
 /* Footer */
 footer{
   border-top:1px solid var(--line);
-  padding-block:18px;
+  background:var(--bg);
+  padding-block:16px;
   font:400 12px/1.5 var(--mono);
   color:var(--muted);
 }
@@ -515,27 +711,35 @@ footer{
   align-items:center;
   gap:8px 20px;
 }
-.foot-links{display:flex;gap:18px}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px}
 .foot-links a:hover{color:var(--ink)}
 
-@media (max-width:780px){
+@media (max-width:920px){
+  .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proof-item:nth-child(1),.proof-item:nth-child(3){border-left:0;padding-left:0}
+  .proof-item:nth-child(n+3){border-top:1px solid rgba(255,255,255,.09)}
+  .hero-source-note{display:none}
+  .bottom-strip{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .hero-content{padding-top:96px}
+  .hero-media img{object-position:76% center;opacity:.55}
   .srow{grid-template-columns:1fr;gap:3px;padding:12px 14px}
-  .release-row{grid-template-columns:1fr}
-  .rel-cta{justify-self:start}
+  .action-row{grid-template-columns:1fr}
+  .act-cta{justify-self:start}
   .kv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kv:nth-child(3){border-left:0}
   .kv:nth-child(n+3){border-top:1px solid var(--line)}
   .media-row{grid-template-columns:1fr}
   .vid-box.sim{max-width:420px}
-  .home-inner{padding-block:40px 44px}
   .paper{padding:18px 16px 20px}
   .res-hero-banner{padding:16px 14px}
 }
 </style>
 </head>
-<body>
+<body data-view="home">
 
-<header>
+<header id="site-header">
   <div class="wrap topbar">
     <a class="brand" href="#home" data-nav="home">
       <span class="brand-mark" aria-hidden="true"></span>
@@ -559,185 +763,275 @@ footer{
   </div>
 </header>
 
-<main class="wrap">
+<main>
 
-  <!-- TAB 00: HOME (Full-Stack, Deployment-First Robotics Company) -->
+  <!-- =========================================================
+       TAB 00: HOME (Instinct-Style Full-Bleed 100svh Hero + Stack Band)
+       ========================================================= -->
   <section class="view active" id="view-home" role="tabpanel" aria-labelledby="tab-home">
-    <div class="home-inner">
-      <div>
-        <div class="sys-tag">
-          <span>WORLDLEAP // DEPLOYMENT-FIRST FULL-STACK PHYSICAL AI</span>
-          <span class="cursor" aria-hidden="true"></span>
-        </div>
 
-        <h1 class="company-h1">WorldLeap</h1>
-
-        <p class="statement" data-en>
-          We are a <strong>deployment-first, full-stack Physical AI company</strong>—co-designing task reasoning &amp; agents (<code>System 2</code>), pre-trained &amp; post-trained manipulation foundation models (<code>System 1</code>), and whole-body control &amp; hardware (<code>System 0</code>) around a closed-loop production data flywheel, starting with logistics at scale.
-        </p>
-        <p class="statement" data-zh>
-          我们是一家<strong>面向真实部署与数据闭环的全栈通用物理智能（Physical AI）公司</strong>——自研贯通任务推理与智能体（<code>System 2</code>）、操作基础模型预训练与后训练（<code>System 1</code>）、全身运动控制与高可靠机器人本体（<code>System 0</code>），以规模化物流作业为起点同步跑通商业闭环与学习闭环。
-        </p>
+    <div class="hero-stage">
+      <!-- Full-Bleed Dark Studio Hardware Backdrop -->
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-robot-dark.jpg" alt="WorldLeap in-house dual-arm robotic platform design rendering" fetchpriority="high">
       </div>
 
-      <div class="code-card" aria-label="WorldLeap full-stack architecture">
-        <div class="code-bar">
-          <span class="file">worldleap/stack.manifest</span>
-          <span class="status" data-en>● COMMERCIAL_LOOP ⇄ LEARNING_LOOP :: ACTIVE</span>
-          <span class="status" data-zh>● 商业闭环 ⇄ 数据学习闭环 :: 全栈贯通</span>
-        </div>
-        <div class="stack-rows">
-          <div class="srow">
-            <span class="srow-id">SYSTEM 2</span>
-            <span class="srow-name" data-en>Reasoning &amp; RUA</span>
-            <span class="srow-name" data-zh>任务推理与智能体</span>
-            <span class="srow-desc" data-en>Verifiable subgoal planning, corner-case recovery &amp; compiled executable skills</span>
-            <span class="srow-desc" data-zh>可验证子目标拆解、现场长尾异常恢复与可编译技能编排</span>
+      <!-- Subtle architectural caption -->
+      <div class="hero-source-note">
+        <span data-en>IN-HOUSE BIMANUAL PLATFORM · DESIGN RENDERING</span>
+        <span data-zh>自研双臂移动操作平台 · 产品设计渲染图</span>
+      </div>
+
+      <!-- Foreground Hero Typography -->
+      <div class="wrap hero-content">
+        <div class="hero-pitch">
+          <div class="eyebrow-tag">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-en>Full-Stack Physical AI · Built for the Production Floor</span>
+            <span data-zh>面向 7×24 真实产线交付的全栈物理智能</span>
           </div>
-          <div class="srow">
-            <span class="srow-id">SYSTEM 1</span>
-            <span class="srow-name" data-en>Foundation Policy</span>
-            <span class="srow-name" data-zh>操作基础模型</span>
-            <span class="srow-desc" data-en>Action pre-training + SFT / DAgger / RL post-training → async B-spline trajectories</span>
-            <span class="srow-desc" data-zh>面向动作泛化的预训练 + SFT / DAgger / RL 后训练 → 异步流连续 B-spline 轨迹输出</span>
-          </div>
-          <div class="srow">
-            <span class="srow-id">SYSTEM 0</span>
-            <span class="srow-name" data-en>Whole-Body &amp; Robot</span>
-            <span class="srow-name" data-zh>全身控制与本体</span>
-            <span class="srow-desc" data-en>High-rate whole-body trajectory control, unified HAL &amp; 7×24 dual-arm robotics</span>
-            <span class="srow-desc" data-zh>高频全身协调与动力学控制、统一硬件抽象层（HAL）与 7×24 工业级双臂本体</span>
-          </div>
-          <div class="srow">
-            <span class="srow-id loop">FLYWHEEL</span>
-            <span class="srow-name" data-en>Deployment Loop</span>
-            <span class="srow-name" data-zh>部署与数据飞轮</span>
-            <span class="srow-desc" data-en>Production rollouts → failure/takeover data engine → Auto Research fleet updates</span>
-            <span class="srow-desc" data-zh>真实产线交付 → 失败/接管/恢复数据回流 → Auto Research 自动评测与集群迭代</span>
+
+          <h1 class="hero-h1" data-en>Physical AI built for 24/7 operations.</h1>
+          <h1 class="hero-h1" data-zh>为真实产线而生的全栈物理智能。</h1>
+
+          <p class="hero-sub" data-en>
+            <strong>WorldLeap</strong> co-designs task reasoning (<code>System 2</code>), manipulation foundation models (<code>System 1</code>), and whole-body control &amp; hardware (<code>System 0</code>) into drop-in bimanual workstations—starting with high-throughput logistics.
+          </p>
+          <p class="hero-sub" data-zh>
+            <strong>WorldLeap</strong> 全栈自研贯通任务推理与异常恢复（<code>System 2</code>）、操作基础模型（<code>System 1</code>）与全身控制及工业级本体（<code>System 0</code>），打造低改造切入既有产线的双臂智能工位，以规模化物流为起点跑通商业与数据双闭环。
+          </p>
+
+          <div class="hero-ctas">
+            <a class="cta-primary" href="mailto:contact@worldleap.ai?subject=WorldLeap%20Deployment%20%26%20Pilot%20Inquiry">
+              <span class="cta-dot" aria-hidden="true"></span>
+              <span data-en>Deploy / Partner Inquiry</span>
+              <span data-zh>预约产线评估与合作</span>
+            </a>
+            <a class="cta-ghost" href="#research" data-nav="research">
+              <span data-en>Release 01: Leap OS Preview →</span>
+              <span data-zh>首发研究：Leap OS Preview →</span>
+            </a>
+            <a class="cta-scroll" href="#stack" data-scroll="stack">
+              <span data-en>Architecture ↓</span>
+              <span data-zh>全栈架构 ↓</span>
+            </a>
           </div>
         </div>
       </div>
 
-      <a class="release-row" href="#research" data-nav="research">
-        <div class="rel-left">
-          <span class="rel-meta" data-en>Research Release 01 · System 2 / Compiled RUA · Dec 2026</span>
-          <span class="rel-meta" data-zh>研究成果 01 · System 2 / 编译式 RUA · 2026.12</span>
-          <span class="rel-title" data-en>Leap OS Preview: Compiling Robot-Use Agents into Generalizable Code Execution (90.91 #1 on RoboDojo-Sim)</span>
-          <span class="rel-title" data-zh>Leap OS Preview：将 Robot-Use Agent 编译为可泛化的代码执行（RoboDojo-Sim 90.91 分刷新公开纪录）</span>
+      <!-- Bottom-Anchored Proof Metrics Bar (Instinct-style) -->
+      <div class="hero-proof-bar">
+        <div class="wrap proof-grid">
+          <div class="proof-item">
+            <b class="proof-val accent">1,200 / hr</b>
+            <span class="proof-lbl" data-en>Field weighing &amp; scanning baseline (95% pass)</span>
+            <span class="proof-lbl" data-zh>称重量方扫码现场实测基线（95% 成功率）</span>
+          </div>
+          <div class="proof-item">
+            <b class="proof-val">600 / hr</b>
+            <span class="proof-lbl" data-en>Field parcel induction peak (95% pass)</span>
+            <span class="proof-lbl" data-zh>动态分拣供包现场实测峰值（95% 成功率）</span>
+          </div>
+          <div class="proof-item">
+            <b class="proof-val" data-en>Drop-In</b>
+            <b class="proof-val" data-zh>低改造接入</b>
+            <span class="proof-lbl" data-en>Plugs into existing belts, scales &amp; WMS</span>
+            <span class="proof-lbl" data-zh>直接嵌入既有输送线、称重台与 WMS</span>
+          </div>
+          <div class="proof-item">
+            <b class="proof-val cyan">90.91 #1</b>
+            <span class="proof-lbl" data-en>RoboDojo-Sim public leaderboard (0-LLM runtime)</span>
+            <span class="proof-lbl" data-zh>RoboDojo-Sim 公开榜第一（0-LLM 编译执行）</span>
+          </div>
         </div>
-        <span class="rel-cta"><span data-en>Open Research →</span><span data-zh>查看研究 →</span></span>
-      </a>
+      </div>
     </div>
+
+    <!-- Below-the-Fold Compact Full-Stack Manifest Band -->
+    <div class="stack-band" id="stack">
+      <div class="wrap-narrow band-inner">
+        <div class="band-head">
+          <h2 data-en>One Co-Designed Stack from Foundation Models to 24/7 Workcells</h2>
+          <h2 data-zh>从基础模型到 7×24 工业本体：面向交付闭环的全栈自研架构</h2>
+          <span>SYSTEM 2 · SYSTEM 1 · SYSTEM 0 · FLYWHEEL</span>
+        </div>
+
+        <div class="code-card" aria-label="WorldLeap full-stack architecture">
+          <div class="code-bar">
+            <span class="file">worldleap/stack.manifest</span>
+            <span class="status" data-en>● COMMERCIAL_LOOP ⇄ LEARNING_LOOP :: ACTIVE</span>
+            <span class="status" data-zh>● 商业交付闭环 ⇄ 数据学习闭环 :: 全栈协同</span>
+          </div>
+          <div class="stack-rows">
+            <div class="srow">
+              <span class="srow-id">SYSTEM 2</span>
+              <span class="srow-name" data-en>Reasoning &amp; RUA</span>
+              <span class="srow-name" data-zh>任务推理与智能体</span>
+              <span class="srow-desc" data-en>Verifiable subgoals, 0-LLM compiled skills &amp; closed-loop exception recovery (face-down flip, double-pick split)</span>
+              <span class="srow-desc" data-zh>可验证子目标、0-LLM 编译式技能与现场异常自恢复（面单自动翻面、双包分离，支持一人多机值守）</span>
+            </div>
+            <div class="srow">
+              <span class="srow-id">SYSTEM 1</span>
+              <span class="srow-name" data-en>Foundation Policy</span>
+              <span class="srow-name" data-zh>操作基础模型</span>
+              <span class="srow-desc" data-en>Action-centric pre-training + SFT / DAgger / RL post-training → async B-spline motion on standard RGB</span>
+              <span class="srow-desc" data-zh>面向动作迁移的预训练 + SFT / DAgger / RL 后训练 → 纯 RGB 异步连续 B-spline 轨迹，泛化处理软包、纸箱与新 SKU</span>
+            </div>
+            <div class="srow">
+              <span class="srow-id">SYSTEM 0</span>
+              <span class="srow-name" data-en>Whole-Body &amp; Robot</span>
+              <span class="srow-name" data-zh>全身控制与本体</span>
+              <span class="srow-desc" data-en>High-rate whole-body trajectory control, unified HAL &amp; 7×24 bimanual hardware across fixed and mobile cells</span>
+              <span class="srow-desc" data-zh>高频全身协调控制、统一硬件抽象层（HAL）与覆盖固定产线工位到移动货架拣选的 7×24 自研双臂本体</span>
+            </div>
+            <div class="srow">
+              <span class="srow-id loop">FLYWHEEL</span>
+              <span class="srow-name" data-en>Deployment Loop</span>
+              <span class="srow-name" data-zh>部署与数据飞轮</span>
+              <span class="srow-desc" data-en>Production rollouts → failure &amp; takeover data engine → Auto Research evaluation and fleet-wide releases</span>
+              <span class="srow-desc" data-zh>真实产线交付 → 失败与人工接管数据回流 → Auto Research 自动评测与跨仓集群统一升级</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-strip">
+          <a class="action-row res" href="#research" data-nav="research">
+            <div class="act-left">
+              <span class="act-meta" data-en>Research 01 · System 2 / Compiled RUA · Dec 2026</span>
+              <span class="act-meta" data-zh>研究成果 01 · System 2 / 编译式 RUA · 2026.12</span>
+              <span class="act-title" data-en>Leap OS Preview: Compiling Robot-Use Agents into Generalizable Code Execution</span>
+              <span class="act-title" data-zh>Leap OS Preview：将 Robot-Use Agent 编译为可泛化的代码执行</span>
+            </div>
+            <span class="act-cta"><span data-en>Open Research →</span><span data-zh>查看研究 →</span></span>
+          </a>
+
+          <a class="action-row biz" href="mailto:contact@worldleap.ai?subject=WorldLeap%20Deployment%20%26%20Pilot%20Inquiry">
+            <div class="act-left">
+              <span class="act-meta" data-en>Enterprise // Pilot &amp; Rollout</span>
+              <span class="act-meta" data-zh>产线合作 // 现场试点与导入</span>
+              <span class="act-title" data-en>Weighing, induction, relabeling &amp; packing workstation assessment</span>
+              <span class="act-title" data-zh>称重扫码、分拣供包、换标与打包工位现场评估</span>
+            </div>
+            <span class="act-cta">contact@worldleap.ai ↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
   </section>
 
-  <!-- TAB 01: RESEARCH (Featuring the preserved Coding Hero Graphic at the top of Release 01) -->
-  <section class="view research-view" id="view-research" role="tabpanel" aria-labelledby="tab-research" hidden>
-    <div class="res-inner">
-      <div class="res-header">
-        <h2><span data-en>Research // Releases</span><span data-zh>Research // 研究发布</span></h2>
-        <span>1 PUBLISHED ARTIFACT</span>
-      </div>
+  <!-- =========================================================
+       TAB 01: RESEARCH (Preserving Coding Hero Banner of Release 01)
+       ========================================================= -->
+  <section class="view" id="view-research" role="tabpanel" aria-labelledby="tab-research" hidden>
+    <div class="res-wrap">
+      <div class="wrap-narrow res-inner">
+        <div class="res-header">
+          <h2><span data-en>Research // Releases</span><span data-zh>Research // 研究发布</span></h2>
+          <span>1 PUBLISHED ARTIFACT</span>
+        </div>
 
-      <article class="paper">
-        <!-- Preserved v1 Coding Hero Card as the Top Visual / Header Schematic of Release 01 -->
-        <div class="res-hero-banner">
-          <div class="res-hero-top">
-            <span class="paper-date">RELEASE_01 // 2026-12 · SYSTEM 2 / COMPILED RUA</span>
-            <span class="paper-tag">RoboDojo-Sim Verified v1.1 · Physical UR12e</span>
-          </div>
-
-          <div>
-            <h3 class="res-hero-title" data-en>Leap OS Preview: Compiling Robot-Use Agents into Generalizable Code Execution</h3>
-            <h3 class="res-hero-title" data-zh>Leap OS Preview：将 Robot-Use Agent 编译为可泛化的代码执行</h3>
-            <p class="res-hero-sub" data-en>
-              Compiling offline agent reasoning &amp; state-restore debugging into <code>0-LLM</code> millisecond closed-loop execution for real-world industrial throughput.
-            </p>
-            <p class="res-hero-sub" data-zh>
-              将离线智能体推理与仿真状态回滚调试编译为 <code>0-LLM</code> 毫秒级可泛化代码执行，兼顾跨场景泛化与产线高节拍。
-            </p>
-          </div>
-
-          <div class="code-card" aria-label="Leap OS Preview execution model">
-            <div class="code-bar">
-              <span class="file">leap_os/pipeline.py</span>
-              <span class="status">● RUNTIME_LLM_CALLS = 0</span>
+        <article class="paper">
+          <!-- Preserved v1 Coding Hero Card as Top Visual of Release 01 -->
+          <div class="res-hero-banner">
+            <div class="res-hero-top">
+              <span class="paper-date">RELEASE_01 // 2026-12 · SYSTEM 2 / COMPILED RUA</span>
+              <span class="paper-tag">RoboDojo-Sim Verified v1.1 · Physical UR12e</span>
             </div>
-            <pre class="code-body" data-en><code><span class="ln">1</span><span class="cm"># Offline: agent diagnoses traces, rewinds sim states, compiles skills</span>
+
+            <div>
+              <h3 class="res-hero-title" data-en>Leap OS Preview: Compiling Robot-Use Agents into Generalizable Code Execution</h3>
+              <h3 class="res-hero-title" data-zh>Leap OS Preview：将 Robot-Use Agent 编译为可泛化的代码执行</h3>
+              <p class="res-hero-sub" data-en>
+                Compiling offline agent reasoning &amp; state-restore debugging into <code>0-LLM</code> millisecond closed-loop execution for real-world industrial throughput.
+              </p>
+              <p class="res-hero-sub" data-zh>
+                将离线智能体推理与仿真状态回滚调试编译为 <code>0-LLM</code> 毫秒级可泛化代码执行，兼顾跨场景泛化与产线高节拍。
+              </p>
+            </div>
+
+            <div class="code-card" aria-label="Leap OS Preview execution model">
+              <div class="code-bar">
+                <span class="file">leap_os/pipeline.py</span>
+                <span class="status">● RUNTIME_LLM_CALLS = 0</span>
+              </div>
+              <pre class="code-body" data-en><code><span class="ln">1</span><span class="cm"># Offline: agent diagnoses traces, rewinds sim states, compiles skills</span>
 <span class="ln">2</span>policy = <span class="fn">compile_offline</span>(agent=RUA, sim_rollouts=state_restore)
 <span class="ln">3</span>
 <span class="ln">4</span><span class="cm"># Runtime: pure parameterized Python loop on physical hardware</span>
 <span class="ln">5</span><span class="kw">while</span> workcell.active:
 <span class="ln">6</span>    obs = workcell.<span class="fn">read_rgb_and_joints</span>()          <span class="cm"># 3x RGB, no depth camera</span>
 <span class="ln">7</span>    cmd = policy.<span class="fn">step_closed_loop</span>(obs)            <span class="ok"># ms-rate, 0 token cost</span></code></pre>
-            <pre class="code-body" data-zh><code><span class="ln">1</span><span class="cm"># 离线阶段：智能体定位失败轨迹、回滚仿真状态，编译可复用控制程序</span>
+              <pre class="code-body" data-zh><code><span class="ln">1</span><span class="cm"># 离线阶段：智能体定位失败轨迹、回滚仿真状态，编译可复用控制程序</span>
 <span class="ln">2</span>policy = <span class="fn">compile_offline</span>(agent=RUA, sim_rollouts=state_restore)
 <span class="ln">3</span>
 <span class="ln">4</span><span class="cm"># 运行阶段：真机端直接运行参数化 Python 闭环程序（无大模型推理等待）</span>
 <span class="ln">5</span><span class="kw">while</span> workcell.active:
 <span class="ln">6</span>    obs = workcell.<span class="fn">read_rgb_and_joints</span>()          <span class="cm"># 仅普通 RGB，无需深度相机</span>
 <span class="ln">7</span>    cmd = policy.<span class="fn">step_closed_loop</span>(obs)            <span class="ok"># 毫秒级闭环，0 Token 成本</span></code></pre>
-          </div>
-        </div>
-
-        <p class="paper-abs" data-en>
-          Most embodied agents still invoke an LLM or VLM online during execution, trading cycle rate for generalization, while black-box RL overfits simulator contact physics over millions of steps. <b>Leap OS Preview</b> moves the coding agent completely offline: it inspects failure traces, rewinds saved simulator states to test fixes, and compiles frozen open-world vision (SAM 3), active wrist 3D geometry, and closed-loop guards into <b>LLM-free Python programs</b> that rank <b>#1</b> on RoboDojo-Sim and transfer without neural retraining to a physical UR12e cell.
-        </p>
-        <p class="paper-abs" data-zh>
-          当前多数具身智能体在执行任务时仍需在线调用大模型，难以兼顾高节拍与零边际成本；黑盒强化学习（RL）则依赖百万步试错且易过拟合仿真接触参数。<b>Leap OS Preview</b> 将编程智能体完全移至离线编译阶段：通过失败轨迹诊断与仿真状态回滚测试，将冻结开放词汇视觉（SAM 3）、主动腕部三维几何与闭环恢复逻辑编译为<b>运行时零大模型调用的 Python 控制程序</b>，在 RoboDojo-Sim 刷新公开最高分纪录，并零重训直迁 UR12e 真机工位。
-        </p>
-
-        <div class="kv-grid" aria-label="Key benchmark results">
-          <div class="kv">
-            <b class="hi">90.91</b>
-            <span data-en>#1 on RoboDojo-Sim (34 tasks / 46 configs; 91.04 across all 5 suites)</span>
-            <span data-zh>RoboDojo-Sim 公开榜最高分（34 项任务 46 组配置；五套件均分 91.04）</span>
-          </div>
-          <div class="kv">
-            <b>94.0</b>
-            <span data-en>8-task Precision mean with RGB-only vision (vs. 43.26 top public VLA)</span>
-            <span data-zh>8 项精密操作均分（纯普通 RGB 视觉 · 对比最强公开 VLA 43.26）</span>
-          </div>
-          <div class="kv">
-            <b>2.05–3.43h</b>
-            <span data-en>Offline compile &amp; validation wall-clock (vs. 5.0–7.5h for 2M-step RL)</span>
-            <span data-zh>首版程序离线编译与验证耗时（对比 200 万步 RL 需 5.0–7.5h）</span>
-          </div>
-          <div class="kv">
-            <b>0 LLM</b>
-            <span data-en>Runtime model calls; same upper-layer code transfers to UR12e</span>
-            <span data-zh>运行期大模型调用；同一上层代码零重训直迁 UR12e 真机</span>
-          </div>
-        </div>
-
-        <div class="media-row">
-          <figure class="vid-box real" id="real-card">
-            <div class="vid-cap">
-              <span data-en>PHYSICAL UR12E · ZERO-RETRAIN TRANSFER</span>
-              <span data-zh>UR12E 真机工位 · 同一上层代码零重训直迁</span>
-              <i data-en>1× · HOVER TO PLAY</i>
-              <i data-zh>1× · 悬停即播</i>
             </div>
-            <video src="assets/fastener_real.mp4" poster="assets/fastener_real.jpg" muted loop playsinline controls preload="metadata"></video>
-          </figure>
+          </div>
 
-          <figure class="vid-box sim">
-            <div class="vid-cap">
-              <span data-en>BIMANUAL SIM · RGB-ONLY</span>
-              <span data-zh>双臂仿真 · 纯 RGB 闭环</span>
-              <i>ARX X5</i>
+          <p class="paper-abs" data-en>
+            Most embodied agents still invoke an LLM or VLM online during execution, trading cycle rate for generalization, while black-box RL overfits simulator contact physics over millions of steps. <b>Leap OS Preview</b> moves the coding agent completely offline: it inspects failure traces, rewinds saved simulator states to test fixes, and compiles frozen open-world vision (SAM 3), active wrist 3D geometry, and closed-loop guards into <b>LLM-free Python programs</b> that rank <b>#1</b> on RoboDojo-Sim and transfer without neural retraining to a physical UR12e cell.
+          </p>
+          <p class="paper-abs" data-zh>
+            当前多数具身智能体在执行任务时仍需在线调用大模型，难以兼顾高节拍与零边际成本；黑盒强化学习（RL）则依赖百万步试错且易过拟合仿真接触参数。<b>Leap OS Preview</b> 将编程智能体完全移至离线编译阶段：通过失败轨迹诊断与仿真状态回滚测试，将冻结开放词汇视觉（SAM 3）、主动腕部三维几何与闭环恢复逻辑编译为<b>运行时零大模型调用的 Python 控制程序</b>，在 RoboDojo-Sim 刷新公开最高分纪录，并零重训直迁 UR12e 真机工位。
+          </p>
+
+          <div class="kv-grid" aria-label="Key benchmark results">
+            <div class="kv">
+              <b class="hi">90.91</b>
+              <span data-en>#1 on RoboDojo-Sim (34 tasks / 46 configs; 91.04 across all 5 suites)</span>
+              <span data-zh>RoboDojo-Sim 公开榜最高分（34 项任务 46 组配置；五套件均分 91.04）</span>
             </div>
-            <video id="sim-vid" src="assets/put_bottles_v5r_ep26.mp4" poster="assets/put_bottles_v5r_ep26.jpg" muted loop playsinline controls preload="metadata"></video>
-          </figure>
-        </div>
+            <div class="kv">
+              <b>94.0</b>
+              <span data-en>8-task Precision mean with RGB-only vision (vs. 43.26 top public VLA)</span>
+              <span data-zh>8 项精密操作均分（纯普通 RGB 视觉 · 对比最强公开 VLA 43.26）</span>
+            </div>
+            <div class="kv">
+              <b>2.05–3.43h</b>
+              <span data-en>Offline compile &amp; validation wall-clock (vs. 5.0–7.5h for 2M-step RL)</span>
+              <span data-zh>首版程序离线编译与验证耗时（对比 200 万步 RL 需 5.0–7.5h）</span>
+            </div>
+            <div class="kv">
+              <b>0 LLM</b>
+              <span data-en>Runtime model calls; same upper-layer code transfers to UR12e</span>
+              <span data-zh>运行期大模型调用；同一上层代码零重训直迁 UR12e 真机</span>
+            </div>
+          </div>
 
-        <div class="links-row">
-          <a class="btn primary" href="https://worldleap-ai.github.io/Leap-OS-Preview/" target="_blank" rel="noopener" data-en>Read Technical Report (EN) ↗</a>
-          <a class="btn primary" href="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" target="_blank" rel="noopener" data-zh>阅读中文技术报告 ↗</a>
-          <a class="btn" href="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" target="_blank" rel="noopener" data-en>中文报告 (ZH) ↗</a>
-          <a class="btn" href="https://worldleap-ai.github.io/Leap-OS-Preview/" target="_blank" rel="noopener" data-zh>Technical Report (EN) ↗</a>
-          <a class="btn" href="https://github.com/WorldLeap-AI/Leap-OS-Preview" target="_blank" rel="noopener">GitHub Code &amp; Eval Archive ↗</a>
-        </div>
-      </article>
+          <div class="media-row">
+            <figure class="vid-box real" id="real-card">
+              <div class="vid-cap">
+                <span data-en>PHYSICAL UR12E · ZERO-RETRAIN TRANSFER</span>
+                <span data-zh>UR12E 真机工位 · 同一上层代码零重训直迁</span>
+                <i data-en>1× · HOVER TO PLAY</i>
+                <i data-zh>1× · 悬停即播</i>
+              </div>
+              <video src="assets/fastener_real.mp4" poster="assets/fastener_real.jpg" muted loop playsinline controls preload="metadata"></video>
+            </figure>
+
+            <figure class="vid-box sim">
+              <div class="vid-cap">
+                <span data-en>BIMANUAL SIM · RGB-ONLY</span>
+                <span data-zh>双臂仿真 · 纯 RGB 闭环</span>
+                <i>ARX X5</i>
+              </div>
+              <video id="sim-vid" src="assets/put_bottles_v5r_ep26.mp4" poster="assets/put_bottles_v5r_ep26.jpg" muted loop playsinline controls preload="metadata"></video>
+            </figure>
+          </div>
+
+          <div class="links-row">
+            <a class="btn primary" href="https://worldleap-ai.github.io/Leap-OS-Preview/" target="_blank" rel="noopener" data-en>Read Technical Report (EN) ↗</a>
+            <a class="btn primary" href="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" target="_blank" rel="noopener" data-zh>阅读中文技术报告 ↗</a>
+            <a class="btn" href="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" target="_blank" rel="noopener" data-en>中文报告 (ZH) ↗</a>
+            <a class="btn" href="https://worldleap-ai.github.io/Leap-OS-Preview/" target="_blank" rel="noopener" data-zh>Technical Report (EN) ↗</a>
+            <a class="btn" href="https://github.com/WorldLeap-AI/Leap-OS-Preview" target="_blank" rel="noopener">GitHub Code &amp; Eval Archive ↗</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -747,6 +1041,7 @@ footer{
   <div class="wrap foot">
     <span>© 2026 WorldLeap</span>
     <div class="foot-links">
+      <a href="mailto:contact@worldleap.ai">contact@worldleap.ai</a>
       <a href="#research" data-nav="research"><span data-en>Research</span><span data-zh>研究</span></a>
       <a href="https://github.com/WorldLeap-AI/Leap-OS-Preview" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
@@ -756,6 +1051,8 @@ footer{
 <script>
 (() => {
   const html = document.documentElement;
+  const body = document.body;
+  const header = document.getElementById('site-header');
   const tabBtns = document.querySelectorAll('[data-tab]');
   const views = {
     home: document.getElementById('view-home'),
@@ -764,8 +1061,15 @@ footer{
   const simVid = document.getElementById('sim-vid');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function updateHeaderSolid() {
+    const isRes = body.getAttribute('data-view') === 'research';
+    header.classList.toggle('solid', isRes || window.scrollY > 36);
+  }
+  window.addEventListener('scroll', updateHeaderSolid, { passive: true });
+
   function setTab(name, pushHash = true) {
     const key = name === 'research' ? 'research' : 'home';
+    body.setAttribute('data-view', key);
     tabBtns.forEach(btn => {
       const active = btn.dataset.tab === key;
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -775,8 +1079,8 @@ footer{
       el.classList.toggle('active', active);
       el.hidden = !active;
     });
-    if (key === 'research' && simVid && !reduce) {
-      simVid.play().catch(() => {});
+    if (key === 'research') {
+      if (simVid && !reduce) simVid.play().catch(() => {});
     } else if (simVid) {
       simVid.pause();
     }
@@ -785,6 +1089,7 @@ footer{
       if (location.hash !== targetHash) history.replaceState(null, '', targetHash);
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
+    updateHeaderSolid();
   }
 
   tabBtns.forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
@@ -794,41 +1099,46 @@ footer{
       setTab(el.dataset.nav);
     });
   });
+  document.querySelectorAll('[data-scroll]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.getElementById(el.dataset.scroll);
+      if (target) target.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth' });
+    });
+  });
   window.addEventListener('hashchange', () => {
-    setTab(location.hash === '#research' ? 'research' : 'home', false);
+    if (location.hash === '#research') setTab('research', false);
+    else if (location.hash === '#home') setTab('home', false);
   });
 
-  /* Language toggle */
-  const langBtn = document.getElementById('lang-toggle');
-  function setLang(lang) {
-    const l = lang === 'zh' ? 'zh' : 'en';
-    html.dataset.lang = l;
-    html.lang = l === 'zh' ? 'zh-CN' : 'en';
-    langBtn.textContent = l === 'zh' ? 'EN' : '中文';
-  }
-  const params = new URLSearchParams(location.search);
-  setLang(params.get('lang') === 'zh' ? 'zh' : 'en');
-  langBtn.addEventListener('click', () => {
-    setLang(html.dataset.lang === 'en' ? 'zh' : 'en');
-  });
-
-  /* Hover-to-play on physical UR12e video card */
+  // Hover-to-play on physical UR12e card
   const realCard = document.getElementById('real-card');
   if (realCard) {
     const v = realCard.querySelector('video');
-    let manualPause = false;
-    v.addEventListener('pause', () => { if (!v.ended) manualPause = true; });
-    v.addEventListener('play', () => { manualPause = false; });
-    const startPlay = () => {
-      if (v.paused && !manualPause) {
-        if (v.ended) v.currentTime = 0;
-        v.play().catch(() => {});
-      }
-    };
-    realCard.addEventListener('mouseenter', () => { manualPause = false; startPlay(); });
-    realCard.addEventListener('mousemove', startPlay);
+    realCard.addEventListener('mouseenter', () => { if (!reduce && v) v.play().catch(() => {}); });
+    realCard.addEventListener('mouseleave', () => { if (v) v.pause(); });
   }
 
+  // Language toggle (?lang=zh / ?lang=en)
+  const langBtn = document.getElementById('lang-toggle');
+  function setLang(lang) {
+    const next = lang === 'zh' ? 'zh' : 'en';
+    html.setAttribute('data-lang', next);
+    html.setAttribute('lang', next === 'zh' ? 'zh-CN' : 'en');
+    langBtn.textContent = next === 'zh' ? 'EN' : '中文';
+    document.title = next === 'zh'
+      ? 'WorldLeap — 为真实产线而生的全栈物理智能'
+      : 'WorldLeap — Full-Stack Physical AI Built for Production';
+    try { localStorage.setItem('wl_lang', next); } catch (_) {}
+  }
+  langBtn.addEventListener('click', () => {
+    setLang(html.getAttribute('data-lang') === 'zh' ? 'en' : 'zh');
+  });
+
+  const params = new URLSearchParams(location.search);
+  const savedLang = (() => { try { return localStorage.getItem('wl_lang'); } catch (_) { return null; } })();
+  const initLang = params.get('lang') || savedLang || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+  setLang(initLang);
   setTab(location.hash === '#research' ? 'research' : 'home', false);
 })();
 </script>
