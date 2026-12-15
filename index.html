@@ -127,8 +127,6 @@ header.solid{
   color:#fff;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
 }
-.tab-idx{color:var(--muted);font-size:11px}
-.tab-btn[aria-selected="true"] .tab-idx{color:var(--accent)}
 .tab-dot{
   width:6px;height:6px;border-radius:50%;
   background:var(--accent);
@@ -366,12 +364,6 @@ main{flex:1;display:flex;flex-direction:column}
   display:grid;
   gap:8px;
 }
-.ed-idx{
-  font:400 12px/1 var(--mono);
-  color:var(--muted);
-  letter-spacing:.08em;
-}
-.ed-idx i{font-style:normal;color:var(--accent);margin-right:3px}
 .ed-title{
   margin:0;
   font:500 clamp(23px,2.4vw,30px)/1.15 var(--sans);
@@ -968,11 +960,9 @@ footer{
     <div class="nav-right">
       <div class="tabs" role="tablist" aria-label="Primary navigation">
         <button class="tab-btn" type="button" role="tab" id="tab-home" aria-controls="view-home" aria-selected="true" data-tab="home">
-          <span class="tab-idx">00</span>
           <span data-en>Home</span><span data-zh>首页</span>
         </button>
         <button class="tab-btn" type="button" role="tab" id="tab-research" aria-controls="view-research" aria-selected="false" data-tab="research">
-          <span class="tab-idx">01</span>
           <span data-en>Research</span><span data-zh>研究</span>
           <span class="tab-dot" aria-hidden="true"></span>
         </button>
@@ -1062,11 +1052,10 @@ footer{
     <!-- Below-the-Fold Archon-Inspired Editorial Hairline Flow -->
     <div class="editorial-surface">
 
-      <!-- SECTION / 01: ARCHITECTURE (Left Title + Right Stack Manifest) -->
+      <!-- SECTION: ARCHITECTURE (Left Title + Right Stack Manifest) -->
       <section class="ed-sec" id="architecture" aria-labelledby="sec-arch-title">
         <div class="wrap ed-grid">
           <aside class="ed-aside">
-            <span class="ed-idx"><i>/</i>01</span>
             <h2 class="ed-title" id="sec-arch-title">
               <span data-en>Architecture</span>
               <span data-zh>全栈架构</span>
@@ -1124,11 +1113,10 @@ footer{
         </div>
       </section>
 
-      <!-- SECTION / 02: FEATURED RESEARCH CARD (Hover to expand overview, click to open Research tab) -->
+      <!-- SECTION: FEATURED RESEARCH CARD (Hover to expand overview, click to open Research tab) -->
       <section class="ed-sec" id="research-preview" aria-labelledby="sec-res-title">
         <div class="wrap ed-grid">
           <aside class="ed-aside">
-            <span class="ed-idx"><i>/</i>02</span>
             <h2 class="ed-title" id="sec-res-title">
               <span data-en>Research</span>
               <span data-zh>前沿研究</span>
@@ -1202,12 +1190,11 @@ footer{
         </div>
       </section>
 
-      <!-- SECTION / 03: TRUSTED PARTNERSHIPS (Editorial Intro + Dual-Row Reverse Infinite Marquee) -->
+      <!-- SECTION: TRUSTED PARTNERSHIPS (Editorial Intro + Dual-Row Reverse Infinite Marquee) -->
       <section class="ed-sec" id="partnerships" aria-labelledby="sec-part-title">
         <div class="wrap partners-stack">
           <div class="ed-grid">
             <aside class="ed-aside">
-              <span class="ed-idx"><i>/</i>03</span>
               <h2 class="ed-title" id="sec-part-title">
                 <span data-en>Trusted Partnerships</span>
                 <span data-zh>合作伙伴</span>
