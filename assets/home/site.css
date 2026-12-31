@@ -386,8 +386,8 @@ dialog[open]{animation:enter .3s var(--ease)}
 .subpage-wrap .page-hero,.careers-wrap .c-hero{display:grid;grid-template-columns:1.12fr 1fr;align-items:stretch;column-gap:6%;padding-block:clamp(28px,4vw,70px)}
 .page-title-copy,.c-hero-inner{padding-block:26px}
 .page-hero .page-h1,.c-hero .c-h1{font-size:clamp(40px,4.6vw,80px)}
-.page-art{width:100%;height:100%;aspect-ratio:1.12;object-fit:cover;object-position:50% 44%;border-radius:18px}
-#view-technology .page-art,#view-careers .page-art{object-fit:contain;background:#f8f9fb;object-position:50% 0}
+.page-art{width:100%;height:100%;aspect-ratio:1.12;object-fit:cover;object-position:50% 44%;border-radius:18px;border:1px solid rgba(16,25,35,.06)}
+#view-technology .page-art,#view-careers .page-art{object-fit:contain;background:#f5f7fa;object-position:50% 0}
 .c-hero-inner{grid-row:1;grid-column:1}
 .c-hero .page-art{grid-row:1;grid-column:2}
 .c-role-row .c-role-right{flex-shrink:0}

@@ -13,24 +13,26 @@
 <style>
 :root{
   color-scheme:light;
-  --bg:#fbfbf8;
-  --surface:#f2f2ec;
-  --surface-2:#e7e7df;
+  --bg:#fcfcfa;
+  --surface:#f2f4f7;
+  --surface-2:#e7ebf0;
   --card:#ffffff;
-  --cinema:#0b0c0f;
-  --cinema-2:#14161b;
-  --ink:#131417;
-  --sub:rgba(19,20,23,.64);
-  --muted:rgba(19,20,23,.44);
-  --line:rgba(19,20,23,.10);
-  --line-strong:rgba(19,20,23,.20);
+  --cinema:#0e1d32;
+  --cinema-2:#162944;
+  --ink:#101923;
+  --sub:#465564;
+  --muted:#667382;
+  --line:rgba(16,25,35,.10);
+  --line-strong:rgba(16,25,35,.20);
   --signal:#e04819;
-  --green-bg:#dff1df;
-  --green-ink:#0b6825;
-  --green-line:rgba(11,104,37,.20);
-  --sand-bg:#f4efe2;
-  --sand-ink:#6b4f1d;
-  --sand-line:rgba(107,79,29,.18);
+  --accent:#105af2;
+  --accent-ink:#1554c5;
+  --green-bg:#eaf1fe;
+  --green-ink:#1554c5;
+  --green-line:rgba(21,84,197,.18);
+  --sand-bg:#eef2f6;
+  --sand-ink:#3c4d60;
+  --sand-line:rgba(60,77,96,.16);
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
   --serif:"Baskervville","Iowan Old Style",Georgia,"Songti SC",serif;
   --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
@@ -83,31 +85,33 @@ main{flex:1;display:flex;flex-direction:column}
 .pill-btn{
   display:inline-flex;
   align-items:center;
+  justify-content:center;
   gap:7px;
-  padding:10.5px 19px;
+  min-height:44px;
+  padding:0 22px;
   border-radius:999px;
   border:1px solid var(--line-strong);
   background:transparent;
   color:var(--ink);
-  font:500 13.5px/1 var(--sans);
+  font:500 14px/1 var(--sans);
   letter-spacing:-.01em;
   cursor:pointer;
   white-space:nowrap;
   transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease);
 }
 .pill-btn:hover{
-  background:var(--ink);
-  border-color:var(--ink);
+  background:var(--cinema);
+  border-color:var(--cinema);
   color:#fff;
 }
 .pill-btn.solid{
-  background:var(--ink);
-  border-color:var(--ink);
+  background:var(--cinema);
+  border-color:var(--cinema);
   color:#fff;
 }
 .pill-btn.solid:hover{
-  background:#2a2c32;
-  border-color:#2a2c32;
+  background:#1c3b63;
+  border-color:#1c3b63;
   transform:translateY(-1px);
 }
 .pill-btn.white{
@@ -319,62 +323,69 @@ html[data-lang="zh"] .page-h1{
 }
 .sol-specs{
   background:var(--surface);
-  border-radius:14px;
-  padding:16px 18px;
+  border:1px solid rgba(16,25,35,.07);
+  border-radius:16px;
+  padding:18px 22px;
   display:grid;
-  gap:11px;
+  gap:12px;
 }
 .spec-row{
   display:flex;
   justify-content:space-between;
   align-items:baseline;
   gap:14px;
-  padding-top:10px;
-  border-top:1px solid rgba(19,20,23,.07);
-  font-size:13.5px;
+  padding-top:11px;
+  border-top:1px solid rgba(16,25,35,.08);
+  font-size:14px;
 }
 .spec-row:first-child{padding-top:0;border-top:0}
 .spec-k{
-  font:450 12px/1.3 var(--sans);
+  font:450 13px/1.35 var(--sans);
   color:var(--muted);
   white-space:nowrap;
 }
 .spec-v{
-  font:500 13.5px/1.4 var(--sans);
+  font:500 14px/1.45 var(--sans);
   color:var(--ink);
   text-align:right;
 }
 .spec-v.hi{
-  color:var(--green-ink);
+  color:var(--accent-ink);
   font-variant-numeric:tabular-nums;
 }
 
 .rec-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
+  gap:18px;
 }
 .rec-card{
-  background:var(--surface);
+  background:var(--card);
+  border:1px solid var(--line);
   border-radius:16px;
-  padding:22px 24px;
+  padding:24px 26px;
   display:grid;
   gap:10px;
   align-content:start;
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease);
+}
+.rec-card:hover{
+  border-color:rgba(21,84,197,.26);
+  box-shadow:0 8px 24px rgba(16,25,35,.04);
 }
 .rec-badge{
-  font:500 12px/1.2 var(--sans);
-  color:var(--muted);
+  font:500 12.5px/1.3 var(--sans);
+  color:var(--accent-ink);
 }
 .rec-card h3{
   margin:0;
-  font:500 17px/1.3 var(--sans);
+  font:550 18px/1.32 var(--sans);
   letter-spacing:-.02em;
   color:var(--ink);
 }
 .rec-card p{
   margin:0;
-  font:400 14px/1.6 var(--sans);
+  font:400 14.5px/1.68 var(--sans);
   color:var(--sub);
 }
 
@@ -387,43 +398,43 @@ html[data-lang="zh"] .page-h1{
   overflow:hidden;
 }
 .step-cell{
-  padding:22px 22px 24px;
+  padding:24px 24px 26px;
   border-left:1px solid var(--line);
   display:grid;
-  gap:8px;
+  gap:9px;
   align-content:start;
 }
 .step-cell:first-child{border-left:0}
 .step-tag{
-  font:500 12px/1.2 var(--sans);
-  color:var(--muted);
+  font:550 12.5px/1.2 var(--sans);
+  color:var(--accent-ink);
 }
 .step-cell h3{
   margin:0;
-  font:500 16.5px/1.3 var(--sans);
+  font:550 17px/1.34 var(--sans);
   letter-spacing:-.02em;
   color:var(--ink);
 }
 .step-cell p{
   margin:0;
-  font:400 13.5px/1.58 var(--sans);
+  font:400 14px/1.64 var(--sans);
   color:var(--sub);
 }
 
 .comm-banner{
-  background:var(--cinema);
+  background:radial-gradient(ellipse 68% 120% at 100% 0%,rgba(16,90,242,.24),transparent 65%),var(--cinema);
   color:#fff;
   border-radius:20px;
-  padding:28px 32px;
+  padding:34px 38px;
   display:flex;
   flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
-  gap:18px 28px;
+  gap:20px 32px;
 }
-.comm-copy{display:grid;gap:6px;max-width:680px}
-.comm-copy h3{margin:0;font:500 20px/1.28 var(--sans);letter-spacing:-.025em;color:#fff}
-.comm-copy p{margin:0;font:400 14.2px/1.6 var(--sans);color:rgba(255,255,255,.70)}
+.comm-copy{display:grid;gap:8px;max-width:680px}
+.comm-copy h3{margin:0;font:550 22px/1.3 var(--sans);letter-spacing:-.025em;color:#fff}
+.comm-copy p{margin:0;font:400 15px/1.66 var(--sans);color:rgba(255,255,255,.76)}
 
 /* =========================================================
    Leap OS Preview · evaluation and demos
@@ -586,29 +597,34 @@ html[data-lang="zh"] .c-h1{
 .c-prop-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;
+  gap:18px;
 }
 .c-prop{
-  padding:24px 26px;
+  padding:26px 28px;
   display:grid;
-  gap:9px;
-  background:var(--surface);
-  border-radius:18px;
-  border:1px solid rgba(19,20,23,.06);
+  gap:10px;
+  background:var(--card);
+  border-radius:16px;
+  border:1px solid var(--line);
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease);
+}
+.c-prop:hover{
+  border-color:rgba(21,84,197,.26);
+  box-shadow:0 8px 24px rgba(16,25,35,.04);
 }
 .c-prop-tag{
-  font:500 12px/1.2 var(--sans);
-  color:var(--muted);
+  font:500 12.5px/1.2 var(--sans);
+  color:var(--accent-ink);
 }
 .c-prop h3{
   margin:0;
-  font:500 19px/1.28 var(--sans);
-  letter-spacing:-.024em;
+  font:550 19px/1.3 var(--sans);
+  letter-spacing:-.022em;
   color:var(--ink);
 }
 .c-prop p{
   margin:0;
-  font:400 14.2px/1.62 var(--sans);
+  font:400 14.5px/1.68 var(--sans);
   color:var(--sub);
 }
 
@@ -694,8 +710,8 @@ html[data-lang="zh"] .c-h1{
 }
 .c-filter-btn:hover{color:var(--ink);border-color:var(--ink)}
 .c-filter-btn.active{
-  background:var(--ink);
-  border-color:var(--ink);
+  background:var(--cinema);
+  border-color:var(--cinema);
   color:#fff;
 }
 
@@ -826,8 +842,8 @@ html[data-lang="zh"] .c-h1{
   justify-content:space-between;
   gap:14px 22px;
 }
-.c-contact-foot span{
-  font:400 14px/1.5 var(--sans);
+.c-contact-foot > span{
+  font:400 14.5px/1.55 var(--sans);
   color:var(--sub);
 }
 
@@ -897,8 +913,8 @@ footer{
   .c-role-right{width:100%;justify-content:space-between}
 }
 </style>
-<link rel="stylesheet" href="assets/home/site.css?v=logo06">
-<link rel="stylesheet" href="assets/home/research.css?v=reports1">
+<link rel="stylesheet" href="assets/home/site.css?v=polish1">
+<link rel="stylesheet" href="assets/home/research.css?v=polish1">
 </head>
 <body data-view="home">
 <svg class="icons" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
@@ -937,11 +953,11 @@ footer{
       <div class="cover-copy">
         <h1 data-zh>让机器人<br>学会应变</h1>
         <h1 data-en>Robots that <br>adapt.</h1>
-        <p data-zh>WorldLeap 用自研具身智能模型驱动双臂机器人，<br class="wide-break">在仓库里分开重叠的包裹，翻正面单再扫码。</p>
-        <p data-en>WorldLeap builds AI models and two‑armed robots that separate parcels, turn labels face up and scan each item in your warehouse.</p>
+        <p data-zh>WorldLeap 自研具身智能模型与双臂机器人，<br class="wide-break">面对杂乱包裹，能自己理顺、翻面、扫码和装袋。</p>
+        <p data-en>WorldLeap builds embodied AI models and dual-arm robots that handle messy warehouse parcels—separating, flipping, scanning, and packing on their own.</p>
         <div class="cover-actions">
-          <button type="button" class="action" data-watch="weighing"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh>观看工位演示</span><span data-en>Watch demo</span></button>
-          <a class="text-action" href="#solutions"><span data-zh>探索解决方案</span><span data-en>Explore solutions</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button type="button" class="action" data-watch="weighing"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh>看现场演示</span><span data-en>Watch demo</span></button>
+          <a class="text-action" href="#solutions"><span data-zh>查看落地场景</span><span data-en>Explore solutions</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
       <div class="cover-floor">
@@ -971,8 +987,8 @@ footer{
             <div class="job">
               <h3><button type="button" data-job="weighing" aria-expanded="true" aria-controls="weighing"><span data-zh>称重扫码</span><span data-en>Weigh and scan</span></button></h3>
               <div id="weighing">
-                <p data-zh>软袋、纸箱混在一起到达。双臂逐件取出包裹，调整面单朝向，放到现有称重台上，核对扫码结果后送往下一站。</p>
-                <p data-en>With cartons and soft mailers arriving together, the robot picks one at a time, orients the label and checks the scan on your existing scale before passing the parcel on.</p>
+                <p data-zh>软袋和纸箱混着来料时，双臂一件件拣出来、把面单翻正，放上现有的称重台，确认扫码通过后再送往下一段输送线。</p>
+                <p data-en>When cartons and soft mailers arrive mixed together, both arms pick one parcel at a time, turn the barcode face up on your existing scale, confirm the scan, and send it down the line.</p>
                 <div class="metric"><strong>1,200</strong><span data-zh>件 / 小时</span><span data-en>parcels / hour</span><strong>95%</strong><span data-zh>成功率</span><span data-en>success</span></div>
                 <small><span data-zh>2026 年 10 月 · 仓库现场实测</span><span data-en>Field test · October 2026</span></small>
               </div>
@@ -980,8 +996,8 @@ footer{
             <div class="job">
               <h3><button type="button" data-job="induction" aria-expanded="false" aria-controls="induction"><span data-zh>分拣供包</span><span data-en>Feed the sorter</span></button></h3>
               <div id="induction" hidden>
-                <p data-zh>两个软包叠在一起时，双臂先将它们分开，再跟随输送带的节奏逐件放行，减少人工理包。</p>
-                <p data-en>When two mailers overlap, the arms separate them and feed them onto the moving belt one at a time, reducing manual sorting.</p>
+                <p data-zh>遇到叠在一起或粘连的软包，双臂先把它们拆开抚平，再踩着皮带节奏逐件放行，省去人工在旁边反复理货。</p>
+                <p data-en>When soft mailers pile up or stick together, both arms separate and smooth them, then feed each parcel onto the moving sorter belt in rhythm—cutting down manual handling.</p>
                 <div class="metric"><strong>600</strong><span data-zh>件 / 小时（峰值）</span><span data-en>/ hour, peak</span><strong>95%</strong><span data-zh>成功率</span><span data-en>success</span></div>
                 <small><span data-zh>2026 年 10 月 · 仓库现场实测</span><span data-en>Field test · October 2026</span></small>
               </div>
@@ -989,8 +1005,8 @@ footer{
             <div class="job">
               <h3><button type="button" data-job="packing" aria-expanded="false" aria-controls="packing"><span data-zh>双臂打包</span><span data-en>Pack an order</span></button></h3>
               <div id="packing" hidden>
-                <p data-zh>一只手撑开保护袋，另一只手将商品对准袋口送入。双臂配合处理容易变形的包装，适用于美妆、个护等商品的装袋工序。</p>
-                <p data-en>One arm holds a flexible sleeve open while the other aligns and inserts the item. We’re testing this approach for products such as cosmetics and toiletries.</p>
+                <p data-zh>一只手把保护袋口撑开，另一只手把商品稳稳送进去。单臂吸盘搞不定的软袋、易变形包装，双臂配合就能胜任，适用于美妆、个护等装袋工序。</p>
+                <p data-en>One arm holds a flexible sleeve open while the other slides the item inside—handling soft, deformable packaging like cosmetics and personal care that single-arm suction struggles with.</p>
                 <small><span data-zh>研发演示 · 保护袋装袋</span><span data-en>R&amp;D demonstration · Protective packaging</span></small>
               </div>
             </div>
@@ -1006,8 +1022,8 @@ footer{
             <div class="model-name"><span>FRAMER 01</span><span data-zh>星阙</span></div>
             <h2 id="platform-title"><span data-zh>从看懂到动手</span><span data-en>From seeing to doing</span></h2>
           </div>
-          <p data-zh>面单朝下，就翻一面。软袋起皱，就抚平再扫。我们把视觉、决策和双臂控制放在一起设计，让机器人能根据眼前的情况改变动作。</p>
-          <p data-en>A hidden label calls for a flip. A wrinkled one needs smoothing. We design vision, reasoning and two-arm control together so the robot can choose its next move.</p>
+          <p data-zh>面单朝下，就翻一面；软袋起皱，就抚平再扫。我们把视觉感知、决策模型和双臂控制做成一体，机器人看清眼前状况就能临场应变，不用死背固定轨迹。</p>
+          <p data-en>Hidden label? Flip it. Wrinkled mailer? Smooth it first. We co-design vision, reasoning, and dual-arm control so the robot reacts to what is right in front of it rather than replaying rigid scripts.</p>
         </div>
         <div class="product-stage">
           <div class="feature-photo">
@@ -1022,41 +1038,41 @@ footer{
             </div>
             <div class="feature-copy" aria-live="polite">
               <div data-note="07-vision">
-                <h3><span data-zh>先判断，再下手</span><span data-en>Read the scene</span></h3>
-                <p data-zh>顶部相机从上方观察工作区。模型根据包裹的姿态和遮挡关系判断先取哪一件、从哪里抓，动作完成后再检查结果。</p>
-                <p data-en>The overhead camera gives the model a view of the work area. It looks at how parcels overlap, selects a grip point and checks the result after each move.</p>
+                <h3><span data-zh>先看清，再下手</span><span data-en>Read the scene first</span></h3>
+                <p data-zh>顶部相机俯瞰整个台面，模型先看清包裹怎么堆叠、谁压着谁，再决定先抓哪件、从哪下手；放完还会复查一遍，确认无误再走下一步。</p>
+                <p data-en>An overhead camera reads the whole workspace—figuring out how parcels overlap, picking the right grasp point, and verifying the outcome before moving on.</p>
               </div>
               <div data-note="09-dual-arms" hidden>
-                <h3><span data-zh>两只手，分工合作</span><span data-en>Two arms, one task</span></h3>
-                <p data-zh>一只手固定袋口，另一只手放入商品。两臂可以独立升降，也能同步移动，在不同高度取放货物。</p>
-                <p data-en>One arm holds a bag open as the other inserts an item. Independent lifts let the arms work together or reach shelves at different heights.</p>
+                <h3><span data-zh>两只手，默契分工</span><span data-en>Two arms, one task</span></h3>
+                <p data-zh>像人一样双手配合：一只手扶稳撑袋，另一只手装货翻面。左右臂还能各自独立升降，既能在同一台面协作，也能错层够到高低不同的货架。</p>
+                <p data-en>One arm steadies a pouch while the other inserts the item. Independent lifts let both arms collaborate at one height or reach high and low shelves in parallel.</p>
               </div>
               <div data-note="11-gripper" hidden>
-                <h3><span data-zh>换个抓法，适应不同包装</span><span data-en>A grip for different surfaces</span></h3>
-                <p data-zh>夹爪集成齿面和吸附面。抓取软袋时可以夹住边缘，面对平整的纸盒则可以贴近表面吸取。</p>
-                <p data-en>The end effector pairs a textured jaw with a suction surface. It can pinch the edge of a soft bag or pick up a carton by its flat face.</p>
+                <h3><span data-zh>一爪两用，软硬通吃</span><span data-en>One gripper, soft or rigid</span></h3>
+                <p data-zh>末端同时集成夹持齿面与吸附面：遇上软袋就捏住袋边，遇上平整纸箱就贴面吸起，混线作业不用停机换夹具。</p>
+                <p data-en>Each end effector combines textured jaws with suction—pinching soft mailer edges or lifting flat cartons without stopping to swap tools.</p>
               </div>
               <div data-note="08-chassis" hidden>
                 <h3><span data-zh>带着料箱去拣货</span><span data-en>Bring the bins along</span></h3>
-                <p data-zh>三层料箱随移动底盘一起走。机器人在货架前转向、调整手臂高度，把拣出的商品直接放进对应料箱。</p>
-                <p data-en>Three bins travel with the mobile base. At a shelf the robot turns, adjusts its reach and places each item in the appropriate bin.</p>
+                <p data-zh>全向底盘自带三层料箱，在货架通道里灵活穿行。到位后立柱转向、双臂调好高度，拣完商品顺手就放进对应的料箱里。</p>
+                <p data-en>Three bins ride right on the omnidirectional base. At the shelf, the column rotates, the arms adjust height, and picked items go straight into the right bin.</p>
               </div>
             </div>
-            <a href="#technology" class="text-action"><span data-zh>探索技术与研究</span><span data-en>Explore our research</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#technology" class="text-action"><span data-zh>查看技术与研究</span><span data-en>Explore our research</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
     </section>
     <section class="learning content-space">
       <div class="frame">
-        <h2><span data-zh>每一次纠正，<br>都是学习的机会</span><span data-en>Robots that learn<br>from experience.</span></h2>
+        <h2><span data-zh>每一次纠偏，<br>都是模型变聪明的机会</span><span data-en>Robots that learn<br>from every fix.</span></h2>
         <div>
-          <p data-zh>遇到机器人处理不了的情况，例如条码破损，远程值守员可以接手。我们将这些难题和人工纠正记录用于模型训练，再用相同场景检查新版本能否独立完成任务。</p>
-          <p data-en>When a robot gets stuck, a remote operator can step in. We use those corrections to train the model, then test whether the next version can handle the same situation on its own.</p>
+          <p data-zh>碰到条码破损这类棘手状况，远程值守员可以直接接管。每一次人工纠偏都会回流到训练数据里，变成下一版模型的必考题，直到机器人自己能稳稳过关。</p>
+          <p data-en>When a robot hits an edge case like a damaged barcode, a remote operator steps in. Every correction goes back into training and becomes a regression test—until the next release handles it alone.</p>
           <div class="home-studies">
             <a href="research/leap-0.5/?lang=zh" data-zh>Leap-0.5<span>与智能体共同演进的高效 System 1</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             <a href="research/leap-0.5/?lang=en" data-en>Leap-0.5<span>An efficient System 1 for agents</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a href="https://worldleap-ai.github.io/Leap-OS-Preview/" data-href-zh="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" data-href-en="https://worldleap-ai.github.io/Leap-OS-Preview/">Leap OS Preview<span data-zh>从推理到执行</span><span data-en>From reasoning to execution</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://worldleap-ai.github.io/Leap-OS-Preview/" data-href-zh="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" data-href-en="https://worldleap-ai.github.io/Leap-OS-Preview/">Leap OS Preview<span data-zh>把智能体推理编译成真机控制代码</span><span data-en>Compiling agent reasoning into robot code</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
@@ -1109,9 +1125,9 @@ footer{
     <section class="closing content-space">
       <img loading="lazy" alt="" src="assets/home/framer/H4-hero-tool-1600.webp" srcset="assets/home/framer/H4-hero-tool-1600.webp 1600w, assets/home/framer/H4-hero-tool-2560.webp 2560w" sizes="100vw" width="1600" height="800">
       <div class="frame">
-        <h2><span data-zh>从你的工位开始</span><span data-en>Let’s start with your workflow.</span></h2>
-        <p data-zh>告诉我们包裹类型和目标节拍，交付工程师会和你一起评估现有设备、接入方式与试点目标。</p>
-        <p data-en>Tell us what you handle and how fast your line runs. We’ll review your equipment, integration options and pilot goals together.</p>
+        <h2><span data-zh>从你的工位开始</span><span data-en>Start with one workstation.</span></h2>
+        <p data-zh>聊聊你们仓库的包裹品类和目标节拍，交付工程师会直接对接，一起看现有设备怎么接、试点怎么验收。</p>
+        <p data-en>Tell us what parcels you handle and how fast your line runs. Our deployment engineers will review your setup, integration plan, and pilot targets with you directly.</p>
         <div class="closing-actions">
           <button class="action" data-contact type="button"><span data-zh>预约工位评估</span><span data-en>Discuss a pilot</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></button>
           <a class="text-action" href="#careers"><span data-zh>加入 WorldLeap</span><span data-en>Join WorldLeap</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -1127,10 +1143,10 @@ footer{
           <div class="page-title-copy">
             <span class="page-kicker" data-en>Warehouse solutions</span>
           <span class="page-kicker" data-zh>产品与方案</span>
-          <h1 class="page-h1" data-en>Robots for the line you already run.</h1>
-          <h1 class="page-h1" data-zh>让机器人接入<br>现有产线</h1>
-          <p class="page-lead" data-en>Start with one task. We assess your conveyors, scales, scanners and warehouse software, then test the robot against your parcel mix and target throughput.</p>
-          <p class="page-lead" data-zh>沿用现有的输送线、称重台和扫码器，对接仓库管理系统。先选一个工位试点，在真实班次中验证处理速度、成功率和人工介入频率。</p>
+          <h1 class="page-h1" data-en>Robots built for the line you already run.</h1>
+          <h1 class="page-h1" data-zh>不改产线，<br>直接上岗</h1>
+          <p class="page-lead" data-en>Start with one station. Keep your existing conveyors, scales, scanners, and WMS—and test the robot on your real parcel mix and shift throughput.</p>
+          <p class="page-lead" data-zh>直接沿用现有的输送线、称重台、扫码器和 WMS。先挑一个最缺人的工位做试点，在真实班次里看速度、看成功率、看人工要帮几次忙。</p>
         </div>
           <img loading="lazy" class="page-art" src="assets/home/framer/10-picking-1280.webp" alt="" width="1280" height="1200">
         </div>
@@ -1138,99 +1154,99 @@ footer{
         <!-- Product & Workstation Matrix -->
         <div class="block-sec">
           <div class="block-head">
-            <h2 data-en>Workstations and robots</h2>
-            <h2 data-zh>工位与机器人平台</h2>
-            <span data-en>Shared hardware &amp; skill platform · Configurable by role</span>
-            <span data-zh>按工序选择配置</span>
+            <h2 data-en>Workstations and hardware</h2>
+            <h2 data-zh>落地工位与硬件平台</h2>
+            <span data-en>One platform · Configured for your task</span>
+            <span data-zh>按实际工序灵活选配</span>
           </div>
 
           <div class="sol-list">
             <article class="sol-card">
               <div class="sol-main">
-                <span class="badge" data-en>Field Validation · First-Mile Logistics</span>
-                <span class="badge" data-zh>仓库试点 · 揽收与出库复核</span>
-                <h3 class="sol-title" data-en>Weighing, Dimensioning &amp; Scanning Workstation</h3>
+                <span class="badge" data-en>Field tested · Inbound &amp; Outbound</span>
+                <span class="badge" data-zh>仓库实测 · 揽收与出库复核</span>
+                <h3 class="sol-title" data-en>Weighing, Dimensioning &amp; Scanning</h3>
                 <h3 class="sol-title" data-zh>称重、量方与扫码</h3>
                 <p class="sol-summary" data-en>
-                  Designed for high-mix inbound and outbound checkweighing stations. Picks unordered soft polybags, padded envelopes, and boxes from bulk feed, orients barcodes upward, verifies scan &amp; weight handoff, and discharges cleanly onto downstream belts.
+                  Built for high-mix checkweighing stations. Picks unordered soft mailers, padded envelopes, and cartons from bulk feed, flips barcodes face up on your existing scale, checks the scan, and sends each parcel downstream.
                 </p>
                 <p class="sol-summary" data-zh>
-                  在揽收或出库复核时，机器人从混合来料中逐件取出包裹，翻正面单，配合称重台和扫码器完成核验，再将包裹交给下游输送线。
+                  面对软袋、信封和纸箱混在一起的来料，双臂逐件抓起、翻正面单，配合现有称重台和扫码器完成复核，确认读码无误再送往下游输送线。
                 </p>
-                <button type="button" class="text-action" data-watch="weighing"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh>观看演示</span><span data-en>Watch demo</span></button>
+                <button type="button" class="text-action" data-watch="weighing"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh>看实拍演示</span><span data-en>Watch demo</span></button>
               </div>
               <div class="sol-specs">
                 <div class="spec-row">
-                  <span class="spec-k" data-en>Field test · Oct 2026</span><span class="spec-k" data-zh>2026 年 10 月实测</span>
-                  <span class="spec-v hi" data-en>1,200 pcs/hr · 95% pass</span><span class="spec-v hi" data-zh>1,200 件/小时 · 成功率 95%</span>
+                  <span class="spec-k" data-en>Field test · Oct 2026</span><span class="spec-k" data-zh>2026 年 10 月现场实测</span>
+                  <span class="spec-v hi" data-en>1,200 pcs/hr · 95% success</span><span class="spec-v hi" data-zh>1,200 件/小时 · 成功率 95%</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-k" data-en>Parcel Mix</span><span class="spec-k" data-zh>适用包裹类型</span>
-                  <span class="spec-v" data-en>Polybags, envelopes, cartons, irregulars</span>
+                  <span class="spec-k" data-en>Parcel mix</span><span class="spec-k" data-zh>适用包裹</span>
+                  <span class="spec-v" data-en>Soft mailers, envelopes, cartons, irregulars</span>
                   <span class="spec-v" data-zh>软包、文件封、标准纸箱、异形件</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-k" data-en>Line Retrofit</span><span class="spec-k" data-zh>产线改造要求</span>
-                  <span class="spec-v" data-en>Drop-in over existing scale &amp; belt</span>
-                  <span class="spec-v" data-zh>对接现有称重台、扫码器与 WMS</span>
+                  <span class="spec-k" data-en>Integration</span><span class="spec-k" data-zh>接入方式</span>
+                  <span class="spec-v" data-en>Drop-in over existing scale, scanner &amp; WMS</span>
+                  <span class="spec-v" data-zh>直接对接现有称重台、扫码器与 WMS</span>
                 </div>
               </div>
             </article>
 
             <article class="sol-card">
               <div class="sol-main">
-                <span class="badge" data-en>Field Validation · Sorter Feeding</span>
-                <span class="badge" data-zh>仓库试点 · 分拣供包</span>
-                <h3 class="sol-title" data-en>Dynamic Parcel Singulation &amp; Induction Cell</h3>
+                <span class="badge" data-en>Field tested · Sorter Feeding</span>
+                <span class="badge" data-zh>仓库实测 · 分拣供包</span>
+                <h3 class="sol-title" data-en>Parcel Separation &amp; Sorter Feeding</h3>
                 <h3 class="sol-title" data-zh>动态分拣供包</h3>
                 <p class="sol-summary" data-en>
-                  Feeds cross-belt and linear sorters from tangled bulk chutes. Separates overlapping parcels, smooths folded deformable mailers so labels scan reliably, and places items accurately onto moving induction belts.
+                  Feeds cross-belt and linear sorters straight from messy bulk chutes. Pulls apart clinging mailers, flattens folded soft bags so barcodes read cleanly, and places items one by one onto the moving belt.
                 </p>
                 <p class="sol-summary" data-zh>
-                  适用于交叉带和直线分拣机。双臂拆开粘连的包裹、抚平折叠的软袋，再按输送带的节奏把包裹逐件放好，方便下游读码。
+                  适配交叉带和直线分拣机。遇到粘在一起或折皱的软包，双臂先拆开、拉平，再跟着皮带速度一件件放稳，让下游读码一次过。
                 </p>
-                <button type="button" class="text-action" data-watch="induction"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh>观看演示</span><span data-en>Watch demo</span></button>
+                <button type="button" class="text-action" data-watch="induction"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh>看实拍演示</span><span data-en>Watch demo</span></button>
               </div>
               <div class="sol-specs">
                 <div class="spec-row">
                   <span class="spec-k" data-en>Peak · Oct 2026</span><span class="spec-k" data-zh>2026 年 10 月实测峰值</span>
-                  <span class="spec-v hi" data-en>600 pcs/hr peak · 95% pass</span><span class="spec-v hi" data-zh>600 件/小时 · 成功率 95%</span>
+                  <span class="spec-v hi" data-en>600 pcs/hr peak · 95% success</span><span class="spec-v hi" data-zh>600 件/小时 · 成功率 95%</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-k" data-en>Exception Handling</span><span class="spec-k" data-zh>异常自恢复</span>
-                  <span class="spec-v" data-en>Auto flip, double-pick split, pouch flatten</span>
-                  <span class="spec-v" data-zh>自动翻面、双抓分离、折叠软包抚平</span>
+                  <span class="spec-k" data-en>Self-recovery</span><span class="spec-k" data-zh>异常处理</span>
+                  <span class="spec-v" data-en>Auto flip, double-pick split, pouch flattening</span>
+                  <span class="spec-v" data-zh>自动翻面、双抓分件、折皱软包抚平</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-k" data-en>Supervision</span><span class="spec-k" data-zh>现场值守模式</span>
-                  <span class="spec-v" data-en>1-to-N remote exception fallback</span>
-                  <span class="spec-v" data-zh>远程值守员可协助多台设备</span>
+                  <span class="spec-k" data-en>Supervision</span><span class="spec-k" data-zh>值守方式</span>
+                  <span class="spec-v" data-en>One remote operator oversees multiple cells</span>
+                  <span class="spec-v" data-zh>一人远程看护多台工位</span>
                 </div>
               </div>
             </article>
 
             <article class="sol-card">
               <div class="sol-main">
-                <span class="badge warm" data-en>R&amp;D &amp; Customer Pilot Expansion</span>
+                <span class="badge warm" data-en>R&amp;D Demo · Packing &amp; Labeling</span>
                 <span class="badge warm" data-zh>研发演示 · 打包与换标</span>
-                <h3 class="sol-title" data-en>Bimanual Relabeling, Bagging &amp; Order Packing</h3>
+                <h3 class="sol-title" data-en>Two-Arm Bagging, Relabeling &amp; Packing</h3>
                 <h3 class="sol-title" data-zh>装袋、贴单与打包</h3>
                 <p class="sol-summary" data-en>
-                  Leverages true dual-arm coordination for deformable packaging workflows that single-arm suction robots cannot touch: opening protective sleeves, inserting items, order boxing, and precision relabeling.
+                  Uses real two-hand coordination for flexible packaging that single-arm suction robots cannot touch—holding protective sleeves open, inserting products, boxing multi-item orders, and applying labels cleanly.
                 </p>
                 <p class="sol-summary" data-zh>
-                  一只手撑开保护袋，另一只手放入商品。双臂还可以配合完成多件商品合箱、跨境换标和贴单。
+                  像人手一样配合：一只手撑开保护袋，另一只手把商品稳稳送入。也能协同完成多件合箱、跨境换标和贴单，解决单臂吸盘搞不定的柔性包装难题。
                 </p>
-                <button type="button" class="text-action" data-watch="packing"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh>观看演示</span><span data-en>Watch demo</span></button>
+                <button type="button" class="text-action" data-watch="packing"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh>看演示视频</span><span data-en>Watch demo</span></button>
               </div>
               <div class="sol-specs">
                 <div class="spec-row">
-                  <span class="spec-k" data-en>Manipulation</span><span class="spec-k" data-zh>核心作业能力</span>
-                  <span class="spec-v" data-en>Coordinated two-arm deformable handling</span>
-                  <span class="spec-v" data-zh>双臂协同撑袋、装入、整理与贴标</span>
+                  <span class="spec-k" data-en>Key skills</span><span class="spec-k" data-zh>拿手工序</span>
+                  <span class="spec-v" data-en>Bag opening, insertion, tidying, relabeling</span>
+                  <span class="spec-v" data-zh>双臂撑袋、装入、整理与贴标</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-k" data-en>Target Domains</span><span class="spec-k" data-zh>适用业务场景</span>
+                  <span class="spec-k" data-en>Best fit</span><span class="spec-k" data-zh>适用场景</span>
                   <span class="spec-v" data-en>E-commerce fulfillment, cosmetics, cross-border</span>
                   <span class="spec-v" data-zh>电商仓配、美妆个护、跨境换标打包</span>
                 </div>
@@ -1239,27 +1255,27 @@ footer{
 
             <article class="sol-card">
               <div class="sol-main">
-                <span class="badge warm" data-en>FRAMER 01 · Mobile platform</span>
-                <span class="badge warm" data-zh>FRAMER 01 星阙 · 自研移动平台</span>
-                <h3 class="sol-title" data-en>360° Bimanual Mobile Manipulation Platform</h3>
-                <h3 class="sol-title" data-zh>360° 全向双臂移动操作平台</h3>
+                <span class="badge warm" data-en>FRAMER 01 · Mobile Hardware</span>
+                <span class="badge warm" data-zh>FRAMER 01 星阙 · 自研移动本体</span>
+                <h3 class="sol-title" data-en>360° Bimanual Mobile Robot</h3>
+                <h3 class="sol-title" data-zh>360° 全向双臂移动平台</h3>
                 <p class="sol-summary" data-en>
-                  Combines a compact omnidirectional base, 360° continuous-rotation column, and independent vertical lift for each arm—allowing two arms to collaborate at the same height or pick in parallel across high and low warehouse shelves.
+                  Pairs a compact omnidirectional base with a 360° rotating column and independent vertical lifts for each arm—so both hands can work together at the same height or pick in parallel across upper and lower shelves.
                 </p>
                 <p class="sol-summary" data-zh>
-                  紧凑底盘便于在货架间移动。立柱可旋转 360°，左右臂独立升降，既能在同一高度协作，也能分别从不同层的货架取货。
+                  紧凑的全向底盘能轻松钻进货架通道。立柱 360° 自由旋转，左右臂各自独立升降：需要协作时同高配合，拣货时也能一高一低同时取不同层的货。
                 </p>
               </div>
               <div class="sol-specs">
                 <div class="spec-row">
-                  <span class="spec-k" data-en>Kinematics</span><span class="spec-k" data-zh>机构特征</span>
-                  <span class="spec-v hi" data-en>360° column + dual independent lift</span>
+                  <span class="spec-k" data-en>Structure</span><span class="spec-k" data-zh>核心机构</span>
+                  <span class="spec-v hi" data-en>360° column + independent dual lifts</span>
                   <span class="spec-v hi" data-zh>360° 旋转立柱 + 双臂独立升降</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-k" data-en>Work Modes</span><span class="spec-k" data-zh>作业模式</span>
-                  <span class="spec-v" data-en>Co-level bimanual + split-level parallel</span>
-                  <span class="spec-v" data-zh>同高双臂协同 / 错层双臂并行拣选</span>
+                  <span class="spec-k" data-en>Work modes</span><span class="spec-k" data-zh>作业模式</span>
+                  <span class="spec-v" data-en>Same-height teamwork or split-level picking</span>
+                  <span class="spec-v" data-zh>同高双臂协作 / 错层并行拣选</span>
                 </div>
               </div>
             </article>
@@ -1269,38 +1285,38 @@ footer{
         <!-- Real-Floor Exception Recovery -->
         <div class="block-sec">
           <div class="block-head">
-            <h2 data-en>How Exception Recovery Works on the Floor</h2>
-            <h2 data-zh>机器人如何处理异常？</h2>
-            <span data-en>No line stoppages · Verified before handoff</span>
-            <span data-zh>先核验，再放行</span>
+            <h2 data-en>When things go wrong on the line</h2>
+            <h2 data-zh>遇到异常情况怎么办？</h2>
+            <span data-en>Caught and fixed before handoff</span>
+            <span data-zh>自己先处理，实在不行再叫人</span>
           </div>
 
           <div class="rec-grid">
             <div class="rec-card">
-              <span class="rec-badge" data-en>Case A · Face-Down Barcode</span>
-              <span class="rec-badge" data-zh>场景 A · 面单朝下或遮挡</span>
-              <h3 data-en>Coordinated Flip &amp; Re-Scan</h3>
-              <h3 data-zh>翻面后再次扫码</h3>
-              <p data-en>When top cameras detect a missing barcode, one arm flips the parcel while the other clears the workspace, re-verifying scan success before release.</p>
-              <p data-zh>视觉检测到面单未朝上时，一臂自动翻面、另一臂协同让位，扫码核验通过后再放行进入下游。</p>
+              <span class="rec-badge" data-en>Case A · Face-down barcode</span>
+              <span class="rec-badge" data-zh>情况 A · 面单朝下或被遮挡</span>
+              <h3 data-en>Flip and re-scan</h3>
+              <h3 data-zh>翻个面，扫上再放行</h3>
+              <p data-en>If top cameras see no barcode, one arm flips the parcel while the other clears space, confirming a clean scan before sending it on.</p>
+              <p data-zh>相机发现面单没朝上，一只手立刻把包裹翻面，另一只手配合让位，确认扫码成功了才往下一站送。</p>
             </div>
 
             <div class="rec-card">
-              <span class="rec-badge" data-en>Case B · Double-Pick / Stacked Items</span>
-              <span class="rec-badge" data-zh>场景 B · 双抓或包裹堆叠粘连</span>
-              <h3 data-en>Autonomous Singulation</h3>
-              <h3 data-zh>分开包裹，逐件称重</h3>
-              <p data-en>If two clinging polybags are lifted together, the system pauses discharge, separates the extra item with the second arm, and ensures strict single-piece induction.</p>
-              <p data-zh>当两个软包粘连被同时抓起时，系统自动拦截放行，由另一臂剥离多余包裹，确保称重与供包严格单件化。</p>
+              <span class="rec-badge" data-en>Case B · Clinging or stacked bags</span>
+              <span class="rec-badge" data-zh>情况 B · 两个软包粘在一起</span>
+              <h3 data-en>Split before weighing</h3>
+              <h3 data-zh>顺手拆开，一次只放一件</h3>
+              <p data-en>When two sticky mailers come up together, the robot holds release, peels the extra bag off with the second arm, and keeps feeding strictly one piece at a time.</p>
+              <p data-zh>不小心同时抓起两个粘连软包时，系统先拦住不放行，另一只手把多余的那件拨开，保证称重和供包不重不漏。</p>
             </div>
 
             <div class="rec-card">
-              <span class="rec-badge" data-en>Case C · Crumpled Soft Mailer</span>
-              <span class="rec-badge" data-zh>场景 C · 软包折叠褶皱无法读码</span>
-              <h3 data-en>Flatten, Retry &amp; 1-to-N Fallback</h3>
-              <h3 data-zh>抚平后重扫，必要时请求协助</h3>
-              <p data-en>Unfolds and smooths wrinkled pouches to expose deformed barcodes; if damaged labels remain unreadable, routes cleanly to a remote operator overseeing multiple cells.</p>
-              <p data-zh>双臂自动展开抚平褶皱软包并重新触发扫码；遇条码破损等极端情况平滑转交远程值守员处理，一人可看护多台工位。</p>
+              <span class="rec-badge" data-en>Case C · Crumpled or torn label</span>
+              <span class="rec-badge" data-zh>情况 C · 软袋起皱或条码磨花</span>
+              <h3 data-en>Smooth first, call backup if needed</h3>
+              <h3 data-zh>先拉平重扫，扫不出再转远程</h3>
+              <p data-en>Both arms flatten wrinkled pouches for a fresh scan. If a label is physically torn beyond reading, it hands off cleanly to a remote operator overseeing multiple stations.</p>
+              <p data-zh>双臂先把揉皱的软袋拉平再扫一遍；真遇到条码磨花扫不出来的极端情况，立刻转给远程值守员接手，一个人就能照看多台工位。</p>
             </div>
           </div>
         </div>
@@ -1308,49 +1324,49 @@ footer{
         <!-- 4-Step Rollout & Commercial Options -->
         <div class="block-sec">
           <div class="block-head">
-            <h2 data-en>4-Step Low-Disruption Rollout</h2>
+            <h2 data-en>From pilot to daily shifts</h2>
             <h2 data-zh>从试点到日常运营</h2>
-            <span data-en>Hardware + Skill Subscription · Paid Pilot / Leasing Options</span>
-            <span data-zh>支持「整机 + 软件技能订阅」及「付费 POC / 租赁合作」</span>
+            <span data-en>Hardware + skill subscription · Paid pilot or leasing</span>
+            <span data-zh>支持整机订阅、付费试点或租赁合作</span>
           </div>
 
           <div class="steps-grid">
             <div class="step-cell">
               <span class="step-tag" data-en>Step 1</span><span class="step-tag" data-zh>第一步</span>
-              <h3 data-en>Workstation Assessment</h3>
-              <h3 data-zh>现场工位与 ROI 评估</h3>
-              <p data-en>Audit parcel mix, cycle-time target, belt height, and WMS handshake on your existing floor.</p>
-              <p data-zh>盘点包裹品类分布、目标节拍、既有台面空间与 WMS 接口，明确验收标准与回本测算。</p>
+              <h3 data-en>Walk the floor</h3>
+              <h3 data-zh>看现场、算明白账</h3>
+              <p data-en>Review your parcel mix, target speed, table footprint, and WMS interface—and agree on clear acceptance metrics and payback.</p>
+              <p data-zh>一起摸清包裹品类、目标节拍、现有台面空间和 WMS 接口，把验收标准和回本周期提前算清楚。</p>
             </div>
             <div class="step-cell">
               <span class="step-tag" data-en>Step 2</span><span class="step-tag" data-zh>第二步</span>
-              <h3 data-en>Drop-In Integration</h3>
-              <h3 data-zh>设备接入与联调</h3>
-              <p data-en>Install bimanual cell alongside current conveyors and scanners without halting neighboring stations.</p>
-              <p data-zh>直接嵌入既有皮带线与称重扫码设备，不影响相邻人工工位正常生产。</p>
+              <h3 data-en>Drop-in setup</h3>
+              <h3 data-zh>不改产线，直接接入</h3>
+              <p data-en>Mount the cell beside your existing conveyors and scanners—neighboring manual stations keep running without stoppage.</p>
+              <p data-zh>直接架在现有皮带线和称重扫码台旁联调，不拆旧设备，也不耽误旁边人工工位照常干活。</p>
             </div>
             <div class="step-cell">
               <span class="step-tag" data-en>Step 3</span><span class="step-tag" data-zh>第三步</span>
-              <h3 data-en>Acceptance &amp; 1-to-N Ops</h3>
-              <h3 data-zh>达标验收与一人多机运营</h3>
-              <p data-en>Verify sustained shift throughput and exception recovery, transitioning to 1-to-N operator supervision.</p>
-              <p data-zh>按真实班次核验吞吐量与成功率，跑通异常自恢复与一人多机常态化值守。</p>
+              <h3 data-en>Real-shift acceptance</h3>
+              <h3 data-zh>真实班次验收</h3>
+              <p data-en>Run full live shifts to verify sustained speed, pass rate, and recovery, then switch smoothly to 1-to-N remote supervision.</p>
+              <p data-zh>拉进真实班次里盯速度、看成功率、验异常处理，跑稳达标后切入一人看多台的常态运行。</p>
             </div>
             <div class="step-cell">
               <span class="step-tag" data-en>Step 4</span><span class="step-tag" data-zh>第四步</span>
-              <h3 data-en>OTA Upgrades &amp; Expansion</h3>
-              <h3 data-zh>持续 OTA 升级与跨仓复制</h3>
-              <p data-en>Receive continuous skill updates as new SKUs appear and replicate proven cells across warehouses.</p>
-              <p data-zh>随新包装品类持续获得模型与技能组 OTA 升级，并向多仓及相邻工序横向扩展。</p>
+              <h3 data-en>OTA updates &amp; scale</h3>
+              <h3 data-zh>在线升级，复制到更多仓</h3>
+              <p data-en>Push over-the-air skill updates whenever new packaging shows up, and replicate proven setups across warehouses.</p>
+              <p data-zh>来了新包装、新货型，在线推送模型升级就能跟上；跑通一个工位后，快速复制到其他仓和上下游工序。</p>
             </div>
           </div>
 
           <div class="comm-banner">
             <div class="comm-copy">
-              <h3 data-en>Ready to evaluate a workstation in your warehouse?</h3>
-              <h3 data-zh>希望在您的仓库或产线评估智能工位？</h3>
-              <p data-en>Share your workflow (weighing, induction, packing, or picking) and target throughput—our deployment engineering team will follow up directly.</p>
-              <p data-zh>欢迎告知您关注的作业环节（称重扫码、分拣供包、打包贴单或仓内拣选）与目标节拍，我们的交付工程团队将直接与您对接。</p>
+              <h3 data-en>Want to test a workstation in your warehouse?</h3>
+              <h3 data-zh>想在自己的仓库里试一试？</h3>
+              <p data-en>Tell us which step hurts most—weighing, sorter feeding, packing, or picking—and your target speed. Our deployment engineers will follow up directly.</p>
+              <p data-zh>告诉我们您最想解决的环节（称重扫码、分拣供包、打包贴单或仓内拣货）和期望节拍，交付工程师会直接和您对接方案。</p>
             </div>
             <button type="button" class="action light" data-contact><span data-zh>预约工位评估</span><span data-en>Discuss a pilot</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></button>
           </div>
@@ -1371,8 +1387,8 @@ footer{
               <span>Leap<em>-0.5</em></span>
             </div>
             <h2><span data-zh>与智能体共同演进的高效 System 1</span><span data-en>An efficient System 1 that evolves with agents</span></h2>
-            <p data-zh>双臂操作数据规模约 1.7 万小时。研究涵盖指令跟随、动态感知、任务理解、动作调速与跨本体迁移。</p>
-            <p data-en>The dataset contains about 17,000 hours of bimanual manipulation data. We study instruction following, dynamic perception, task understanding, speed control and cross-embodiment transfer.</p>
+            <p data-zh>双臂操作数据规模约 1.7 万小时，系统验证指令跟随、动态感知、任务理解、动作调速与跨本体迁移五项核心能力。</p>
+            <p data-en>Built on about 17,000 hours of bimanual manipulation data—examining instruction following, dynamic perception, task understanding, speed control, and cross-embodiment transfer.</p>
             <span class="read-report"><span data-zh>阅读报告</span><span data-en>Read report</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
           <a class="report-card" href="https://worldleap-ai.github.io/Leap-OS-Preview/" data-href-zh="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" data-href-en="https://worldleap-ai.github.io/Leap-OS-Preview/">
@@ -1380,9 +1396,9 @@ footer{
               <img src="assets/home/compiled-motion.svg" width="900" height="448" alt="" loading="lazy">
               <span>Leap OS Preview</span>
             </div>
-            <h2><span data-zh>把智能体的推理编译成控制程序</span><span data-en>Compiling agent reasoning into robot code</span></h2>
-            <p data-zh>编程智能体在仿真中定位错误、回滚并验证修复。生成的程序可直接控制真机，运行时无需调用大语言模型。</p>
-            <p data-en>A coding agent tests fixes in simulation and produces reusable programs. The same code runs on a physical robot without calling a language model.</p>
+            <h2><span data-zh>把智能体推理编译成真机控制程序</span><span data-en>Compiling agent reasoning into robot code</span></h2>
+            <p data-zh>编程智能体在仿真里自动查错、回滚并验证修复，产出可直接控制真机的代码——上机运行时不再依赖大模型。</p>
+            <p data-en>A coding agent diagnoses failures, rewinds simulation, and verifies fixes offline—compiling reusable robot code that runs on real hardware with zero runtime LLM calls.</p>
             <span class="read-report"><span data-zh>阅读报告</span><span data-en>Read report</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
           </a>
         </div>
@@ -1391,30 +1407,30 @@ footer{
       <section class="frame study-stack" aria-labelledby="stack-title">
         <div>
           <h2 id="stack-title"><span data-zh>全栈技术体系</span><span data-en>Our robotics stack</span></h2>
-          <p class="study-copy" data-zh>从任务推理、动作学习到全身控制，我们同时研发模型与机器人本体。现场的失败和人工纠正为下一轮训练与评测提供样本。</p>
-          <p class="study-copy" data-en>We develop the models and the robot together, from task reasoning to whole-body control. Failures and corrections from the field inform the next round of training and evaluation.</p>
-          <a class="stack-link" href="#leap-os"><span data-zh>Leap OS 演示与评测</span><span data-en>Leap OS demos and benchmarks</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p class="study-copy" data-zh>从高层推理、动作模型到全身控制，我们把算法和机器人本体放在一起打磨。现场跑出来的失败和人工纠偏，都会变成下一轮训练与评测的养料。</p>
+          <p class="study-copy" data-en>We co-develop our models and robot hardware from task reasoning down to whole-body control. Every failure and operator fix on the floor feeds straight back into the next training and eval cycle.</p>
+          <a class="stack-link" href="#leap-os"><span data-zh>查看 Leap OS 演示与评测</span><span data-en>Leap OS demos and benchmarks</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <dl class="research-layers">
           <div>
             <dt><span>System 2</span><span data-zh>任务推理与智能体</span><span data-en>Reasoning and agents</span></dt>
-            <dd data-zh>把作业目标拆成可以核验的步骤。遇到面单朝下或包裹重叠时，视觉语言模型可规划翻面、分件和重新检查的顺序。</dd>
-            <dd data-en>Divide a task into verifiable steps. When parcels overlap or a label faces down, a vision-language model can plan how to separate, turn and recheck each item.</dd>
+            <dd data-zh>把复杂的作业目标拆成一步步可检查的小动作。碰到面单朝下或包裹重叠，视觉语言模型会先判断怎么分件、翻面，再安排复查。</dd>
+            <dd data-en>Break complex tasks into verifiable steps. When parcels overlap or a label faces down, a vision-language model decides how to separate, flip, and recheck each item.</dd>
           </div>
           <div>
             <dt><span>System 1</span><span data-zh>操作基础模型</span><span data-en>Manipulation policies</span></dt>
-            <dd data-zh>用双臂示范做预训练，再通过监督微调、DAgger 和强化学习改进策略。模型从多路异步 RGB 观测中预测连续的 B 样条运动轨迹。</dd>
-            <dd data-en>Pretrain on bimanual demonstrations and refine policies with supervised fine-tuning, DAgger and reinforcement learning. Asynchronous RGB observations inform continuous B-spline trajectories.</dd>
+            <dd data-zh>先用大规模双臂示范做预训练，再结合微调、DAgger 和强化学习持续打磨。模型直接接收多路异步 RGB 画面，输出平滑连续的 90 Hz 双臂运动轨迹。</dd>
+            <dd data-en>Pretrain on large-scale bimanual demonstrations and refine with fine-tuning, DAgger, and RL. Asynchronous RGB streams map directly to continuous 90 Hz dual-arm trajectories.</dd>
           </div>
           <div>
             <dt><span>System 0</span><span data-zh>全身控制与自研本体</span><span data-en>Whole-body control and hardware</span></dt>
-            <dd data-zh>在安全约束内协调双臂、立柱和移动底盘。统一的硬件抽象层支持固定工位和立柱可旋转 360°、双臂独立升降的移动平台。</dd>
-            <dd data-en>Coordinate arms, column and base within safety constraints. A shared hardware interface supports fixed stations and mobile platforms with a rotating column and independent arm lifts.</dd>
+            <dd data-zh>在安全边界内统一调度双臂、旋转立柱和移动底盘。一套底层接口，同时支持固定工位和可 360° 旋转、双臂独立升降的移动平台。</dd>
+            <dd data-en>Coordinate arms, column, and mobile base inside strict safety limits. One hardware interface powers both fixed stations and our 360° rotating, dual-lift mobile platform.</dd>
           </div>
           <div>
-            <dt><span><span data-zh>数据与评测</span><span data-en>Data loop</span></span><span data-zh>从现场经验中学习</span><span data-en>Learning from deployment</span></dt>
-            <dd data-zh>从设备端和云端记录中提取失败、人工接管与恢复过程。将难例加入固定回归测试集，验证新模型后再分批发布。</dd>
-            <dd data-en>Collect failures, operator interventions and recoveries from edge and cloud logs. Turn these cases into regression tests and evaluate updates before a staged rollout.</dd>
+            <dt><span><span data-zh>数据闭环</span><span data-en>Data loop</span></span><span data-zh>从现场经验中学习</span><span data-en>Learning from deployment</span></dt>
+            <dd data-zh>把一线设备跑出来的失败案例、人工接管和恢复过程自动沉淀下来，编成固定的回归题库——新模型先在题库里过关，再分批推送到现场。</dd>
+            <dd data-en>Capture failures, operator interventions, and recoveries from live cells. Turn real edge cases into fixed regression suites that every new release must pass before rollout.</dd>
           </div>
         </dl>
       </section>
@@ -1427,12 +1443,12 @@ footer{
           <div>
             <p class="study-kicker"><span data-zh>编译执行</span><span data-en>Compiled execution</span><span>System 2</span></p>
             <h1 id="os-title">Leap OS Preview</h1>
-            <p class="os-subtitle" data-zh>把智能体的推理编译成控制程序</p>
-            <p class="os-subtitle" data-en>Compiling agent reasoning into control programs</p>
+            <p class="os-subtitle" data-zh>把智能体推理编译成真机控制程序</p>
+            <p class="os-subtitle" data-en>Compiling agent reasoning into robot control code</p>
           </div>
           <div>
-            <p class="study-copy" data-zh><span class="study-name">Leap-0.5</span> 探索如何从示范中学习动作，<span class="study-name">Leap OS Preview</span> 则研究如何在执行前生成控制程序。编程智能体在仿真中定位失败原因、回滚重试，最终生成可复用的 Python 程序。执行时无需调用大语言模型。</p>
-            <p class="study-copy" data-en><span class="study-name">Leap-0.5</span> learns coordinated motion from demonstrations. In a complementary study, <span class="study-name">Leap OS Preview</span> uses a coding agent to trace failures, rewind simulations and test fixes. It produces reusable Python programs that run without calling a language model.</p>
+            <p class="study-copy" data-zh><span class="study-name">Leap-0.5</span> 解决的是怎么从示范里学出流畅动作，<span class="study-name">Leap OS Preview</span> 则换了一条思路：把思考放在上机之前。编程智能体在仿真里自动定位报错、回滚状态并反复验证，最终编译出可复用的 Python 控制代码，真机运行时完全不调大模型。</p>
+            <p class="study-copy" data-en>While <span class="study-name">Leap-0.5</span> learns coordinated motion from demonstrations, <span class="study-name">Leap OS Preview</span> compiles reasoning ahead of time. A coding agent diagnoses failures, rewinds simulation, and verifies fixes—shipping reusable Python code that runs with zero LLM calls.</p>
             <div class="links-row">
               <a class="pill-btn solid" href="https://worldleap-ai.github.io/Leap-OS-Preview/" target="_blank" rel="noopener" data-en>Read technical report ↗</a>
               <a class="pill-btn solid" href="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" target="_blank" rel="noopener" data-zh>阅读中文技术报告 ↗</a>
@@ -1465,8 +1481,8 @@ footer{
         <details class="os-details">
           <summary><span data-zh>查看评测数据与执行逻辑</span><span data-en>Benchmarks and execution model</span></summary>
           <div class="os-method">
-            <p class="study-copy" data-zh>编程智能体将冻结的开放词汇视觉模型 SAM 3、腕部主动三维感知与闭环校验逻辑编译为控制程序。相同的上层程序可迁移到 UR12e 真机工位，无需重新训练神经网络。</p>
-            <p class="study-copy" data-en>The coding agent compiles frozen open-vocabulary vision (SAM 3), active wrist-based 3D geometry and closed-loop checks into control programs. The same high-level code transfers to a physical UR12e cell without neural retraining.</p>
+            <p class="study-copy" data-zh>编程智能体把开放词汇视觉模型（SAM 3）、腕部主动三维感知和闭环检查逻辑，直接编译成参数化的控制程序。同一套上层代码无需重训神经网络，就能直接迁移到 UR12e 真机工位运行。</p>
+            <p class="study-copy" data-en>The coding agent compiles frozen open-vocabulary vision (SAM 3), active wrist-based 3D geometry, and closed-loop checks into parameterized control code. The same high-level program transfers straight to a physical UR12e cell without neural retraining.</p>
             <p class="evaluation-date">RoboDojo-Sim · Verified v1.1 · <span data-zh>2026 年 12 月</span><span data-en>December 2026</span></p>
             <div class="kv-grid" aria-label="Key benchmark results">
               <div class="kv">
@@ -1529,8 +1545,8 @@ footer{
           <h1 class="c-h1" data-en>Bring intelligence into the real world.</h1>
           <h1 class="c-h1" data-zh>让智能走进<br>真实世界</h1>
 
-          <p class="c-lead" data-en>Help us teach robots new skills and put them to work. Our teams build models, design hardware and test both on the warehouse floor.</p>
-          <p class="c-lead" data-zh>从训练模型、设计机器人，到和客户一起调试产线，加入 WorldLeap，把你在实验室里验证的想法带到仓库现场。</p>
+          <p class="c-lead" data-en>Train the models, build the hardware, and stand beside customers as robots take over live warehouse shifts. Join WorldLeap to turn lab ideas into physical machines that actually work.</p>
+          <p class="c-lead" data-zh>从训练模型、造机器人，到扎进仓库和客户一起调产线——加入 WorldLeap，让你在实验室跑通的想法，真正在物理世界里干起活来。</p>
           <div class="c-hero-actions">
             <a class="pill-btn solid" href="#careers-roles" id="jump-roles-btn">
               <span data-en>View Open Roles ↓</span>
@@ -1548,11 +1564,11 @@ footer{
         <div class="wrap ed-grid">
           <aside class="ed-aside">
             <h2 class="ed-title" id="c-sec-prob">
-              <span data-en>Real Problems</span>
-              <span data-zh>技术命题</span>
+              <span data-en>Hard problems</span>
+              <span data-zh>我们在攻克什么</span>
             </h2>
-            <p class="ed-note" data-en>Not toy benchmarks—technical propositions from the physical world.</p>
-            <p class="ed-note" data-zh>不是模拟题，是真实世界的技术命题。</p>
+            <p class="ed-note" data-en>Not toy benchmarks—real engineering from the warehouse floor.</p>
+            <p class="ed-note" data-zh>不是纸上谈兵，全是真实物理世界抛来的考题。</p>
           </aside>
 
           <div class="ed-main">
@@ -1560,37 +1576,37 @@ footer{
               <div class="c-prop">
                 <span class="c-prop-tag" data-en>VLA · Reinforcement Learning</span>
                 <span class="c-prop-tag" data-zh>VLA · 强化学习</span>
-                <h3 data-en>Teach Robots to Act</h3>
-                <h3 data-zh>让机器人学会行动</h3>
-                <p data-en>Explore vision-language-action models and reinforcement learning to take intelligence from passive perception to real physical manipulation.</p>
-                <p data-zh>探索视觉—语言—动作模型与强化学习，让智能从感知走向真实操作。</p>
+                <h3 data-en>Teach robots to actually work</h3>
+                <h3 data-zh>教机器人动手干活</h3>
+                <p data-en>Build vision-language-action foundation models and RL pipelines so robots move past passively reading frames to finishing messy real-world tasks.</p>
+                <p data-zh>打磨视觉-语言-动作基础模型与强化学习，让机器人不只是“看懂画面”，而是能真正在杂乱桌面和流水线上稳稳把活干完。</p>
               </div>
 
               <div class="c-prop">
-                <span class="c-prop-tag" data-en>Control · Motion Planning</span>
-                <span class="c-prop-tag" data-zh>控制 · 运动规划</span>
-                <h3 data-en>Execute with Precision</h3>
-                <h3 data-zh>让机器人精准行动</h3>
-                <p data-en>Unify perception, decision-making, and whole-body control so arms and mobile bases operate reliably in unstructured environments.</p>
-                <p data-zh>融合感知、决策与控制，让机械臂与移动平台在复杂环境中稳定、准确地完成任务。</p>
+                <span class="c-prop-tag" data-en>Control · Whole-Body Planning</span>
+                <span class="c-prop-tag" data-zh>控制 · 全身运动规划</span>
+                <h3 data-en>Make arms and base move as one</h3>
+                <h3 data-zh>让双臂和底盘配合默契</h3>
+                <p data-en>Unify perception, planning, and whole-body control so dual arms, rotating columns, and mobile bases move smoothly and safely under real physical limits.</p>
+                <p data-zh>把感知、规划和全身控制拧成一股绳，让双臂、旋转立柱和移动底盘在真实物理约束下动作干脆、不抖不撞。</p>
               </div>
 
               <div class="c-prop">
-                <span class="c-prop-tag" data-en>Agent · World Models</span>
-                <span class="c-prop-tag" data-zh>Agent · 世界模型</span>
-                <h3 data-en>Generalize to Unseen Tasks</h3>
-                <h3 data-zh>让智能具备泛化能力</h3>
-                <p data-en>Build foundation models, agents, and simulation training systems that empower robots to adapt to tasks they have never seen before.</p>
-                <p data-zh>构建大模型、智能体与仿真训练体系，让机器人从容面对从未见过的新任务。</p>
+                <span class="c-prop-tag" data-en>Agents · Simulation &amp; Data Loop</span>
+                <span class="c-prop-tag" data-zh>Agent · 仿真与数据闭环</span>
+                <h3 data-en>Handle what wasn't in the script</h3>
+                <h3 data-zh>碰到新任务，也能举一反三</h3>
+                <p data-en>Build agents, high-fidelity simulation, and data flywheels so robots adapt on the fly to unseen parcels and changing layouts instead of replaying fixed scripts.</p>
+                <p data-zh>搭建智能体、高保真仿真和大规模数据闭环，让机器人不再死背固定剧本，遇上没见过的新包裹、新场景也能临场应变。</p>
               </div>
 
               <div class="c-prop">
-                <span class="c-prop-tag" data-en>Hardware · Field Delivery</span>
-                <span class="c-prop-tag" data-zh>真机 · 系统交付</span>
-                <h3 data-en>Create Real-World Value</h3>
-                <h3 data-zh>让技术真正创造价值</h3>
-                <p data-en>Close the loop across algorithms, control, hardware, and field deployment to bring lab breakthroughs onto live customer floors.</p>
-                <p data-zh>打通算法、控制、硬件与交付链路，把实验室能力带进真实业务现场。</p>
+                <span class="c-prop-tag" data-en>Hardware · Live Delivery</span>
+                <span class="c-prop-tag" data-zh>自研本体 · 现场交付</span>
+                <h3 data-en>Turn demos into 24/7 workcells</h3>
+                <h3 data-zh>把 Demo 变成经得起班次考验的产线</h3>
+                <p data-en>Own the loop from mechatronics to field commissioning—taking breakthroughs out of the lab and making them hold up across real warehouse shifts.</p>
+                <p data-zh>从机械电气到现场联调全链路闭环，走出实验室的温室，让每一台机器人在客户仓库里经得起真实班次的考验。</p>
               </div>
             </div>
           </div>
@@ -1602,34 +1618,34 @@ footer{
         <div class="wrap ed-grid">
           <aside class="ed-aside">
             <h2 class="ed-title" id="c-sec-cult">
-              <span data-en>Who We Look For</span>
+              <span data-en>Team &amp; benefits</span>
               <span data-zh>同路人与保障</span>
             </h2>
             <p class="ed-note" data-en>Do serious engineering, and live well.</p>
-            <p class="ed-note" data-zh>认真工作，也好好生活。</p>
+            <p class="ed-note" data-zh>认真做事，也好好生活。</p>
           </aside>
 
           <div class="ed-main">
             <div class="c-val-grid">
               <div class="c-val">
                 <b data-en>Passion</b><b data-zh>心怀热爱</b>
-                <span data-en>Deep curiosity for technology and genuine excitement to build.</span>
-                <span data-zh>对技术保有好奇，对创造充满热情。</span>
+                <span data-en>Genuinely curious about robotics and energized by building real things.</span>
+                <span data-zh>对机器人和前沿技术真的上心，享受亲手把东西做出来的过程。</span>
               </div>
               <div class="c-val">
                 <b data-en>Rigor</b><b data-zh>脚踏实地</b>
-                <span data-en>Start from engineering details and earn trust through craft.</span>
-                <span data-zh>从细节出发，用专业赢得信任。</span>
+                <span data-en>Sweat the engineering details and earn trust through what ships, not slides.</span>
+                <span data-zh>不浮在 PPT 里，从每一行代码、每一次真机调试的细节里攒出真本事。</span>
               </div>
               <div class="c-val">
                 <b data-en>Courage</b><b data-zh>敢于挑战</b>
-                <span data-en>Question default answers and pioneer new technical paths.</span>
-                <span data-zh>不满足于标准答案，勇于探索新路径。</span>
+                <span data-en>Question default playbooks and take on problems without textbook answers.</span>
+                <span data-zh>不迷信现成套路，愿意去啃还没标准答案的硬骨头。</span>
               </div>
               <div class="c-val">
                 <b data-en>Collaboration</b><b data-zh>协同共创</b>
-                <span data-en>Grow across disciplines—from research to real hardware delivery.</span>
-                <span data-zh>跨算法、控制、硬件与现场协同成长，彼此成就。</span>
+                <span data-en>Algorithms, control, hardware, and field teams sit at the same table to solve problems together.</span>
+                <span data-zh>算法、控制、硬件和现场交付坐在同一张桌子上解决问题，一起把事做成。</span>
               </div>
             </div>
 
@@ -1999,8 +2015,8 @@ footer{
 <dialog id="assessment" aria-labelledby="assess-title">
   <button class="dismiss" type="button"><svg class="icon" aria-hidden="true"><use href="#close"/></svg><span class="sr-only" data-zh>关闭</span><span class="sr-only" data-en>Close</span></button>
   <h2 id="assess-title"><span data-zh>预约工位评估</span><span data-en>Plan a pilot</span></h2>
-  <p data-zh>选择工序，简单介绍你的现场。我们可以一起评估设备接入、所需节拍和试点验收标准。</p>
-  <p data-en>Pick a task and describe your setup. We can review integration, throughput and acceptance criteria together.</p>
+  <p data-zh>挑一个您最想落地的环节，简单说说现场情况，我们会一起评估怎么接入、目标节拍怎么定。</p>
+  <p data-en>Pick a task and tell us a bit about your setup. We’ll review integration, throughput targets, and pilot acceptance together.</p>
   <div class="form-fields">
     <label><span data-zh>作业环节</span><span data-en>Task</span>
       <select id="task" autofocus>
@@ -2022,6 +2038,6 @@ footer{
   </div>
 </dialog>
 
-<script src="assets/home/site.js?v=reports1"></script>
+<script src="assets/home/site.js?v=polish1"></script>
 </body>
 </html>
