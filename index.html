@@ -3,156 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WorldLeap — Physical AI &amp; Bimanual Workstations Built for Production</title>
-<meta name="description" content="WorldLeap builds drop-in bimanual robotic workstations and full-stack Physical AI for 24/7 warehouse logistics and industrial operations.">
-<link rel="preload" as="image" href="./assets/hero-robot-dark.jpg">
-<link rel="stylesheet" href="./assets/fonts.css">
+<title>WorldLeap — Robots that adapt</title>
+<meta name="description" content="WorldLeap develops physical AI and dual-arm robots for warehouse operations, from weighing and scanning to parcel induction and packing.">
+
+<link rel="icon" href="assets/home/mark.webp">
 <style>
 :root{
-  --bg:#07090d;
-  --surface:#0d1117;
-  --surface-2:#131922;
-  --line:#1b2330;
-  --line-bright:#2c394b;
-  --ink:#f0f4f8;
-  --sub:#99a6b7;
-  --muted:#5e6b7c;
-  --accent:#2ee59d;
-  --accent-dim:rgba(46,229,157,.12);
-  --accent-border:rgba(46,229,157,.30);
-  --cyan:#7dd3fc;
-  --sans:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  --mono:"IBM Plex Mono","JetBrains Mono","SFMono-Regular",Consolas,"PingFang SC",monospace;
+  color-scheme:light;
+  --bg:#fbfbf8;
+  --surface:#f2f2ec;
+  --surface-2:#e7e7df;
+  --card:#ffffff;
+  --cinema:#0b0c0f;
+  --cinema-2:#14161b;
+  --ink:#131417;
+  --sub:rgba(19,20,23,.64);
+  --muted:rgba(19,20,23,.44);
+  --line:rgba(19,20,23,.10);
+  --line-strong:rgba(19,20,23,.20);
+  --signal:#e04819;
+  --green-bg:#dff1df;
+  --green-ink:#0b6825;
+  --green-line:rgba(11,104,37,.20);
+  --sand-bg:#f4efe2;
+  --sand-ink:#6b4f1d;
+  --sand-line:rgba(107,79,29,.18);
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --serif:"Baskervville","Iowan Old Style",Georgia,"Songti SC",serif;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
 }
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 15.5px/1.62 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
 body{
   min-height:100dvh;
   display:flex;
   flex-direction:column;
+  overflow-x:hidden;
+}
+
+::selection{
+  background:#fde2d6;
+  color:#131417;
 }
 
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:1.5px solid var(--accent);outline-offset:3px}
-.wrap{width:100%;max-width:1180px;margin:0 auto;padding-inline:clamp(20px,3.6vw,44px)}
-.wrap-narrow{width:100%;max-width:1040px;margin:0 auto;padding-inline:clamp(20px,3.6vw,36px)}
+img,svg,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-inline:clamp(20px,3.6vw,48px)}
+.wrap-narrow{width:100%;max-width:1100px;margin:0 auto;padding-inline:clamp(20px,3.6vw,44px)}
 
 /* Language visibility */
 html[data-lang="en"] [data-zh]{display:none !important}
 html[data-lang="zh"] [data-en]{display:none !important}
-
-/* =========================================================
-   FLOATING OVERLAY TOPBAR (4-TAB AUDIENCE NAVIGATION)
-   ========================================================= */
-header{
-  position:fixed;
-  top:0;
-  left:0;
-  right:0;
-  z-index:40;
-  border-bottom:1px solid rgba(255,255,255,.085);
-  background:linear-gradient(180deg,rgba(6,8,12,.78) 0%,rgba(6,8,12,.28) 100%);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-  transition:background .22s ease,border-color .22s ease;
-}
-header.solid{
-  background:rgba(7,9,13,.92);
-  border-bottom-color:var(--line);
-}
-.topbar{
-  height:62px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-.brand{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  font:600 15.5px/1 var(--mono);
-  letter-spacing:-.015em;
-  color:#fff;
-  flex:none;
-}
-.brand-mark{
-  width:15px;
-  height:15px;
-  border:1.5px solid var(--accent);
-  border-radius:2px;
-  position:relative;
-  display:inline-block;
-  flex:none;
-}
-.brand-mark::after{
-  content:"";
-  position:absolute;
-  inset:3px;
-  background:var(--accent);
-}
-
-.nav-right{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  min-width:0;
-}
-.tabs{
-  display:inline-flex;
-  align-items:center;
-  background:rgba(13,17,23,.78);
-  border:1px solid rgba(255,255,255,.13);
-  border-radius:6px;
-  padding:3px;
-  gap:2px;
-  overflow-x:auto;
-  scrollbar-width:none;
-}
-.tabs::-webkit-scrollbar{display:none}
-.tab-btn{
-  appearance:none;
-  border:0;
-  background:transparent;
-  color:var(--sub);
-  font:500 12.5px/1 var(--mono);
-  padding:7px 13px;
-  border-radius:4px;
-  cursor:pointer;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  white-space:nowrap;
-  transition:color .14s ease,background .14s ease;
-}
-.tab-btn:hover{color:#fff}
-.tab-btn[aria-selected="true"]{
-  background:rgba(255,255,255,.10);
-  color:#fff;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
-}
-.tab-dot{
-  width:6px;height:6px;border-radius:50%;
-  background:var(--accent);
-  box-shadow:0 0 8px var(--accent);
-  flex:none;
-}
-
-.lang-btn{
-  appearance:none;
-  border:1px solid rgba(255,255,255,.15);
-  background:rgba(13,17,23,.68);
-  color:var(--sub);
-  font:500 11.5px/1 var(--mono);
-  padding:8px 10px;
-  border-radius:6px;
-  cursor:pointer;
-  flex:none;
-  transition:border-color .14s ease,color .14s ease;
-}
-.lang-btn:hover{border-color:rgba(255,255,255,.32);color:#fff}
 
 /* Views */
 main{flex:1;display:flex;flex-direction:column}
@@ -160,665 +75,192 @@ main{flex:1;display:flex;flex-direction:column}
 .view.active{display:block}
 
 /* =========================================================
-   HOME — PART 1: FULL-BLEED 100SVH STUDIO HARDWARE HERO
+   SHARED PILL BUTTONS & STATUS BADGES
    ========================================================= */
-.hero-stage{
-  position:relative;
-  min-height:100svh;
-  width:100%;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  overflow:hidden;
-  background:#05070a;
-}
-.hero-media{
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-}
-.hero-media img{
-  width:100%;
-  height:100%;
-  display:block;
-  object-fit:cover;
-  object-position:70% center;
-}
-.hero-media::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:
-    linear-gradient(90deg,rgba(6,8,12,.93) 0%,rgba(6,8,12,.74) 40%,rgba(6,8,12,.15) 68%,rgba(6,8,12,.36) 100%),
-    linear-gradient(180deg,rgba(6,8,12,.45) 0%,transparent 24%,transparent 72%,rgba(7,9,13,.93) 100%);
-}
-
-.hero-content{
-  position:relative;
-  z-index:2;
-  flex:1;
-  display:flex;
-  align-items:center;
-  padding-top:88px;
-  padding-bottom:28px;
-}
-.hero-pitch{
-  max-width:620px;
-  display:grid;
-  gap:18px;
-}
-.eyebrow-tag{
+.pill-btn{
   display:inline-flex;
   align-items:center;
-  gap:9px;
-  font:500 11.5px/1.3 var(--mono);
-  letter-spacing:.07em;
-  text-transform:uppercase;
-  color:var(--accent);
+  gap:7px;
+  padding:10.5px 19px;
+  border-radius:999px;
+  border:1px solid var(--line-strong);
+  background:transparent;
+  color:var(--ink);
+  font:500 13.5px/1 var(--sans);
+  letter-spacing:-.01em;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease);
 }
-.eyebrow-dot{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--accent);
-  box-shadow:0 0 10px var(--accent);
-  flex:none;
-}
-.hero-h1{
-  margin:0;
-  font:600 clamp(35px,4.7vw,58px)/1.06 var(--sans);
-  letter-spacing:-.038em;
+.pill-btn:hover{
+  background:var(--ink);
+  border-color:var(--ink);
   color:#fff;
 }
-.hero-sub{
-  margin:0;
-  font:400 clamp(15.5px,1.32vw,17.8px)/1.65 var(--sans);
-  color:rgba(226,234,243,.82);
-  max-width:575px;
+.pill-btn.solid{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:#fff;
 }
-.hero-sub strong{color:#fff;font-weight:500}
-
-.hero-ctas{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:11px;
-  padding-top:6px;
-}
-.cta-primary{
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  padding:12px 18px;
-  border-radius:5px;
-  background:#f0f4f8;
-  color:#06090d;
-  font:600 12.5px/1 var(--mono);
-  letter-spacing:.02em;
-  text-transform:uppercase;
-  transition:background .16s ease,transform .16s ease;
-}
-.cta-primary .cta-dot{
-  width:7px;height:7px;border-radius:50%;
-  background:#059669;
-}
-.cta-primary:hover{
-  background:var(--accent);
-  color:#04110b;
+.pill-btn.solid:hover{
+  background:#2a2c32;
+  border-color:#2a2c32;
   transform:translateY(-1px);
 }
-.cta-primary:hover .cta-dot{background:#04110b}
-
-.cta-ghost{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:12px 16px;
-  border-radius:5px;
-  border:1px solid rgba(255,255,255,.22);
-  background:rgba(13,17,23,.55);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
+.pill-btn.white{
+  background:#fff;
+  border-color:#fff;
+  color:#0b0c0f;
+}
+.pill-btn.white:hover{
+  background:#eaeae4;
+  border-color:#eaeae4;
+  transform:translateY(-1px);
+}
+.pill-btn.glass{
+  background:rgba(255,255,255,.10);
+  border-color:rgba(255,255,255,.24);
   color:#fff;
-  font:500 12.5px/1 var(--mono);
-  transition:border-color .16s ease,color .16s ease,background .16s ease;
-}
-.cta-ghost:hover{
-  border-color:var(--accent);
-  color:var(--accent);
-  background:rgba(13,17,23,.85);
-}
-
-.cta-scroll{
-  font:400 12px/1 var(--mono);
-  color:rgba(226,234,243,.62);
-  padding:8px 6px;
-  transition:color .15s ease;
-}
-.cta-scroll:hover{color:var(--accent)}
-
-/* Bottom-Anchored Proof Metrics Bar */
-.hero-proof-bar{
-  position:relative;
-  z-index:2;
-  border-top:1px solid rgba(255,255,255,.11);
-  background:rgba(7,9,13,.66);
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
 }
-.proof-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-}
-.proof-item{
-  padding:16px 20px;
-  border-left:1px solid rgba(255,255,255,.09);
-  display:grid;
-  gap:3px;
-}
-.proof-item:first-child{
-  border-left:0;
-  padding-left:0;
-}
-.proof-val{
-  font:600 clamp(20px,2.1vw,26px)/1.12 var(--mono);
-  letter-spacing:-.03em;
-  color:#fff;
-  font-variant-numeric:tabular-nums;
-}
-.proof-val.accent{color:var(--accent)}
-.proof-val.cyan{color:var(--cyan)}
-.proof-lbl{
-  font:400 12.5px/1.4 var(--sans);
-  color:rgba(205,216,229,.75);
+.pill-btn.glass:hover{
+  background:rgba(255,255,255,.20);
+  border-color:rgba(255,255,255,.45);
 }
 
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  width:fit-content;
+  padding:4.5px 10px 4px;
+  border-radius:999px;
+  font:500 11.5px/1.1 var(--sans);
+  letter-spacing:-.005em;
+  background:var(--green-bg);
+  color:var(--green-ink);
+  border:1px solid var(--green-line);
+}
+.badge::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:currentColor;
+}
+.badge.warm{
+  background:var(--sand-bg);
+  color:var(--sand-ink);
+  border-color:var(--sand-line);
+}
+.badge.neutral{
+  background:rgba(19,20,23,.055);
+  color:var(--sub);
+  border-color:transparent;
+}
+.badge.neutral::before{display:none}
+
 /* =========================================================
-   SHARED EDITORIAL LAYOUT & GRID BACKDROP
+   SHARED EDITORIAL LAYOUT (CAREERS)
    ========================================================= */
-.editorial-surface{
-  background:
-    linear-gradient(to right,rgba(255,255,255,.016) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(255,255,255,.016) 1px,transparent 1px),
-    var(--bg);
-  background-size:52px 52px;
-}
 .ed-sec{
-  border-top:1px solid var(--line);
-  padding-block:clamp(54px,6.4vw,82px);
-  scroll-margin-top:62px;
+  padding-block:clamp(64px,7.5vw,104px);
+  border-bottom:1px solid var(--line);
+  scroll-margin-top:80px;
 }
+.ed-sec.no-border{border-bottom:0}
 .ed-grid{
   display:grid;
-  grid-template-columns:240px minmax(0,1fr);
-  gap:24px 48px;
+  grid-template-columns:250px minmax(0,1fr);
+  gap:28px 56px;
   align-items:start;
 }
 .ed-aside{
   position:sticky;
-  top:90px;
+  top:96px;
   display:grid;
   gap:8px;
 }
 .ed-title{
   margin:0;
-  font:500 clamp(23px,2.3vw,29px)/1.16 var(--sans);
-  letter-spacing:-.028em;
+  font:500 clamp(22px,2.2vw,28px)/1.16 var(--sans);
+  letter-spacing:-.032em;
   color:var(--ink);
 }
 .ed-note{
-  margin:2px 0 0;
-  font:400 13px/1.52 var(--sans);
+  margin:0;
+  font:400 13.5px/1.52 var(--sans);
   color:var(--muted);
-  max-width:215px;
+  max-width:220px;
 }
 .ed-main{
   min-width:0;
   display:grid;
-  gap:22px;
+  gap:28px;
 }
 .ed-lead{
   margin:0;
-  font:400 clamp(16.5px,1.6vw,19px)/1.6 var(--sans);
-  letter-spacing:-.014em;
+  font:400 clamp(18px,1.75vw,22px)/1.54 var(--sans);
+  letter-spacing:-.02em;
   color:var(--sub);
   max-width:780px;
+  text-wrap:pretty;
 }
 .ed-lead strong{color:var(--ink);font-weight:500}
-.ed-lead em{font-style:normal;color:var(--accent)}
-
-/* =========================================================
-   HOME SECTION 1: CUSTOMER-FIRST WORKSTATION CARDS
-   ========================================================= */
-.ws-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-}
-.ws-card{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:9px;
-  padding:20px 20px 22px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:16px;
-  transition:border-color .18s ease,background .18s ease,transform .18s ease;
-}
-.ws-card:hover{
-  border-color:var(--line-bright);
-  background:rgba(16,22,30,.96);
-  transform:translateY(-1px);
-}
-.ws-top{display:grid;gap:10px}
-.ws-status{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  font:500 10.5px/1.2 var(--mono);
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--accent);
-}
-.ws-status.rnd{color:var(--cyan)}
-.ws-status::before{
-  content:"";
-  width:5px;height:5px;border-radius:50%;
-  background:currentColor;
-}
-.ws-name{
-  margin:0;
-  font:600 18px/1.26 var(--sans);
-  letter-spacing:-.02em;
+.ed-lead em{
+  font-style:normal;
   color:var(--ink);
-}
-.ws-desc{
-  margin:0;
-  font:400 13.8px/1.6 var(--sans);
-  color:var(--sub);
-}
-.ws-foot{
-  padding-top:13px;
-  border-top:1px solid var(--line);
-  display:flex;
-  flex-wrap:wrap;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:6px 10px;
-}
-.ws-kpi{
-  font:600 15px/1.2 var(--mono);
-  color:#fff;
-  letter-spacing:-.02em;
-}
-.ws-kpi-sub{
-  font:400 11.5px/1.2 var(--mono);
-  color:var(--muted);
-}
-
-.sec-action-row{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px 20px;
-  padding-top:4px;
-}
-.inline-cta{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  font:500 12.5px/1.2 var(--mono);
-  color:var(--accent);
-  padding:9px 14px;
-  border-radius:6px;
-  background:var(--accent-dim);
-  border:1px solid var(--accent-border);
-  transition:background .16s ease,color .16s ease,border-color .16s ease;
-}
-.inline-cta:hover{
-  background:var(--accent);
-  border-color:var(--accent);
-  color:#04110b;
-}
-
-/* =========================================================
-   HOME SECTION 2: TRUSTED PARTNERSHIPS LOGO MARQUEE
-   ========================================================= */
-.partners-stack{
-  display:grid;
-  gap:28px;
-}
-.marquee-shell{
-  display:grid;
-  gap:14px;
-  width:100%;
-  overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%);
-  mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%);
-}
-.marquee-row{
-  display:flex;
-  overflow:hidden;
-  user-select:none;
-}
-.marquee-track{
-  display:flex;
-  flex:none;
-  gap:14px;
-  padding-right:14px;
-  will-change:transform;
-  animation:marquee-left 44s linear infinite;
-}
-.marquee-row.reverse .marquee-track{
-  animation-name:marquee-right;
-  animation-duration:40s;
-}
-.marquee-shell:hover .marquee-track,
-.marquee-shell:focus-within .marquee-track{
-  animation-play-state:paused;
-}
-@keyframes marquee-left{
-  from{transform:translate3d(0,0,0)}
-  to{transform:translate3d(-50%,0,0)}
-}
-@keyframes marquee-right{
-  from{transform:translate3d(-50%,0,0)}
-  to{transform:translate3d(0,0,0)}
-}
-
-.p-card{
-  position:relative;
-  flex:none;
-  width:224px;
-  height:86px;
-  padding:14px 22px;
-  border-radius:10px;
-  background:linear-gradient(180deg,rgba(18,24,33,.72) 0%,rgba(11,15,21,.88) 100%);
-  border:1px solid rgba(255,255,255,.075);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  transition:border-color .22s ease,background .22s ease,transform .22s ease;
-}
-.p-card:hover,
-.p-card:focus-visible{
-  border-color:rgba(255,255,255,.22);
-  background:linear-gradient(180deg,rgba(24,32,44,.92) 0%,rgba(14,19,27,.98) 100%);
-  outline:none;
-}
-.p-logo{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:var(--logo-w,144px);
-  height:var(--logo-h,30px);
-  transition:transform .24s cubic-bezier(.16,1,.3,1);
-}
-.p-card:hover .p-logo,
-.p-card:focus-visible .p-logo{
-  transform:scale(1.03);
-}
-.p-logo img{
-  position:absolute;
-  inset:0;
-  margin:auto;
-  max-width:100%;
-  max-height:100%;
-  width:auto;
-  height:auto;
-  object-fit:contain;
-  pointer-events:none;
-  user-select:none;
-  -webkit-user-drag:none;
-  transition:opacity .24s ease;
-}
-.p-logo .p-mono{opacity:.78}
-.p-logo .p-color{opacity:0}
-.p-card:hover .p-mono,
-.p-card:focus-visible .p-mono{opacity:0}
-.p-card:hover .p-color,
-.p-card:focus-visible .p-color{opacity:1}
-
-@media (prefers-reduced-motion:reduce){
-  .marquee-shell{-webkit-mask-image:none;mask-image:none}
-  .marquee-track{
-    animation:none !important;
-    flex-wrap:wrap;
-    width:100%;
-    padding-right:0;
-  }
-  .p-card[data-dup="true"]{display:none}
-}
-
-/* =========================================================
-   HOME SECTION 3: WHY IT SCALES (PLAIN-LANGUAGE MOAT + RESEARCH PREVIEW)
-   ========================================================= */
-.moat-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-}
-.moat-card{
-  background:rgba(13,17,23,.82);
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:18px 18px 20px;
-  display:grid;
-  gap:8px;
-}
-.moat-tag{
-  font:500 10.5px/1.2 var(--mono);
-  letter-spacing:.07em;
-  text-transform:uppercase;
-  color:var(--muted);
-}
-.moat-card h3{
-  margin:0;
-  font:600 16px/1.3 var(--sans);
-  letter-spacing:-.018em;
-  color:var(--ink);
-}
-.moat-card p{
-  margin:0;
-  font:400 13.5px/1.58 var(--sans);
-  color:var(--sub);
-}
-
-/* Interactive Hover-to-Expand Featured Research Card */
-.res-feature-card{
-  display:block;
-  position:relative;
-  background:
-    radial-gradient(circle at 88% 0%,rgba(46,229,157,.09),transparent 52%),
-    var(--surface);
-  border:1px solid var(--line-bright);
-  border-radius:10px;
-  padding:22px 24px;
-  cursor:pointer;
-  transition:border-color .2s ease,background .2s ease,transform .2s ease;
-}
-.res-feature-card:hover,
-.res-feature-card:focus-visible{
-  border-color:rgba(46,229,157,.52);
-  transform:translateY(-1px);
-}
-.rf-top{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px 14px;
-  font:500 11px/1.25 var(--mono);
-  letter-spacing:.06em;
-  margin-bottom:11px;
-}
-.rf-tag{color:var(--accent);text-transform:uppercase}
-.rf-pill{
-  color:var(--sub);
-  background:rgba(255,255,255,.03);
-  border:1px solid var(--line-bright);
-  padding:3px 9px;
-  border-radius:4px;
-}
-.rf-head-row{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  gap:18px;
-  align-items:end;
-}
-.rf-title{
-  margin:0;
-  font:600 clamp(19px,2.1vw,24px)/1.25 var(--sans);
-  letter-spacing:-.024em;
-  color:var(--ink);
-}
-.rf-one-liner{
-  margin:8px 0 0;
-  font:400 14px/1.6 var(--sans);
-  color:var(--sub);
-  max-width:680px;
-}
-.rf-one-liner code{
-  font:400 .86em var(--mono);
-  color:var(--accent);
-  background:var(--accent-dim);
-  border:1px solid var(--accent-border);
-  padding:1px 6px;
-  border-radius:4px;
-}
-.rf-read-btn{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  font:500 12px/1 var(--mono);
-  padding:10px 14px;
-  border-radius:6px;
-  background:var(--surface-2);
-  border:1px solid var(--line-bright);
-  color:var(--ink);
-  white-space:nowrap;
-  transition:border-color .16s ease,color .16s ease,background .16s ease;
-}
-.res-feature-card:hover .rf-read-btn,
-.res-feature-card:focus-visible .rf-read-btn{
-  border-color:var(--accent);
-  color:#04110b;
-  background:var(--accent);
-}
-.rf-drawer{
-  display:grid;
-  grid-template-rows:0fr;
-  opacity:0;
-  transition:grid-template-rows .32s cubic-bezier(.22,1,.36,1),opacity .26s ease,margin-top .32s ease;
-  margin-top:0;
-}
-.res-feature-card:hover .rf-drawer,
-.res-feature-card:focus-visible .rf-drawer,
-.res-feature-card:focus-within .rf-drawer{
-  grid-template-rows:1fr;
-  opacity:1;
-  margin-top:16px;
-}
-.rf-drawer-inner{overflow:hidden}
-.rf-drawer-content{
-  padding-top:15px;
-  border-top:1px solid var(--line);
-  display:grid;
-  gap:14px;
-}
-.rf-drawer-desc{
-  margin:0;
-  font:400 13.5px/1.64 var(--sans);
-  color:var(--sub);
-}
-.rf-metrics{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;
-}
-.rf-m{
-  background:var(--bg);
-  border:1px solid var(--line);
-  border-radius:6px;
-  padding:10px 12px;
-}
-.rf-m b{
-  display:block;
-  font:600 17px/1.15 var(--mono);
-  color:var(--ink);
-  letter-spacing:-.02em;
-}
-.rf-m b.hi{color:var(--accent)}
-.rf-m span{
-  display:block;
-  margin-top:4px;
-  font:400 11.5px/1.35 var(--sans);
-  color:var(--muted);
-}
-.rf-hint{
-  margin-top:12px;
-  font:400 11px/1.2 var(--mono);
-  color:var(--muted);
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
-.res-feature-card:hover .rf-hint{display:none}
-@media (hover:none){
-  .rf-drawer{grid-template-rows:1fr;opacity:1;margin-top:16px}
-  .rf-hint{display:none}
+  text-decoration:underline;
+  text-decoration-color:rgba(19,20,23,.22);
+  text-underline-offset:4px;
+  text-decoration-thickness:1px;
 }
 
 /* =========================================================
    SECONDARY SUBPAGES SHARED SHELL (SOLUTIONS / TECHNOLOGY / CAREERS)
    ========================================================= */
 .subpage-wrap{
-  padding-top:98px;
-  padding-bottom:76px;
-  background:
-    radial-gradient(circle at 50% 0%,rgba(46,229,157,.055),transparent 50%),
-    linear-gradient(to right,rgba(255,255,255,.017) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(255,255,255,.017) 1px,transparent 1px),
-    var(--bg);
-  background-size:100% 100%, 48px 48px, 48px 48px;
+  padding-top:116px;
+  padding-bottom:84px;
+  background:var(--bg);
   min-height:calc(100dvh - 80px);
 }
 .subpage-inner{
   display:grid;
-  gap:40px;
+  gap:56px;
 }
 .page-hero{
   display:grid;
-  gap:14px;
-  padding-bottom:26px;
+  gap:16px;
+  padding-bottom:36px;
   border-bottom:1px solid var(--line);
 }
 .page-kicker{
-  font:500 11.5px/1.3 var(--mono);
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--accent);
+  font:500 13px/1.3 var(--sans);
+  color:var(--muted);
 }
 .page-h1{
   margin:0;
-  font:600 clamp(28px,3.6vw,42px)/1.12 var(--sans);
-  letter-spacing:-.032em;
-  color:#fff;
-  max-width:820px;
+  font:500 clamp(32px,4.2vw,52px)/1.08 var(--sans);
+  letter-spacing:-.038em;
+  color:var(--ink);
+  max-width:860px;
+  text-wrap:balance;
+}
+html[data-lang="zh"] .page-h1{
+  letter-spacing:-.024em;
+  line-height:1.15;
 }
 .page-lead{
   margin:0;
-  font:400 clamp(15.5px,1.4vw,17.5px)/1.64 var(--sans);
+  font:400 clamp(16px,1.4vw,18.5px)/1.64 var(--sans);
   color:var(--sub);
   max-width:760px;
 }
 .block-sec{
   display:grid;
-  gap:18px;
+  gap:22px;
 }
 .block-head{
   display:flex;
@@ -829,12 +271,12 @@ main{flex:1;display:flex;flex-direction:column}
 }
 .block-head h2{
   margin:0;
-  font:600 20px/1.25 var(--sans);
-  letter-spacing:-.022em;
+  font:500 23px/1.22 var(--sans);
+  letter-spacing:-.028em;
   color:var(--ink);
 }
 .block-head span{
-  font:400 12px/1.3 var(--mono);
+  font:400 12.5px/1.3 var(--sans);
   color:var(--muted);
 }
 
@@ -843,87 +285,93 @@ main{flex:1;display:flex;flex-direction:column}
    ========================================================= */
 .sol-list{
   display:grid;
-  gap:14px;
+  gap:16px;
 }
 .sol-card{
-  background:var(--surface);
+  background:var(--card);
   border:1px solid var(--line);
-  border-radius:10px;
-  padding:22px 24px;
+  border-radius:18px;
+  padding:26px 28px;
   display:grid;
-  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
-  gap:20px 32px;
+  grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);
+  gap:22px 36px;
   align-items:start;
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease);
 }
-.sol-card:hover{border-color:var(--line-bright)}
-.sol-main{display:grid;gap:10px}
+.sol-card:hover{
+  border-color:var(--line-strong);
+  box-shadow:0 10px 28px rgba(19,20,23,.04);
+}
+.sol-main{display:grid;gap:12px}
 .sol-title{
   margin:0;
-  font:600 20px/1.25 var(--sans);
-  letter-spacing:-.022em;
-  color:#fff;
+  font:500 21px/1.25 var(--sans);
+  letter-spacing:-.026em;
+  color:var(--ink);
 }
 .sol-summary{
   margin:0;
-  font:400 14.2px/1.62 var(--sans);
+  font:400 14.5px/1.64 var(--sans);
   color:var(--sub);
 }
 .sol-specs{
-  background:var(--bg);
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:14px 16px;
+  background:var(--surface);
+  border-radius:14px;
+  padding:16px 18px;
   display:grid;
-  gap:10px;
+  gap:11px;
 }
 .spec-row{
   display:flex;
   justify-content:space-between;
   align-items:baseline;
-  gap:12px;
-  padding-top:9px;
-  border-top:1px solid rgba(255,255,255,.05);
-  font-size:13px;
+  gap:14px;
+  padding-top:10px;
+  border-top:1px solid rgba(19,20,23,.07);
+  font-size:13.5px;
 }
 .spec-row:first-child{padding-top:0;border-top:0}
 .spec-k{
-  font:400 11.5px/1.3 var(--mono);
+  font:450 12px/1.3 var(--sans);
   color:var(--muted);
   white-space:nowrap;
 }
 .spec-v{
-  font:500 13px/1.4 var(--sans);
+  font:500 13.5px/1.4 var(--sans);
   color:var(--ink);
   text-align:right;
 }
-.spec-v.hi{color:var(--accent);font-family:var(--mono)}
+.spec-v.hi{
+  color:var(--green-ink);
+  font-variant-numeric:tabular-nums;
+}
 
 .rec-grid{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
+  gap:16px;
 }
 .rec-card{
   background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:9px;
-  padding:18px 20px;
+  border-radius:16px;
+  padding:22px 24px;
   display:grid;
-  gap:9px;
+  gap:10px;
+  align-content:start;
 }
 .rec-badge{
-  font:500 11px/1.2 var(--mono);
-  color:var(--cyan);
-  letter-spacing:.04em;
+  font:500 12px/1.2 var(--sans);
+  color:var(--muted);
 }
 .rec-card h3{
   margin:0;
-  font:600 16px/1.3 var(--sans);
+  font:500 17px/1.3 var(--sans);
+  letter-spacing:-.02em;
   color:var(--ink);
 }
 .rec-card p{
   margin:0;
-  font:400 13.5px/1.58 var(--sans);
+  font:400 14px/1.6 var(--sans);
   color:var(--sub);
 }
 
@@ -931,59 +379,147 @@ main{flex:1;display:flex;flex-direction:column}
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   border:1px solid var(--line);
-  border-radius:9px;
-  background:var(--surface);
+  border-radius:18px;
+  background:var(--card);
   overflow:hidden;
 }
 .step-cell{
-  padding:18px 18px 20px;
+  padding:22px 22px 24px;
   border-left:1px solid var(--line);
   display:grid;
-  gap:7px;
+  gap:8px;
   align-content:start;
 }
 .step-cell:first-child{border-left:0}
 .step-tag{
-  font:500 11px/1.2 var(--mono);
-  color:var(--accent);
-  letter-spacing:.05em;
+  font:500 12px/1.2 var(--sans);
+  color:var(--muted);
 }
 .step-cell h3{
   margin:0;
-  font:600 15.5px/1.3 var(--sans);
+  font:500 16.5px/1.3 var(--sans);
+  letter-spacing:-.02em;
   color:var(--ink);
 }
 .step-cell p{
   margin:0;
-  font:400 13px/1.55 var(--sans);
+  font:400 13.5px/1.58 var(--sans);
   color:var(--sub);
 }
 
 .comm-banner{
-  background:
-    radial-gradient(circle at 90% 50%,rgba(46,229,157,.10),transparent 55%),
-    var(--surface);
-  border:1px solid var(--line-bright);
-  border-radius:10px;
-  padding:22px 24px;
+  background:var(--cinema);
+  color:#fff;
+  border-radius:20px;
+  padding:28px 32px;
   display:flex;
   flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
-  gap:16px 24px;
+  gap:18px 28px;
 }
-.comm-copy{display:grid;gap:5px;max-width:680px}
-.comm-copy h3{margin:0;font:600 18px/1.3 var(--sans);color:#fff}
-.comm-copy p{margin:0;font:400 13.8px/1.58 var(--sans);color:var(--sub)}
+.comm-copy{display:grid;gap:6px;max-width:680px}
+.comm-copy h3{margin:0;font:500 20px/1.28 var(--sans);letter-spacing:-.025em;color:#fff}
+.comm-copy p{margin:0;font:400 14.2px/1.6 var(--sans);color:rgba(255,255,255,.70)}
 
 /* =========================================================
-   TAB 3: TECHNOLOGY & RESEARCH (STACK MANIFEST + LEAP OS PREVIEW)
+   TAB 3: TECHNOLOGY & RESEARCH (ARCHITECTURAL STACK + LEAP OS)
    ========================================================= */
-.code-card{
-  background:var(--surface);
+.arch-card{
+  background:var(--card);
   border:1px solid var(--line);
-  border-radius:9px;
+  border-radius:18px;
   overflow:hidden;
+}
+.arch-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 14px;
+  padding:13px 22px;
+  border-bottom:1px solid var(--line);
+  background:var(--surface);
+  font:450 12px/1.2 var(--mono);
+  color:var(--muted);
+}
+.arch-bar .file{color:var(--ink);font-weight:500}
+.arch-bar .status{color:var(--green-ink)}
+
+.stack-rows{display:grid}
+.srow{
+  display:grid;
+  grid-template-columns:7.5em minmax(0,13.5em) minmax(0,1fr);
+  gap:16px;
+  align-items:baseline;
+  padding:18px 22px;
+  border-top:1px solid var(--line);
+  font-size:14.2px;
+  line-height:1.6;
+}
+.srow:first-child{border-top:0}
+.srow-id{
+  font:500 11.5px/1.4 var(--mono);
+  color:var(--muted);
+  letter-spacing:.04em;
+}
+.srow-id.loop{color:var(--green-ink)}
+.srow-name{
+  font:500 15px/1.4 var(--sans);
+  letter-spacing:-.018em;
+  color:var(--ink);
+}
+.srow-desc{color:var(--sub)}
+
+.paper{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:30px 32px 32px;
+  display:grid;
+  gap:24px;
+  scroll-margin-top:96px;
+}
+.res-hero-banner{
+  background:var(--surface);
+  border-radius:16px;
+  padding:24px 24px 22px;
+  display:grid;
+  gap:18px;
+}
+.res-hero-top{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 16px;
+}
+.res-hero-title{
+  margin:0;
+  font:500 clamp(23px,2.8vw,31px)/1.18 var(--sans);
+  letter-spacing:-.032em;
+  color:var(--ink);
+}
+.res-hero-sub{
+  margin:8px 0 0;
+  font:400 15px/1.6 var(--sans);
+  color:var(--sub);
+}
+.res-hero-sub code{
+  font:500 .88em var(--mono);
+  color:var(--green-ink);
+  background:var(--green-bg);
+  padding:1.5px 6px;
+  border-radius:5px;
+}
+
+/* Crisp Obsidian Code Specimen Frame */
+.code-specimen{
+  background:var(--cinema);
+  color:#d7dce2;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid rgba(19,20,23,.12);
 }
 .code-bar{
   display:flex;
@@ -992,108 +528,29 @@ main{flex:1;display:flex;flex-direction:column}
   justify-content:space-between;
   gap:8px 12px;
   padding:10px 16px;
-  border-bottom:1px solid var(--line);
-  background:rgba(255,255,255,.018);
+  border-bottom:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.03);
   font:400 11.5px/1.2 var(--mono);
-  color:var(--muted);
+  color:rgba(255,255,255,.52);
 }
-.code-bar .file{color:var(--sub)}
-.code-bar .status{color:var(--accent)}
-
-.stack-rows{display:grid}
-.srow{
-  display:grid;
-  grid-template-columns:7.2em minmax(0,13em) minmax(0,1fr);
-  gap:14px;
-  align-items:baseline;
-  padding:14px 18px;
-  border-top:1px solid var(--line);
-  font-size:13.8px;
-  line-height:1.56;
-}
-.srow:first-child{border-top:0}
-.srow-id{
-  font:500 12px/1.4 var(--mono);
-  color:var(--accent);
-  letter-spacing:.03em;
-}
-.srow-id.loop{color:var(--cyan)}
-.srow-name{
-  font:500 13.8px/1.4 var(--mono);
-  color:var(--ink);
-}
-.srow-desc{color:var(--sub)}
-
-.paper{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:24px 24px 26px;
-  display:grid;
-  gap:20px;
-  scroll-margin-top:80px;
-}
-.res-hero-banner{
-  background:
-    radial-gradient(circle at 85% 0%,rgba(46,229,157,.09),transparent 55%),
-    var(--bg);
-  border:1px solid var(--line-bright);
-  border-radius:8px;
-  padding:20px 20px 18px;
-  display:grid;
-  gap:16px;
-}
-.res-hero-top{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px 16px;
-  font:500 11.5px/1.3 var(--mono);
-}
-.paper-date{color:var(--accent);letter-spacing:.06em}
-.paper-tag{
-  color:var(--sub);
-  border:1px solid var(--line-bright);
-  background:var(--surface);
-  padding:3px 9px;
-  border-radius:4px;
-}
-.res-hero-title{
-  margin:0;
-  font:600 clamp(22px,2.8vw,29px)/1.22 var(--sans);
-  letter-spacing:-.026em;
-  color:var(--ink);
-}
-.res-hero-sub{
-  margin:6px 0 0;
-  font:400 14.5px/1.55 var(--sans);
-  color:var(--sub);
-}
-.res-hero-sub code{
-  font:400 .88em var(--mono);
-  color:var(--accent);
-  background:var(--accent-dim);
-  border:1px solid var(--accent-border);
-  padding:1px 6px;
-  border-radius:4px;
-}
+.code-bar .file{color:rgba(255,255,255,.85)}
+.code-bar .status{color:#6ee7a8}
 .code-body{
   margin:0;
   padding:16px 18px;
   font:400 13px/1.75 var(--mono);
-  color:var(--sub);
+  color:#c9d1d9;
   overflow-x:auto;
 }
-.ln{color:#3d4856;user-select:none;display:inline-block;width:2.2em}
-.kw{color:var(--cyan)}
-.fn{color:#e8edf2}
-.cm{color:#5e6c7e}
-.ok{color:var(--accent)}
+.ln{color:rgba(255,255,255,.26);user-select:none;display:inline-block;width:2.2em}
+.kw{color:#93c5fd}
+.fn{color:#ffffff}
+.cm{color:rgba(255,255,255,.44)}
+.ok{color:#6ee7a8}
 
 .paper-abs{
   margin:0;
-  font-size:14.5px;
+  font-size:15px;
   line-height:1.72;
   color:var(--sub);
 }
@@ -1103,43 +560,48 @@ main{flex:1;display:flex;flex-direction:column}
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   border:1px solid var(--line);
-  border-radius:7px;
-  background:var(--bg);
+  border-radius:14px;
+  background:var(--surface);
   overflow:hidden;
 }
 .kv{
-  padding:13px 15px;
+  padding:16px 18px;
   border-left:1px solid var(--line);
   min-width:0;
 }
 .kv:first-child{border-left:0}
 .kv b{
   display:block;
-  font:600 21px/1.15 var(--mono);
-  letter-spacing:-.03em;
+  font:500 24px/1.12 var(--sans);
+  letter-spacing:-.035em;
   color:var(--ink);
   font-variant-numeric:tabular-nums;
 }
-.kv b.hi{color:var(--accent)}
+.kv b.hi{color:var(--green-ink)}
 .kv span{
   display:block;
-  margin-top:5px;
-  font:400 12px/1.45 var(--sans);
-  color:var(--muted);
+  margin-top:6px;
+  font:400 12.5px/1.48 var(--sans);
+  color:var(--sub);
 }
 
+.media-note{
+  margin:0;
+  font:400 12.5px/1.3 var(--sans);
+  color:var(--muted);
+}
 .media-row{
   display:grid;
   grid-template-columns:minmax(0,1.925fr) minmax(0,1fr);
-  gap:14px;
+  gap:16px;
   align-items:stretch;
 }
 .vid-box{
   margin:0;
-  background:var(--bg);
+  background:var(--surface);
   border:1px solid var(--line);
-  border-radius:7px;
-  padding:9px 9px 10px;
+  border-radius:14px;
+  padding:11px 11px 12px;
   display:flex;
   flex-direction:column;
   min-width:0;
@@ -1148,73 +610,50 @@ main{flex:1;display:flex;flex-direction:column}
   display:flex;
   justify-content:space-between;
   gap:8px;
-  font:400 11.5px/1.3 var(--mono);
+  font:450 12px/1.3 var(--sans);
   color:var(--sub);
-  padding-bottom:7px;
-  white-space:nowrap;
+  padding:0 3px 9px;
+  flex-wrap:wrap;
+  white-space:normal;
 }
-.vid-cap i{font-style:normal;color:var(--accent)}
-.vid-box.real video{width:100%;aspect-ratio:16/9;display:block;background:#050709;border-radius:4px;object-fit:contain}
-.vid-box.sim video{width:100%;aspect-ratio:640/720;display:block;background:#050709;border-radius:4px;object-fit:contain}
+.vid-cap i{font-style:normal;color:var(--muted)}
+.vid-box.real video{width:100%;aspect-ratio:16/9;display:block;background:#0a0b0e;border-radius:9px;object-fit:contain}
+.vid-box.sim video{width:100%;aspect-ratio:640/720;display:block;background:#0a0b0e;border-radius:9px;object-fit:contain}
 
-.links-row{display:flex;flex-wrap:wrap;gap:10px;padding-top:2px}
-.btn{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  font:500 12.5px/1 var(--mono);
-  padding:11px 15px;
-  border-radius:6px;
-  border:1px solid var(--line-bright);
-  background:var(--surface-2);
-  color:var(--ink);
-  transition:border-color .14s ease,background .14s ease,color .14s ease;
-}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.primary{
-  background:var(--accent);
-  border-color:var(--accent);
-  color:#06110c;
-  font-weight:600;
-}
-.btn.primary:hover{
-  background:#4bf0ae;
-  border-color:#4bf0ae;
-  color:#04100a;
-}
+.links-row{display:flex;flex-wrap:wrap;gap:10px;padding-top:4px}
 
 /* =========================================================
-   TAB 4: CAREERS (OPENAI × ARCHON MINIMALIST EDITORIAL STYLE)
+   CAREERS
    ========================================================= */
 .careers-wrap{
-  padding-top:62px;
-  background:
-    radial-gradient(circle at 50% 0%,rgba(46,229,157,.05),transparent 46%),
-    linear-gradient(to right,rgba(255,255,255,.015) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(255,255,255,.015) 1px,transparent 1px),
-    var(--bg);
-  background-size:100% 100%, 52px 52px, 52px 52px;
+  padding-top:96px;
+  background:var(--bg);
   min-height:calc(100dvh - 80px);
 }
 .c-hero{
-  padding-block:clamp(52px,6.5vw,84px) clamp(44px,5.2vw,68px);
+  padding-block:clamp(36px,4.5vw,60px) clamp(44px,5.2vw,68px);
+  border-bottom:1px solid var(--line);
 }
 .c-hero-inner{
-  max-width:820px;
+  max-width:840px;
   display:grid;
   gap:18px;
 }
 .c-h1{
   margin:0;
-  font:600 clamp(34px,4.5vw,54px)/1.08 var(--sans);
-  letter-spacing:-.036em;
-  color:#fff;
+  font:500 clamp(36px,4.8vw,60px)/1.06 var(--sans);
+  letter-spacing:-.04em;
+  color:var(--ink);
+}
+html[data-lang="zh"] .c-h1{
+  letter-spacing:-.026em;
+  line-height:1.14;
 }
 .c-lead{
   margin:0;
-  font:400 clamp(15.5px,1.4vw,18px)/1.66 var(--sans);
+  font:400 clamp(16px,1.4vw,18.5px)/1.66 var(--sans);
   color:var(--sub);
-  max-width:720px;
+  max-width:740px;
 }
 .c-lead strong{color:var(--ink);font-weight:500}
 .c-chain{
@@ -1222,15 +661,15 @@ main{flex:1;display:flex;flex-direction:column}
   flex-wrap:wrap;
   align-items:center;
   gap:8px;
-  font:400 12px/1.2 var(--mono);
+  font:450 13px/1.2 var(--sans);
   color:var(--sub);
   padding-top:2px;
 }
 .c-chain span{
-  padding:5px 10px;
-  border:1px solid var(--line-bright);
-  border-radius:4px;
-  background:rgba(13,17,23,.75);
+  padding:6px 13px;
+  border-radius:999px;
+  background:var(--surface);
+  border:1px solid var(--line);
   color:var(--ink);
 }
 .c-chain i{font-style:normal;color:var(--muted)}
@@ -1242,39 +681,33 @@ main{flex:1;display:flex;flex-direction:column}
   padding-top:6px;
 }
 
-/* Hairline 2x2 Technical Propositions Matrix */
+/* 2x2 Technical Propositions Matrix */
 .c-prop-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:rgba(13,17,23,.84);
-  overflow:hidden;
+  gap:16px;
 }
 .c-prop{
-  padding:22px 24px;
+  padding:24px 26px;
   display:grid;
-  gap:8px;
-  border-top:1px solid var(--line);
-  border-left:1px solid var(--line);
+  gap:9px;
+  background:var(--surface);
+  border-radius:18px;
+  border:1px solid rgba(19,20,23,.06);
 }
-.c-prop:nth-child(1),.c-prop:nth-child(2){border-top:0}
-.c-prop:nth-child(2n+1){border-left:0}
 .c-prop-tag{
-  font:500 11px/1.2 var(--mono);
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:var(--accent);
+  font:500 12px/1.2 var(--sans);
+  color:var(--muted);
 }
 .c-prop h3{
   margin:0;
-  font:600 17.5px/1.28 var(--sans);
-  letter-spacing:-.02em;
-  color:#fff;
+  font:500 19px/1.28 var(--sans);
+  letter-spacing:-.024em;
+  color:var(--ink);
 }
 .c-prop p{
   margin:0;
-  font:400 13.8px/1.6 var(--sans);
+  font:400 14.2px/1.62 var(--sans);
   color:var(--sub);
 }
 
@@ -1286,22 +719,22 @@ main{flex:1;display:flex;flex-direction:column}
   border-bottom:1px solid var(--line);
 }
 .c-val{
-  padding:18px 18px 18px 0;
+  padding:20px 20px 20px 0;
   display:grid;
-  gap:5px;
+  gap:6px;
   align-content:start;
 }
 .c-val + .c-val{
-  padding-left:18px;
+  padding-left:20px;
   border-left:1px solid var(--line);
 }
 .c-val b{
-  font:600 15px/1.3 var(--sans);
-  color:#fff;
-  letter-spacing:-.015em;
+  font:500 16px/1.3 var(--sans);
+  color:var(--ink);
+  letter-spacing:-.018em;
 }
 .c-val span{
-  font:400 13px/1.52 var(--sans);
+  font:400 13.5px/1.55 var(--sans);
   color:var(--sub);
 }
 
@@ -1311,17 +744,16 @@ main{flex:1;display:flex;flex-direction:column}
   align-items:center;
   justify-content:space-between;
   gap:10px 20px;
-  padding:14px 18px;
+  padding:16px 22px;
   background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:7px;
+  border-radius:14px;
 }
 .c-ben-items{
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  gap:10px 22px;
-  font:400 13.5px/1.4 var(--sans);
+  gap:10px 24px;
+  font:450 14px/1.4 var(--sans);
   color:var(--ink);
 }
 .c-ben-items span{
@@ -1331,42 +763,44 @@ main{flex:1;display:flex;flex-direction:column}
 }
 .c-ben-items span::before{
   content:"";
-  width:5px;height:5px;border-radius:50%;
-  background:var(--accent);
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--green-ink);
 }
 .c-ben-note{
-  font:400 11.5px/1.4 var(--mono);
+  font:400 12px/1.4 var(--sans);
   color:var(--muted);
 }
 
-/* OpenAI-Style Clean Open Roles Directory & Location Filters */
+/* Pill Location Filters & Clean Open Roles Directory */
 .c-filters{
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  gap:6px;
+  gap:7px;
 }
 .c-filter-btn{
   appearance:none;
-  border:1px solid var(--line-bright);
+  border:1px solid var(--line-strong);
   background:transparent;
   color:var(--sub);
-  font:500 12px/1 var(--mono);
-  padding:8px 13px;
-  border-radius:5px;
+  font:500 13px/1 var(--sans);
+  padding:9px 16px;
+  border-radius:999px;
   cursor:pointer;
-  transition:border-color .15s ease,color .15s ease,background .15s ease;
+  transition:border-color .18s var(--ease),color .18s var(--ease),background .18s var(--ease);
 }
-.c-filter-btn:hover{color:#fff;border-color:rgba(255,255,255,.32)}
+.c-filter-btn:hover{color:var(--ink);border-color:var(--ink)}
 .c-filter-btn.active{
   background:var(--ink);
   border-color:var(--ink);
-  color:#06090d;
+  color:#fff;
 }
 
 .c-groups{
   display:grid;
-  gap:28px;
+  gap:32px;
 }
 .c-group[hidden]{display:none !important}
 .c-group-head{
@@ -1374,19 +808,18 @@ main{flex:1;display:flex;flex-direction:column}
   align-items:baseline;
   justify-content:space-between;
   gap:12px;
-  padding-bottom:10px;
-  border-bottom:1px solid var(--line-bright);
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line-strong);
 }
 .c-group-head h3{
   margin:0;
-  font:600 16.5px/1.3 var(--sans);
-  letter-spacing:-.018em;
-  color:#fff;
+  font:500 18px/1.3 var(--sans);
+  letter-spacing:-.022em;
+  color:var(--ink);
 }
 .c-group-head span{
-  font:400 11.5px/1.2 var(--mono);
+  font:450 12px/1.2 var(--sans);
   color:var(--muted);
-  letter-spacing:.04em;
 }
 .c-role-list{display:grid}
 .c-role-row{
@@ -1394,38 +827,37 @@ main{flex:1;display:flex;flex-direction:column}
   align-items:center;
   justify-content:space-between;
   gap:16px;
-  padding:13px 4px;
+  padding:15px 6px;
   border-bottom:1px solid var(--line);
-  transition:background .14s ease,padding-inline .14s ease;
+  border-radius:8px;
+  transition:background .16s var(--ease),padding-inline .16s var(--ease);
 }
 .c-role-row[hidden]{display:none !important}
 .c-role-row:hover{
-  background:rgba(255,255,255,.024);
-  padding-inline:10px;
+  background:var(--surface);
+  padding-inline:14px;
 }
 .c-role-title{
-  font:400 14.5px/1.4 var(--sans);
+  font:450 15px/1.4 var(--sans);
   color:var(--ink);
-  transition:color .14s ease;
 }
-.c-role-row:hover .c-role-title{color:#fff}
 .c-role-right{
   display:inline-flex;
   align-items:center;
-  gap:18px;
+  gap:20px;
   flex:none;
 }
 .c-role-loc{
-  font:400 12px/1.2 var(--mono);
+  font:400 13px/1.2 var(--sans);
   color:var(--sub);
 }
 .c-role-apply{
-  font:500 12px/1 var(--mono);
+  font:500 13px/1 var(--sans);
   color:var(--muted);
-  transition:color .14s ease,transform .14s ease;
+  transition:color .16s var(--ease),transform .16s var(--ease);
 }
 .c-role-row:hover .c-role-apply{
-  color:var(--accent);
+  color:var(--ink);
   transform:translateX(2px);
 }
 
@@ -1434,27 +866,25 @@ main{flex:1;display:flex;flex-direction:column}
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  gap:8px 12px;
-  font:400 13px/1.4 var(--mono);
+  gap:8px 14px;
+  font:400 14px/1.4 var(--sans);
   color:var(--sub);
 }
 .c-flow b{color:var(--ink);font-weight:500}
 .c-flow i{font-style:normal;color:var(--muted)}
 
 .c-contact-box{
-  background:
-    radial-gradient(circle at 92% 0%,rgba(46,229,157,.10),transparent 52%),
-    var(--surface);
-  border:1px solid var(--line-bright);
-  border-radius:10px;
-  padding:24px 26px;
+  background:var(--card);
+  border:1px solid var(--line-strong);
+  border-radius:20px;
+  padding:28px 30px;
   display:grid;
-  gap:20px;
+  gap:22px;
 }
 .c-contact-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px 28px;
+  gap:18px 32px;
 }
 .c-field{
   display:grid;
@@ -1462,125 +892,106 @@ main{flex:1;display:flex;flex-direction:column}
   align-content:start;
 }
 .c-field-lbl{
-  font:500 11px/1.2 var(--mono);
-  letter-spacing:.06em;
-  text-transform:uppercase;
+  font:500 12px/1.2 var(--sans);
   color:var(--muted);
 }
 .c-field-val{
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  gap:8px;
-  font:500 15px/1.35 var(--mono);
-  color:#fff;
+  gap:10px;
+  font:500 16px/1.35 var(--sans);
+  color:var(--ink);
 }
-.c-field-val.sans{
-  font-family:var(--sans);
-  font-size:14.5px;
-}
-.c-field-val a:hover{color:var(--accent)}
+.c-field-val a:hover{text-decoration:underline;text-underline-offset:3px}
 .c-copy-btn{
   appearance:none;
-  border:1px solid var(--line-bright);
-  background:var(--surface-2);
-  color:var(--sub);
-  font:500 10.5px/1 var(--mono);
-  padding:4px 8px;
-  border-radius:4px;
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--ink);
+  font:500 11.5px/1 var(--sans);
+  padding:5px 11px;
+  border-radius:999px;
   cursor:pointer;
-  transition:border-color .14s ease,color .14s ease;
+  transition:background .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease);
 }
-.c-copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+.c-copy-btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 .c-contact-foot{
-  padding-top:16px;
+  padding-top:18px;
   border-top:1px solid var(--line);
   display:flex;
   flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
-  gap:12px 20px;
+  gap:14px 22px;
 }
 .c-contact-foot span{
-  font:400 13px/1.5 var(--sans);
+  font:400 14px/1.5 var(--sans);
   color:var(--sub);
 }
 
 /* =========================================================
-   MINIMAL FOOTER
+   QUIET MINIMAL DAYLIGHT FOOTER
    ========================================================= */
 footer{
   border-top:1px solid var(--line);
-  background:#05070a;
+  background:var(--bg);
 }
 .foot-bottom{
-  padding-block:22px;
+  padding-block:28px;
   display:flex;
   flex-wrap:wrap;
   justify-content:space-between;
   align-items:center;
-  gap:10px 24px;
-  font:400 12px/1.5 var(--mono);
+  gap:12px 24px;
+  font:400 13px/1.5 var(--sans);
   color:var(--muted);
 }
 .foot-brand{
   display:inline-flex;
   align-items:center;
   gap:10px;
-  color:var(--sub);
+  color:var(--ink);
+  font-weight:500;
 }
 .foot-meta{
   display:flex;
   flex-wrap:wrap;
-  gap:20px;
+  gap:22px;
 }
+.foot-meta a{color:var(--sub);transition:color .16s var(--ease)}
 .foot-meta a:hover{color:var(--ink)}
 
 /* =========================================================
    RESPONSIVE BREAKPOINTS
    ========================================================= */
-@media (max-width:980px){
-  .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .proof-item:nth-child(1),.proof-item:nth-child(3){border-left:0;padding-left:0}
-  .proof-item:nth-child(n+3){border-top:1px solid rgba(255,255,255,.09)}
-  .ed-grid{grid-template-columns:1fr;gap:18px}
+@media (max-width:1024px){
+  .ed-grid{grid-template-columns:1fr;gap:20px}
   .ed-aside{position:static}
   .ed-note{max-width:none}
-  .ws-grid,.moat-grid,.rec-grid{grid-template-columns:1fr}
-  .sol-card{grid-template-columns:1fr}
+  .rec-grid{grid-template-columns:1fr}
+  .sol-card{grid-template-columns:minmax(0,1fr)}
   .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .step-cell:nth-child(3){border-left:0}
   .step-cell:nth-child(n+3){border-top:1px solid var(--line)}
   .c-prop-grid{grid-template-columns:1fr}
-  .c-prop{border-left:0 !important;border-top:1px solid var(--line) !important}
-  .c-prop:first-child{border-top:0 !important}
   .c-val-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .c-val:nth-child(3){border-left:0;padding-left:0}
   .c-val:nth-child(n+3){border-top:1px solid var(--line)}
   .c-contact-grid{grid-template-columns:1fr}
-  .rf-head-row{grid-template-columns:1fr}
-  .rf-read-btn{justify-self:start}
-  .rf-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:720px){
-  .topbar{gap:8px}
-  .brand span:last-child{font-size:14px}
-  .tab-btn{font-size:11.5px;padding:6px 10px}
-  .lang-btn{padding:7px 8px;font-size:11px}
-  .hero-content{padding-top:96px}
-  .hero-media img{object-position:76% center;opacity:.55}
-  .srow{grid-template-columns:1fr;gap:3px;padding:12px 14px}
-  .p-card{width:206px;height:78px;padding:12px 16px}
+@media (max-width:740px){
+  .srow{grid-template-columns:1fr;gap:4px;padding:15px 18px}
   .steps-grid{grid-template-columns:1fr}
   .step-cell{border-left:0 !important;border-top:1px solid var(--line)}
   .step-cell:first-child{border-top:0}
   .kv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kv:nth-child(3){border-left:0}
   .kv:nth-child(n+3){border-top:1px solid var(--line)}
-  .media-row{grid-template-columns:1fr}
+  .media-row{grid-template-columns:minmax(0,1fr)}
   .vid-box.sim{max-width:420px}
-  .paper{padding:18px 16px 20px}
-  .res-hero-banner{padding:16px 14px}
+  .paper{padding:20px 18px 24px}
+  .res-hero-banner{padding:18px 16px}
   .c-val-grid{grid-template-columns:1fr}
   .c-val{border-left:0 !important;padding-left:0 !important;border-top:1px solid var(--line)}
   .c-val:first-child{border-top:0}
@@ -1588,606 +999,335 @@ footer{
   .c-role-right{width:100%;justify-content:space-between}
 }
 </style>
+<link rel="stylesheet" href="assets/home/site.css">
 </head>
 <body data-view="home">
-
+<svg class="icons" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8q0-2.2 1.95-1.15l12 7.1q1.95 1.25 0 2.5l-12 7.1Q6 21.4 6 19.2Z"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
 <header id="site-header">
-  <div class="wrap topbar">
-    <a class="brand" href="#home" data-nav="home">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span>WorldLeap</span>
-    </a>
-
-    <div class="nav-right">
-      <div class="tabs" role="tablist" aria-label="Primary navigation">
-        <button class="tab-btn" type="button" role="tab" id="tab-home" aria-controls="view-home" aria-selected="true" data-tab="home">
-          <span data-en>Home</span><span data-zh>首页</span>
-        </button>
-        <button class="tab-btn" type="button" role="tab" id="tab-solutions" aria-controls="view-solutions" aria-selected="false" data-tab="solutions">
-          <span data-en>Solutions</span><span data-zh>产品与方案</span>
-        </button>
-        <button class="tab-btn" type="button" role="tab" id="tab-technology" aria-controls="view-technology" aria-selected="false" data-tab="technology">
-          <span data-en>Technology</span><span data-zh>技术与研究</span>
-          <span class="tab-dot" aria-hidden="true"></span>
-        </button>
-        <button class="tab-btn" type="button" role="tab" id="tab-careers" aria-controls="view-careers" aria-selected="false" data-tab="careers">
-          <span data-en>Careers</span><span data-zh>加入我们</span>
-        </button>
-      </div>
-      <button class="lang-btn" type="button" id="lang-toggle" aria-label="Switch language">中文</button>
+  <div class="nav-inner">
+    <a class="brand" href="#home"><img class="brand-mark" src="assets/home/mark.webp" alt="" width="43" height="21">WorldLeap</a>
+    <nav id="nav-links" aria-label="WorldLeap">
+      <a href="#home" data-tab="home" id="tab-home" aria-current="page"><span data-en>Home</span><span data-zh>首页</span></a>
+      <a href="#solutions" data-tab="solutions" id="tab-solutions"><span data-en>Solutions</span><span data-zh>产品与方案</span></a>
+      <a href="#technology" data-tab="technology" id="tab-technology"><span data-en>Technology</span><span data-zh>技术与研究</span></a>
+      <a href="#careers" data-tab="careers" id="tab-careers"><span data-en>Careers</span><span data-zh>加入我们</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" id="lang-toggle"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span data-zh lang="en">EN</span><span data-en lang="zh-CN">中文</span></button>
+      <button class="nav-cta" type="button" data-contact><span data-en>Get in touch</span><span data-zh>预约评估</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></button>
+      <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="nav-links"><span class="sr-only" data-en>Menu</span><span class="sr-only" data-zh>菜单</span></button>
     </div>
   </div>
 </header>
 
 <main>
-
-  <!-- =========================================================
-       VIEW 1: HOME (Customer Value → Partner Proof → Core Moat)
-       ========================================================= -->
-  <section class="view active" id="view-home" role="tabpanel" aria-labelledby="tab-home">
-
-    <!-- 100svh Full-Bleed Dark-Studio Hardware Hero (Jargon-free positioning) -->
-    <div class="hero-stage">
-      <div class="hero-media" aria-hidden="true">
-        <img src="assets/hero-robot-dark.jpg" alt="WorldLeap dual-arm robotic platform" fetchpriority="high">
-      </div>
-
-      <div class="wrap hero-content">
-        <div class="hero-pitch">
-          <div class="eyebrow-tag">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span data-en>General-Purpose Physical AI · Built for 24/7 Operations</span>
-            <span data-zh>面向 7×24 真实产线交付的通用智能机器人公司</span>
-          </div>
-
-          <h1 class="hero-h1" data-en>Drop-in bimanual robots for real production floors.</h1>
-          <h1 class="hero-h1" data-zh>为真实产线而生的通用双臂智能工位。</h1>
-
-          <p class="hero-sub" data-en>
-            <strong>WorldLeap</strong> builds general-purpose Physical AI starting with high-throughput warehouse logistics—plugging directly into existing conveyors and WMS to automate parcel weighing, induction, packing, and picking while continuously improving across your fleet.
-          </p>
-          <p class="hero-sub" data-zh>
-            <strong>WorldLeap</strong> 以高节拍仓储物流为起点打造全栈通用物理智能——无需改造既有输送线与 WMS，即可自动化完成称重扫码、动态供包与打包拣选，支持现场异常自主恢复与「一人多机值守」，并在真实交付中持续进化。
-          </p>
-
-          <div class="hero-ctas">
-            <a class="cta-primary" href="mailto:contact@worldleap.ai?subject=WorldLeap%20Workstation%20Assessment%20%26%20Pilot">
-              <span class="cta-dot" aria-hidden="true"></span>
-              <span data-en>Book Pilot Assessment</span>
-              <span data-zh>预约产线评估与合作</span>
-            </a>
-            <a class="cta-ghost" href="#solutions" data-nav="solutions">
-              <span data-en>Workstation Solutions →</span>
-              <span data-zh>工位产品与方案 →</span>
-            </a>
-            <a class="cta-scroll" href="#technology" data-nav="technology">
-              <span data-en>Technology &amp; Research →</span>
-              <span data-zh>全栈技术与研究 →</span>
-            </a>
-          </div>
+  <section class="view active" id="view-home" aria-labelledby="tab-home">
+    <div class="cover">
+      <div class="studio">
+        <div class="turntable" data-angle="0">
+          <i class="contact-shadow" aria-hidden="true"></i>
+          <img id="machine" src="assets/home/framer/01-front-three-quarter-1600.webp" srcset="assets/home/framer/01-front-three-quarter-960.webp 960w, assets/home/framer/01-front-three-quarter-1600.webp 1600w" sizes="(max-width: 720px) 95vw, 52vw" width="1600" height="2097" draggable="false" alt="FRAMER 01" fetchpriority="high">
         </div>
       </div>
-
-      <!-- Bottom-Anchored Proof Metrics Bar (Speaks to both Customers & Investors) -->
-      <div class="hero-proof-bar">
-        <div class="wrap proof-grid">
-          <div class="proof-item">
-            <b class="proof-val accent">1,200 / hr</b>
-            <span class="proof-lbl" data-en>Field weighing &amp; scanning baseline (95% pass)</span>
-            <span class="proof-lbl" data-zh>称重量方扫码现场实测基线（95% 成功率）</span>
-          </div>
-          <div class="proof-item">
-            <b class="proof-val">600 / hr</b>
-            <span class="proof-lbl" data-en>Field parcel induction peak (95% pass)</span>
-            <span class="proof-lbl" data-zh>动态分拣供包现场实测峰值（95% 成功率）</span>
-          </div>
-          <div class="proof-item">
-            <b class="proof-val" data-en>Drop-In</b>
-            <b class="proof-val" data-zh>低改造接入</b>
-            <span class="proof-lbl" data-en>Plugs into existing belts, scales &amp; WMS</span>
-            <span class="proof-lbl" data-zh>直接嵌入既有输送线、称重台与 WMS</span>
-          </div>
-          <div class="proof-item">
-            <b class="proof-val cyan">90.91 #1</b>
-            <span class="proof-lbl" data-en>RoboDojo-Sim public leaderboard (0-LLM runtime)</span>
-            <span class="proof-lbl" data-zh>RoboDojo-Sim 公开榜第一（0-LLM 编译执行）</span>
-          </div>
+      <div class="cover-copy">
+        <h1 data-zh>让机器人<br>学会应变</h1>
+        <h1 data-en>Robots that <br>adapt.</h1>
+        <p data-zh>WorldLeap 用自研具身智能模型驱动双臂机器人，<br class="wide-break">在仓库里分开重叠的包裹，翻正面单再扫码。</p>
+        <p data-en>WorldLeap builds AI models and two‑armed robots that separate parcels, turn labels face up and scan each item in your warehouse.</p>
+        <div class="cover-actions">
+          <button type="button" class="action" data-watch="weighing"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh>观看工位演示</span><span data-en>Watch demo</span></button>
+          <a class="text-action" href="#solutions"><span data-zh>探索解决方案</span><span data-en>Explore solutions</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="cover-floor">
+        <a href="#workstations" class="scroll-next"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span data-zh>向下探索</span><span data-en>Scroll to explore</span></a>
+        <div class="angle-buttons">
+          <a href="#why-it-scales" class="model-link">FRAMER 01<span data-zh>星阙</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+          <span class="sr-only" id="angle-name" aria-live="polite"></span>
+          <button type="button" data-turn="-1"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span class="sr-only" data-zh>上一视角</span><span class="sr-only" data-en>Previous angle</span></button>
+          <button type="button" data-turn="1"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span class="sr-only" data-zh>下一视角</span><span class="sr-only" data-en>Next angle</span></button>
         </div>
       </div>
     </div>
 
-    <!-- Below-the-Fold Editorial Sections -->
-    <div class="editorial-surface">
-
-      <!-- SECTION 1 (CUSTOMER FIRST): WORKSTATION SOLUTIONS -->
-      <section class="ed-sec" id="workstations" aria-labelledby="sec-ws-title">
-        <div class="wrap ed-grid">
-          <aside class="ed-aside">
-            <h2 class="ed-title" id="sec-ws-title">
-              <span data-en>Workstations</span>
-              <span data-zh>产品与工位</span>
-            </h2>
-            <p class="ed-note" data-en>Drop-in automation for high-mix logistics floors.</p>
-            <p class="ed-note" data-zh>无需改造既有产线的高混流智能工位。</p>
-          </aside>
-
-          <div class="ed-main">
-            <p class="ed-lead" data-en>
-              On one shared bimanual platform, we make <strong>high-frequency, high-ROI warehouse workstations production-ready first</strong>—delivering consistent throughput and autonomous recovery without rebuilding your facility.
-            </p>
-            <p class="ed-lead" data-zh>
-              基于统一的通用双臂平台，我们坚持<strong>先打透高频刚需工位，再跨仓与相邻环节复制拓展</strong>——无需推倒重建现场，以实测节拍、异常自恢复与清晰回本周期进入客户主流程。
-            </p>
-
-            <div class="ws-grid">
-              <article class="ws-card">
-                <div class="ws-top">
-                  <span class="ws-status" data-en>Field Validation</span>
-                  <span class="ws-status" data-zh>现场实测推进中</span>
-                  <h3 class="ws-name" data-en>Weighing &amp; Scanning Cell</h3>
-                  <h3 class="ws-name" data-zh>称重量方扫码工位</h3>
-                  <p class="ws-desc" data-en>
-                    Handles mixed polybags, padded mailers, and cartons directly on existing checkweighers—autonomously flipping downward labels and separating double picks.
-                  </p>
-                  <p class="ws-desc" data-zh>
-                    直接嵌入既有称重台与输送线，稳定处理软包、文件袋与纸箱混流；遇面单朝下自动翻面、双包粘连自动单件分离。
-                  </p>
-                </div>
-                <div class="ws-foot">
-                  <span class="ws-kpi">1,200 / hr</span>
-                  <span class="ws-kpi-sub" data-en>95% pass · zero line retrofit</span>
-                  <span class="ws-kpi-sub" data-zh>95% 成功率 · 免产线改造</span>
-                </div>
-              </article>
-
-              <article class="ws-card">
-                <div class="ws-top">
-                  <span class="ws-status" data-en>Field Validation</span>
-                  <span class="ws-status" data-zh>现场实测推进中</span>
-                  <h3 class="ws-name" data-en>Dynamic Parcel Induction</h3>
-                  <h3 class="ws-name" data-zh>动态分拣供包工位</h3>
-                  <p class="ws-desc" data-en>
-                    Singulates tangled bulk parcels, flattens folded soft pouches, and places items onto cross-belt sorters with verified orientation under 1-to-N supervision.
-                  </p>
-                  <p class="ws-desc" data-zh>
-                    面向交叉带与自动分拣供包台，自动完成散件单件分离、软包折叠展平与朝向对齐，支持一人值守多台设备。
-                  </p>
-                </div>
-                <div class="ws-foot">
-                  <span class="ws-kpi">600 / hr</span>
-                  <span class="ws-kpi-sub" data-en>Peak rate · 1-to-N supervision</span>
-                  <span class="ws-kpi-sub" data-zh>实测峰值 · 一人多机值守</span>
-                </div>
-              </article>
-
-              <article class="ws-card">
-                <div class="ws-top">
-                  <span class="ws-status rnd" data-en>Next-Gen Platform &amp; R&amp;D</span>
-                  <span class="ws-status rnd" data-zh>通用本体与拓展场景</span>
-                  <h3 class="ws-name" data-en>360° Mobile Platform &amp; Packing</h3>
-                  <h3 class="ws-name" data-zh>360° 双臂移动平台与打包拣选</h3>
-                  <p class="ws-desc" data-en>
-                    360° rotating column with independent dual-arm vertical lift—enabling bimanual bagging, relabeling &amp; order packing at one level or parallel multi-tier shelf picking.
-                  </p>
-                  <p class="ws-desc" data-zh>
-                    360° 旋转立柱配合双臂独立升降：同高可双臂协同完成套袋、贴单与订单打包，错层可双臂并行覆盖货架多高度拣选。
-                  </p>
-                </div>
-                <div class="ws-foot">
-                  <span class="ws-kpi" data-en>360° · Dual Lift</span>
-                  <span class="ws-kpi" data-zh>360° · 独立升降</span>
-                  <span class="ws-kpi-sub" data-en>Fixed cell → mobile aisle</span>
-                  <span class="ws-kpi-sub" data-zh>固定工位 → 移动仓内拣选</span>
-                </div>
-              </article>
+    <section class="content-space usecases" id="workstations" aria-labelledby="work-title">
+      <div class="frame">
+        <div class="section-head">
+          <h2 id="work-title"><span data-zh>机器人能接手哪些工作？</span><span data-en>At work in the warehouse</span></h2>
+          <a href="#solutions" class="text-action"><span data-zh>查看工位与接入方案</span><span data-en>Workstations and integration</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="demo-layout">
+          <button class="preview" type="button" data-watch="weighing">
+            <img src="assets/home/weighing.jpg" loading="lazy" alt="" width="960" height="540">
+            <span class="preview-play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+            <span class="preview-name"><span data-zh>播放作业实拍</span><span data-en>Play demo</span><span class="duration">00:12</span></span>
+          </button>
+          <div class="jobs">
+            <div class="job">
+              <h3><button type="button" data-job="weighing" aria-expanded="true" aria-controls="weighing"><span data-zh>称重扫码</span><span data-en>Weigh and scan</span></button></h3>
+              <div id="weighing">
+                <p data-zh>软袋、纸箱混在一起到达。双臂逐件取出包裹，调整面单朝向，放到现有称重台上，核对扫码结果后送往下一站。</p>
+                <p data-en>With cartons and soft mailers arriving together, the robot picks one at a time, orients the label and checks the scan on your existing scale before passing the parcel on.</p>
+                <div class="metric"><strong>1,200</strong><span data-zh>件 / 小时</span><span data-en>parcels / hour</span><strong>95%</strong><span data-zh>成功率</span><span data-en>success</span></div>
+                <small><span data-zh>2026 年 10 月 · 仓库现场实测</span><span data-en>Field test · October 2026</span></small>
+              </div>
             </div>
-
-            <div class="sec-action-row">
-              <a class="inline-cta" href="#solutions" data-nav="solutions">
-                <span data-en>Explore workstation specs, exception handling &amp; deployment flow →</span>
-                <span data-zh>查看完整工位参数、异常处置示例与接入流程 →</span>
-              </a>
+            <div class="job">
+              <h3><button type="button" data-job="induction" aria-expanded="false" aria-controls="induction"><span data-zh>分拣供包</span><span data-en>Feed the sorter</span></button></h3>
+              <div id="induction" hidden>
+                <p data-zh>两个软包叠在一起时，双臂先将它们分开，再跟随输送带的节奏逐件放行，减少人工理包。</p>
+                <p data-en>When two mailers overlap, the arms separate them and feed them onto the moving belt one at a time, reducing manual sorting.</p>
+                <div class="metric"><strong>600</strong><span data-zh>件 / 小时（峰值）</span><span data-en>/ hour, peak</span><strong>95%</strong><span data-zh>成功率</span><span data-en>success</span></div>
+                <small><span data-zh>2026 年 10 月 · 仓库现场实测</span><span data-en>Field test · October 2026</span></small>
+              </div>
+            </div>
+            <div class="job">
+              <h3><button type="button" data-job="packing" aria-expanded="false" aria-controls="packing"><span data-zh>双臂打包</span><span data-en>Pack an order</span></button></h3>
+              <div id="packing" hidden>
+                <p data-zh>一只手撑开保护袋，另一只手将商品对准袋口送入。双臂配合处理容易变形的包装，适用于美妆、个护等商品的装袋工序。</p>
+                <p data-en>One arm holds a flexible sleeve open while the other aligns and inserts the item. We’re testing this approach for products such as cosmetics and toiletries.</p>
+                <small><span data-zh>研发演示 · 保护袋装袋</span><span data-en>R&amp;D demonstration · Protective packaging</span></small>
+              </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- SECTION 2 (ALL-AUDIENCE TRUST PROOF): TRUSTED PARTNERSHIPS -->
-      <section class="ed-sec" id="partnerships" aria-labelledby="sec-part-title">
-        <div class="wrap partners-stack">
-          <div class="ed-grid">
-            <aside class="ed-aside">
-              <h2 class="ed-title" id="sec-part-title">
-                <span data-en>Trusted Partnerships</span>
-                <span data-zh>合作伙伴</span>
-              </h2>
-              <p class="ed-note" data-en>Global logistics, cloud &amp; core robotics ecosystem.</p>
-              <p class="ed-note" data-zh>产业物流、云计算与核心机器人供应链生态。</p>
-            </aside>
-
-            <div class="ed-main">
-              <p class="ed-lead" data-en>
-                We work alongside <strong>leading logistics operators, cloud &amp; international channel leaders, and core robotics &amp; vision partners</strong> to bring production-ready Physical AI into real-world warehouses and global supply chains.
-              </p>
-              <p class="ed-lead" data-zh>
-                我们携手<strong>头部物流与电商平台、云计算及海外渠道集成领军企业、核心机械臂与视觉感知伙伴</strong>，共同推动通用物理智能在全球仓配与供应链场景的规模化落地。
-              </p>
-            </div>
+    <section class="platform content-space" id="why-it-scales" aria-labelledby="platform-title">
+      <div class="frame">
+        <div class="platform-intro">
+          <div>
+            <div class="model-name"><span>FRAMER 01</span><span data-zh>星阙</span></div>
+            <h2 id="platform-title"><span data-zh>从看懂到动手</span><span data-en>From seeing to doing</span></h2>
           </div>
-
-          <!-- Dual-Row Counter-Scrolling Logo Partner Wall (13 deduplicated partners) -->
-          <div class="marquee-shell" aria-label="Trusted partners">
-
-            <!-- ROW 1 (8 Partners × 2): Enterprise, Cloud, Logistics & Global Channels -->
-            <div class="marquee-row">
-              <div class="marquee-track">
-                <a class="p-card" href="https://www.alibabagroup.com/" target="_blank" rel="noopener noreferrer" aria-label="Alibaba Group · 阿里巴巴" title="Alibaba Group · 阿里巴巴" style="--logo-w:142px;--logo-h:26px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/alibaba-mono.svg" alt="Alibaba Group" loading="lazy"><img class="p-color" src="assets/partners/alibaba-color.svg" alt="" aria-hidden="true" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.cainiao.com/" target="_blank" rel="noopener noreferrer" aria-label="Cainiao · 菜鸟" title="Cainiao · 菜鸟" style="--logo-w:128px;--logo-h:38px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/cainiao-mono.svg" alt="Cainiao" loading="lazy"><img class="p-color" src="assets/partners/cainiao-color.svg" alt="" aria-hidden="true" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.alibabacloud.com/" target="_blank" rel="noopener noreferrer" aria-label="Alibaba Cloud · 阿里云" title="Alibaba Cloud · 阿里云" style="--logo-w:162px;--logo-h:23px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/alibabacloud-mono.svg" alt="Alibaba Cloud" loading="lazy"><img class="p-color" src="assets/partners/alibabacloud-color.svg" alt="" aria-hidden="true" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.sto.cn/" target="_blank" rel="noopener noreferrer" aria-label="STO Express · 申通快递" title="STO Express · 申通快递" style="--logo-w:148px;--logo-h:30px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/sto-mono.svg" alt="STO Express" loading="lazy"><img class="p-color" src="assets/partners/sto-color.svg" alt="" aria-hidden="true" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.itl.cn/" target="_blank" rel="noopener noreferrer" aria-label="ITL Logistics · 科捷物流" title="ITL Logistics · 科捷物流" style="--logo-w:142px;--logo-h:34px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/itl-mono.png" alt="ITL 科捷物流" loading="lazy"><img class="p-color" src="assets/partners/itl-color.png" alt="" aria-hidden="true" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.lotte.co.kr/" target="_blank" rel="noopener noreferrer" aria-label="Lotte · 乐天" title="Lotte · 乐天" style="--logo-w:132px;--logo-h:25px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/lotte-mono.svg" alt="Lotte" loading="lazy"><img class="p-color" src="assets/partners/lotte-color.svg" alt="" aria-hidden="true" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.lenovo.com/" target="_blank" rel="noopener noreferrer" aria-label="Lenovo International · 联想国际" title="Lenovo International · 联想国际" style="--logo-w:136px;--logo-h:27px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/lenovo-mono.svg" alt="Lenovo International" loading="lazy"><img class="p-color" src="assets/partners/lenovo-color.svg" alt="" aria-hidden="true" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.clobot.co.kr/" target="_blank" rel="noopener noreferrer" aria-label="Clobot" title="Clobot" style="--logo-w:142px;--logo-h:28px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/clobot-mono.svg" alt="Clobot" loading="lazy"><img class="p-color" src="assets/partners/clobot-color.svg" alt="" aria-hidden="true" loading="lazy"></span>
-                </a>
-
-                <!-- Duplicate Set for seamless -50% loop -->
-                <a class="p-card" href="https://www.alibabagroup.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="Alibaba Group · 阿里巴巴" style="--logo-w:142px;--logo-h:26px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/alibaba-mono.svg" alt="" loading="lazy"><img class="p-color" src="assets/partners/alibaba-color.svg" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.cainiao.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="Cainiao · 菜鸟" style="--logo-w:128px;--logo-h:38px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/cainiao-mono.svg" alt="" loading="lazy"><img class="p-color" src="assets/partners/cainiao-color.svg" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.alibabacloud.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="Alibaba Cloud · 阿里云" style="--logo-w:162px;--logo-h:23px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/alibabacloud-mono.svg" alt="" loading="lazy"><img class="p-color" src="assets/partners/alibabacloud-color.svg" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.sto.cn/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="STO Express · 申通快递" style="--logo-w:148px;--logo-h:30px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/sto-mono.svg" alt="" loading="lazy"><img class="p-color" src="assets/partners/sto-color.svg" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.itl.cn/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="ITL Logistics · 科捷物流" style="--logo-w:142px;--logo-h:34px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/itl-mono.png" alt="" loading="lazy"><img class="p-color" src="assets/partners/itl-color.png" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.lotte.co.kr/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="Lotte · 乐天" style="--logo-w:132px;--logo-h:25px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/lotte-mono.svg" alt="" loading="lazy"><img class="p-color" src="assets/partners/lotte-color.svg" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.lenovo.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="Lenovo International · 联想国际" style="--logo-w:136px;--logo-h:27px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/lenovo-mono.svg" alt="" loading="lazy"><img class="p-color" src="assets/partners/lenovo-color.svg" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.clobot.co.kr/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="Clobot" style="--logo-w:142px;--logo-h:28px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/clobot-mono.svg" alt="" loading="lazy"><img class="p-color" src="assets/partners/clobot-color.svg" alt="" loading="lazy"></span>
-                </a>
+          <p data-zh>面单朝下，就翻一面。软袋起皱，就抚平再扫。我们把视觉、决策和双臂控制放在一起设计，让机器人能根据眼前的情况改变动作。</p>
+          <p data-en>A hidden label calls for a flip. A wrinkled one needs smoothing. We design vision, reasoning and two-arm control together so the robot can choose its next move.</p>
+        </div>
+        <div class="product-stage">
+          <div class="feature-photo">
+            <img id="component" loading="lazy" src="assets/home/framer/07-vision-1280.webp" width="1280" height="876" alt="FRAMER 01">
+          </div>
+          <div class="feature-notes">
+            <div class="feature-tabs">
+              <button type="button" data-feature="07-vision" aria-pressed="true"><span data-zh>视觉</span><span data-en>Vision</span></button>
+              <button type="button" data-feature="09-dual-arms" aria-pressed="false"><span data-zh>双臂</span><span data-en>Arms</span></button>
+              <button type="button" data-feature="11-gripper" aria-pressed="false"><span data-zh>夹爪</span><span data-en>Gripper</span></button>
+              <button type="button" data-feature="08-chassis" aria-pressed="false"><span data-zh>移动</span><span data-en>Mobility</span></button>
+            </div>
+            <div class="feature-copy" aria-live="polite">
+              <div data-note="07-vision">
+                <h3><span data-zh>先判断，再下手</span><span data-en>Read the scene</span></h3>
+                <p data-zh>顶部相机从上方观察工作区。模型根据包裹的姿态和遮挡关系判断先取哪一件、从哪里抓，动作完成后再检查结果。</p>
+                <p data-en>The overhead camera gives the model a view of the work area. It looks at how parcels overlap, selects a grip point and checks the result after each move.</p>
+              </div>
+              <div data-note="09-dual-arms" hidden>
+                <h3><span data-zh>两只手，分工合作</span><span data-en>Two arms, one task</span></h3>
+                <p data-zh>一只手固定袋口，另一只手放入商品。两臂可以独立升降，也能同步移动，在不同高度取放货物。</p>
+                <p data-en>One arm holds a bag open as the other inserts an item. Independent lifts let the arms work together or reach shelves at different heights.</p>
+              </div>
+              <div data-note="11-gripper" hidden>
+                <h3><span data-zh>换个抓法，适应不同包装</span><span data-en>A grip for different surfaces</span></h3>
+                <p data-zh>夹爪集成齿面和吸附面。抓取软袋时可以夹住边缘，面对平整的纸盒则可以贴近表面吸取。</p>
+                <p data-en>The end effector pairs a textured jaw with a suction surface. It can pinch the edge of a soft bag or pick up a carton by its flat face.</p>
+              </div>
+              <div data-note="08-chassis" hidden>
+                <h3><span data-zh>带着料箱去拣货</span><span data-en>Bring the bins along</span></h3>
+                <p data-zh>三层料箱随移动底盘一起走。机器人在货架前转向、调整手臂高度，把拣出的商品直接放进对应料箱。</p>
+                <p data-en>Three bins travel with the mobile base. At a shelf the robot turns, adjusts its reach and places each item in the appropriate bin.</p>
               </div>
             </div>
-
-            <!-- ROW 2 (5 Hardware/Vision Partners × 4 = 20 cards) -->
-            <div class="marquee-row reverse">
-              <div class="marquee-track">
-                <a class="p-card" href="https://www.cvte.com/" target="_blank" rel="noopener noreferrer" aria-label="CVTE · 视源股份" title="CVTE · 视源股份" style="--logo-w:118px;--logo-h:26px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/cvte-mono.png" alt="CVTE" loading="lazy"><img class="p-color" src="assets/partners/cvte-color.png" alt="" aria-hidden="true" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.maxhub.com/" target="_blank" rel="noopener noreferrer" aria-label="MAXHUB Robotics" title="MAXHUB Robotics" style="--logo-w:146px;--logo-h:35px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/maxhub-robotics-mono.svg" alt="MAXHUB Robotics" loading="lazy"><img class="p-color" src="assets/partners/maxhub-robotics-color.svg" alt="" aria-hidden="true" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.realman-robotics.com/" target="_blank" rel="noopener noreferrer" aria-label="RealMan Robotics · 睿尔曼" title="RealMan Robotics · 睿尔曼" style="--logo-w:144px;--logo-h:24px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/realman-mono.png" alt="RealMan Robotics" loading="lazy"><img class="p-color" src="assets/partners/realman-color.png" alt="" aria-hidden="true" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.orbbec.com/" target="_blank" rel="noopener noreferrer" aria-label="Orbbec · 奥比中光" title="Orbbec · 奥比中光" style="--logo-w:146px;--logo-h:21px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/orbbec-mono.png" alt="Orbbec" loading="lazy"><img class="p-color" src="assets/partners/orbbec-color.png" alt="" aria-hidden="true" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.sensing-world.com/" target="_blank" rel="noopener noreferrer" aria-label="SENSING · 森云智能" title="SENSING · 森云智能" style="--logo-w:144px;--logo-h:36px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/sensing-mono.png" alt="SENSING" loading="lazy"><img class="p-color" src="assets/partners/sensing-color.png" alt="" aria-hidden="true" loading="lazy"></span>
-                </a>
-
-                <a class="p-card" href="https://www.cvte.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="CVTE · 视源股份" style="--logo-w:118px;--logo-h:26px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/cvte-mono.png" alt="" loading="lazy"><img class="p-color" src="assets/partners/cvte-color.png" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.maxhub.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="MAXHUB Robotics" style="--logo-w:146px;--logo-h:35px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/maxhub-robotics-mono.svg" alt="" loading="lazy"><img class="p-color" src="assets/partners/maxhub-robotics-color.svg" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.realman-robotics.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="RealMan Robotics · 睿尔曼" style="--logo-w:144px;--logo-h:24px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/realman-mono.png" alt="" loading="lazy"><img class="p-color" src="assets/partners/realman-color.png" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.orbbec.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="Orbbec · 奥比中光" style="--logo-w:146px;--logo-h:21px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/orbbec-mono.png" alt="" loading="lazy"><img class="p-color" src="assets/partners/orbbec-color.png" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.sensing-world.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="SENSING · 森云智能" style="--logo-w:144px;--logo-h:36px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/sensing-mono.png" alt="" loading="lazy"><img class="p-color" src="assets/partners/sensing-color.png" alt="" loading="lazy"></span>
-                </a>
-
-                <a class="p-card" href="https://www.cvte.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="CVTE · 视源股份" style="--logo-w:118px;--logo-h:26px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/cvte-mono.png" alt="" loading="lazy"><img class="p-color" src="assets/partners/cvte-color.png" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.maxhub.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="MAXHUB Robotics" style="--logo-w:146px;--logo-h:35px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/maxhub-robotics-mono.svg" alt="" loading="lazy"><img class="p-color" src="assets/partners/maxhub-robotics-color.svg" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.realman-robotics.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="RealMan Robotics · 睿尔曼" style="--logo-w:144px;--logo-h:24px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/realman-mono.png" alt="" loading="lazy"><img class="p-color" src="assets/partners/realman-color.png" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.orbbec.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="Orbbec · 奥比中光" style="--logo-w:146px;--logo-h:21px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/orbbec-mono.png" alt="" loading="lazy"><img class="p-color" src="assets/partners/orbbec-color.png" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.sensing-world.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="SENSING · 森云智能" style="--logo-w:144px;--logo-h:36px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/sensing-mono.png" alt="" loading="lazy"><img class="p-color" src="assets/partners/sensing-color.png" alt="" loading="lazy"></span>
-                </a>
-
-                <a class="p-card" href="https://www.cvte.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="CVTE · 视源股份" style="--logo-w:118px;--logo-h:26px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/cvte-mono.png" alt="" loading="lazy"><img class="p-color" src="assets/partners/cvte-color.png" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.maxhub.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="MAXHUB Robotics" style="--logo-w:146px;--logo-h:35px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/maxhub-robotics-mono.svg" alt="" loading="lazy"><img class="p-color" src="assets/partners/maxhub-robotics-color.svg" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.realman-robotics.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="RealMan Robotics · 睿尔曼" style="--logo-w:144px;--logo-h:24px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/realman-mono.png" alt="" loading="lazy"><img class="p-color" src="assets/partners/realman-color.png" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.orbbec.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="Orbbec · 奥比中光" style="--logo-w:146px;--logo-h:21px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/orbbec-mono.png" alt="" loading="lazy"><img class="p-color" src="assets/partners/orbbec-color.png" alt="" loading="lazy"></span>
-                </a>
-                <a class="p-card" href="https://www.sensing-world.com/" target="_blank" rel="noopener noreferrer" data-dup="true" aria-hidden="true" tabindex="-1" title="SENSING · 森云智能" style="--logo-w:144px;--logo-h:36px">
-                  <span class="p-logo"><img class="p-mono" src="assets/partners/sensing-mono.png" alt="" loading="lazy"><img class="p-color" src="assets/partners/sensing-color.png" alt="" loading="lazy"></span>
-                </a>
-              </div>
-            </div>
-
+            <a href="#technology" class="text-action"><span data-zh>探索技术与研究</span><span data-en>Explore our technology</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
-      </section>
-
-      <!-- SECTION 3 (INVESTOR & CANDIDATE MOAT): WHY IT SCALES + FEATURED RELEASE -->
-      <section class="ed-sec" id="why-it-scales" aria-labelledby="sec-moat-title">
-        <div class="wrap ed-grid">
-          <aside class="ed-aside">
-            <h2 class="ed-title" id="sec-moat-title">
-              <span data-en>Why It Scales</span>
-              <span data-zh>核心技术壁垒</span>
-            </h2>
-            <p class="ed-note" data-en>Turning real rollouts into compounding fleet intelligence.</p>
-            <p class="ed-note" data-zh>让真实产线交付持续反哺跨仓通用能力。</p>
-          </aside>
-
-          <div class="ed-main">
-            <p class="ed-lead" data-en>
-              Legacy warehouse automation breaks on deformable long-tail parcels, while pure teleoperation or online LLM control fails unit economics. We co-design <em>generalist manipulation, autonomous recovery, and 7×24 hardware</em> into one closed-loop flywheel.
-            </p>
-            <p class="ed-lead" data-zh>
-              传统刚性视觉方案难以应对千变万化的非标软包，而纯人工遥操或运行期在线调用大模型又算不过经济账。我们将<em>操作基础模型、现场异常自恢复与 7×24 自研本体</em>融为统一的数据与商业双闭环。
-            </p>
-
-            <div class="moat-grid">
-              <div class="moat-card">
-                <span class="moat-tag" data-en>High-Mix Generalization</span>
-                <span class="moat-tag" data-zh>非标长尾泛化</span>
-                <h3 data-en>Deformable &amp; Unseen Parcels</h3>
-                <h3 data-zh>纯 RGB 应对软包与海量新 SKU</h3>
-                <p data-en>Generalist bimanual policies operate directly on standard RGB streams—handling crumpled polybags, reflective tape, and shifting SKU mixes without CAD templates.</p>
-                <p data-zh>无需昂贵深度相机或预置 CAD 模板，基于普通 RGB 视觉泛化处理褶皱软包、反光胶带与每日变化的商品包装。</p>
-              </div>
-
-              <div class="moat-card">
-                <span class="moat-tag" data-en>Autonomous Recovery</span>
-                <span class="moat-tag" data-zh>异常自主闭环</span>
-                <h3 data-en>Self-Verifying Workcells</h3>
-                <h3 data-zh>现场自检自恢复，一人值守多机</h3>
-                <p data-en>Built-in verification detects face-down labels, multi-picks, and folded pouches in real time—recovering autonomously and routing only rare edge cases to human operators.</p>
-                <p data-zh>实时校验扫码与单件结果，自动执行翻面、分件与抚平恢复；极少数长尾异常平滑分流远程人工，不卡停主线。</p>
-              </div>
-
-              <div class="moat-card">
-                <span class="moat-tag" data-en>Fleet Flywheel</span>
-                <span class="moat-tag" data-zh>跨仓数据飞轮</span>
-                <h3 data-en>Deployments Compound Intelligence</h3>
-                <h3 data-zh>交付即飞轮，跨仓统一升级</h3>
-                <p data-en>Every production rollout captures edge-case &amp; recovery traces into automated evaluation pipelines—upgrading the entire fleet and cutting cold-start cost for new tasks.</p>
-                <p data-zh>每次真实交付中的失败与恢复轨迹自动回流评测管线，驱动跨仓集群统一 OTA 升级，并显著降低新岗位冷启动成本。</p>
-              </div>
-            </div>
-
-            <!-- Featured Research Breakthrough Card (Links directly to Technology tab -> Leap OS Preview) -->
-            <a class="res-feature-card" href="#leap-os" data-nav="technology" data-target="leap-os-release">
-              <div class="rf-top">
-                <span class="rf-tag">LATEST RESEARCH // RELEASE_01 · LEAP OS PREVIEW</span>
-                <span class="rf-pill">● RUNTIME_LLM_CALLS = 0</span>
-              </div>
-
-              <div class="rf-head-row">
-                <div>
-                  <h3 class="rf-title" data-en>Leap OS Preview: Compiling Robot-Use Agents into Generalizable Code Execution</h3>
-                  <h3 class="rf-title" data-zh>Leap OS Preview：将 Robot-Use Agent 编译为可泛化的代码执行</h3>
-                  <p class="rf-one-liner" data-en>
-                    Moving coding agents offline via simulator state-restore debugging to compile <code>0-LLM</code> millisecond closed-loop Python skills for physical workcells.
-                  </p>
-                  <p class="rf-one-liner" data-zh>
-                    通过离线失败轨迹诊断与仿真状态回滚调试，将开放词汇视觉与恢复守卫编译为 <code>0-LLM</code> 毫秒级闭环控制程序并零重训直迁真机。
-                  </p>
-                </div>
-                <span class="rf-read-btn">
-                  <span data-en>Inspect Architecture &amp; Paper →</span>
-                  <span data-zh>查看架构与完整研究 →</span>
-                </span>
-              </div>
-
-              <div class="rf-drawer">
-                <div class="rf-drawer-inner">
-                  <div class="rf-drawer-content">
-                    <p class="rf-drawer-desc" data-en>
-                      Eliminates online VLM latency and token cost at execution time while avoiding multi-million-step RL overfitting—ranking #1 on the RoboDojo-Sim public leaderboard across 34 tasks and transferring upper-layer control code directly to a physical UR12e workstation.
-                    </p>
-                    <p class="rf-drawer-desc" data-zh>
-                      彻底消除执行期在线调用大模型的延迟与边际算力成本，同时规避百万步强化学习对仿真物理参数的过拟合——在 RoboDojo-Sim 34 项任务刷新公开最高分，并将同一套上层程序零神经网络重训部署至 UR12e 物理工位。
-                    </p>
-                    <div class="rf-metrics">
-                      <div class="rf-m">
-                        <b class="hi">90.91 #1</b>
-                        <span data-en>RoboDojo-Sim (34 tasks)</span>
-                        <span data-zh>RoboDojo-Sim 公开榜首</span>
-                      </div>
-                      <div class="rf-m">
-                        <b>94.0</b>
-                        <span data-en>RGB-only Precision mean</span>
-                        <span data-zh>8 项纯 RGB 精密操作均分</span>
-                      </div>
-                      <div class="rf-m">
-                        <b>2.05–3.43h</b>
-                        <span data-en>Offline compile vs 5–7.5h RL</span>
-                        <span data-zh>首版离线编译验证耗时</span>
-                      </div>
-                      <div class="rf-m">
-                        <b>UR12e</b>
-                        <span data-en>Zero-retrain real transfer</span>
-                        <span data-zh>同一上层代码真机直迁</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="rf-hint" data-en>↗ Hover to preview key metrics · Click to open full-stack architecture &amp; videos</div>
-              <div class="rf-hint" data-zh>↗ 悬停展开核心指标 · 点击查看全栈技术架构与真机视频</div>
-            </a>
-
-            <div class="sec-action-row">
-              <a class="inline-cta" href="#technology" data-nav="technology">
-                <span data-en>Deep dive into WorldLeap Full-Stack Architecture →</span>
-                <span data-zh>深入了解 WorldLeap 全栈技术架构 →</span>
-              </a>
-              <a class="cta-scroll" href="#careers" data-nav="careers">
-                <span data-en>We’re hiring across Models, Control &amp; Hardware →</span>
-                <span data-zh>正在招募模型、控制、本体与交付工程师 →</span>
-              </a>
-            </div>
-          </div>
+      </div>
+    </section>
+    <section class="learning content-space">
+      <div class="frame">
+        <h2><span data-zh>每一次纠正，<br>都是学习的机会</span><span data-en>Robots that learn<br>from experience.</span></h2>
+        <div>
+          <p data-zh>遇到机器人处理不了的情况，例如条码破损，远程值守员可以接手。我们将这些难题和人工纠正记录用于模型训练，再用相同场景检查新版本能否独立完成任务。</p>
+          <p data-en>When a robot gets stuck, a remote operator can step in. We use those corrections to train the model, then test whether the next version can handle the same situation on its own.</p>
+          <a href="#leap-os" class="text-action"><span data-zh>研究发布 · Leap OS Preview</span><span data-en>Research · Leap OS Preview</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
         </div>
-      </section>
+      </div>
+    </section>
+    <section class="partners frame content-space" id="partnerships" aria-labelledby="partners-title">
+      <h2 id="partners-title"><span data-zh>合作伙伴</span><span data-en>Our partners</span></h2>
+      <div class="logos">
+        <a class="p-card" href="https://www.alibabagroup.com/" target="_blank" rel="noopener noreferrer" aria-label="Alibaba Group · 阿里巴巴" title="Alibaba Group · 阿里巴巴" style="--logo-w:142px;--logo-h:26px">
+                <span class="p-logo"><img class="p-mono" src="assets/partners/alibaba-mono.svg" alt="Alibaba Group" loading="lazy"><img class="p-color" src="assets/partners/alibaba-color.svg" alt="" aria-hidden="true" loading="lazy"></span>
+              </a>
+        <a class="p-card" href="https://www.cainiao.com/" target="_blank" rel="noopener noreferrer" aria-label="Cainiao · 菜鸟" title="Cainiao · 菜鸟" style="--logo-w:128px;--logo-h:38px">
+                <span class="p-logo"><img class="p-mono" src="assets/partners/cainiao-mono.svg" alt="Cainiao" loading="lazy"><img class="p-color" src="assets/partners/cainiao-color.svg" alt="" aria-hidden="true" loading="lazy"></span>
+              </a>
+        <a class="p-card" href="https://www.alibabacloud.com/" target="_blank" rel="noopener noreferrer" aria-label="Alibaba Cloud · 阿里云" title="Alibaba Cloud · 阿里云" style="--logo-w:162px;--logo-h:23px">
+                <span class="p-logo"><img class="p-mono" src="assets/partners/alibabacloud-mono.svg" alt="Alibaba Cloud" loading="lazy"><img class="p-color" src="assets/partners/alibabacloud-color.svg" alt="" aria-hidden="true" loading="lazy"></span>
+              </a>
+        <a class="p-card" href="https://www.sto.cn/" target="_blank" rel="noopener noreferrer" aria-label="STO Express · 申通快递" title="STO Express · 申通快递" style="--logo-w:148px;--logo-h:30px">
+                <span class="p-logo"><img class="p-mono" src="assets/partners/sto-mono.svg" alt="STO Express" loading="lazy"><img class="p-color" src="assets/partners/sto-color-light.svg" alt="" aria-hidden="true" loading="lazy"></span>
+              </a>
+        <a class="p-card" href="https://www.itl.cn/" target="_blank" rel="noopener noreferrer" aria-label="ITL Logistics · 科捷物流" title="ITL Logistics · 科捷物流" style="--logo-w:142px;--logo-h:34px">
+                <span class="p-logo"><img class="p-mono" src="assets/partners/itl-mono.png" alt="ITL 科捷物流" loading="lazy"><img class="p-color" src="assets/partners/itl-color.png" alt="" aria-hidden="true" loading="lazy"></span>
+              </a>
+        <a class="p-card" href="https://www.lotte.co.kr/" target="_blank" rel="noopener noreferrer" aria-label="Lotte · 乐天" title="Lotte · 乐天" style="--logo-w:132px;--logo-h:25px">
+                <span class="p-logo"><img class="p-mono" src="assets/partners/lotte-mono.svg" alt="Lotte" loading="lazy"><img class="p-color" src="assets/partners/lotte-color.svg" alt="" aria-hidden="true" loading="lazy"></span>
+              </a>
+        <a class="p-card" href="https://www.lenovo.com/" target="_blank" rel="noopener noreferrer" aria-label="Lenovo International · 联想国际" title="Lenovo International · 联想国际" style="--logo-w:136px;--logo-h:27px">
+                <span class="p-logo"><img class="p-mono" src="assets/partners/lenovo-mono.svg" alt="Lenovo International" loading="lazy"><img class="p-color" src="assets/partners/lenovo-color.svg" alt="" aria-hidden="true" loading="lazy"></span>
+              </a>
+        <a class="p-card" href="https://www.clobot.co.kr/" target="_blank" rel="noopener noreferrer" aria-label="Clobot" title="Clobot" style="--logo-w:142px;--logo-h:28px">
+                <span class="p-logo"><img class="p-mono" src="assets/partners/clobot-mono.svg" alt="Clobot" loading="lazy"><img class="p-color" src="assets/partners/clobot-color-light.svg" alt="" aria-hidden="true" loading="lazy"></span>
+              </a>
+        <a class="p-card" href="https://www.cvte.com/" target="_blank" rel="noopener noreferrer" aria-label="CVTE · 视源股份" title="CVTE · 视源股份" style="--logo-w:118px;--logo-h:26px">
+                <span class="p-logo"><img class="p-mono" src="assets/partners/cvte-mono.png" alt="CVTE" loading="lazy"><img class="p-color" src="assets/partners/cvte-color.png" alt="" aria-hidden="true" loading="lazy"></span>
+              </a>
+        <a class="p-card" href="https://www.maxhub.com/" target="_blank" rel="noopener noreferrer" aria-label="MAXHUB Robotics" title="MAXHUB Robotics" style="--logo-w:146px;--logo-h:35px">
+                <span class="p-logo"><img class="p-mono" src="assets/partners/maxhub-robotics-mono.svg" alt="MAXHUB Robotics" loading="lazy"><img class="p-color" src="assets/partners/maxhub-robotics-color-light.svg" alt="" aria-hidden="true" loading="lazy"></span>
+              </a>
+        <a class="p-card" href="https://www.realman-robotics.com/" target="_blank" rel="noopener noreferrer" aria-label="RealMan Robotics · 睿尔曼" title="RealMan Robotics · 睿尔曼" style="--logo-w:144px;--logo-h:24px">
+                <span class="p-logo"><img class="p-mono" src="assets/partners/realman-mono.png" alt="RealMan Robotics" loading="lazy"><img class="p-color" src="assets/partners/realman-color-light.png" alt="" aria-hidden="true" loading="lazy"></span>
+              </a>
+        <a class="p-card" href="https://www.orbbec.com/" target="_blank" rel="noopener noreferrer" aria-label="Orbbec · 奥比中光" title="Orbbec · 奥比中光" style="--logo-w:146px;--logo-h:21px">
+                <span class="p-logo"><img class="p-mono" src="assets/partners/orbbec-mono.png" alt="Orbbec" loading="lazy"><img class="p-color" src="assets/partners/orbbec-color-light.png" alt="" aria-hidden="true" loading="lazy"></span>
+              </a>
+        <a class="p-card" href="https://www.sensing-world.com/" target="_blank" rel="noopener noreferrer" aria-label="SENSING · 森云智能" title="SENSING · 森云智能" style="--logo-w:144px;--logo-h:36px">
+                <span class="p-logo"><img class="p-mono" src="assets/partners/sensing-mono.png" alt="SENSING" loading="lazy"><img class="p-color" src="assets/partners/sensing-color-light.png" alt="" aria-hidden="true" loading="lazy"></span>
+              </a>
+      </div>
+    </section>
 
-    </div>
+    <section class="closing content-space">
+      <img loading="lazy" alt="" src="assets/home/framer/H4-hero-tool-1600.webp" srcset="assets/home/framer/H4-hero-tool-1600.webp 1600w, assets/home/framer/H4-hero-tool-2560.webp 2560w" sizes="100vw" width="1600" height="800">
+      <div class="frame">
+        <h2><span data-zh>从你的工位开始</span><span data-en>Let’s start with your workflow.</span></h2>
+        <p data-zh>告诉我们包裹类型和目标节拍，交付工程师会和你一起评估现有设备、接入方式与试点目标。</p>
+        <p data-en>Tell us what you handle and how fast your line runs. We’ll review your equipment, integration options and pilot goals together.</p>
+        <div class="closing-actions">
+          <button class="action" data-contact type="button"><span data-zh>预约工位评估</span><span data-en>Discuss a pilot</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></button>
+          <a class="text-action" href="#careers"><span data-zh>加入 WorldLeap</span><span data-en>Join WorldLeap</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
   </section>
-
-  <!-- =========================================================
-       VIEW 2: SOLUTIONS (PURE CUSTOMER VIEW — WORKSTATIONS & ROI)
-       ========================================================= -->
-  <section class="view" id="view-solutions" role="tabpanel" aria-labelledby="tab-solutions" hidden>
+  <section class="view" id="view-solutions" aria-labelledby="tab-solutions" hidden>
     <div class="subpage-wrap">
       <div class="wrap-narrow subpage-inner">
 
         <div class="page-hero">
-          <span class="page-kicker" data-en>Workstations &amp; Warehouse Solutions</span>
-          <span class="page-kicker" data-zh>工位产品矩阵与产线交付方案</span>
-          <h1 class="page-h1" data-en>Drop-in bimanual workstations engineered for real warehouse throughput.</h1>
-          <h1 class="page-h1" data-zh>无需改造既有产线，面向高节拍仓储现场的双臂智能工位。</h1>
-          <p class="page-lead" data-en>
-            We integrate directly with your existing conveyor belts, checkweighers, barcode scanners, and WMS—delivering verifiable parcel throughput, autonomous exception handling, and multi-cell operator leverage.
-          </p>
-          <p class="page-lead" data-zh>
-            直接嵌入客户既有皮带线、称重台、扫码设备与 WMS 系统，不改变上下游主流程——用可核验的岗位节拍、自主异常恢复与「一人多机值守」跑通单岗 ROI。
-          </p>
+          <div class="page-title-copy">
+            <span class="page-kicker" data-en>Warehouse solutions</span>
+          <span class="page-kicker" data-zh>产品与方案</span>
+          <h1 class="page-h1" data-en>Robots for the line you already run.</h1>
+          <h1 class="page-h1" data-zh>让机器人接入<br>现有产线</h1>
+          <p class="page-lead" data-en>Start with one task. We assess your conveyors, scales, scanners and warehouse software, then test the robot against your parcel mix and target throughput.</p>
+          <p class="page-lead" data-zh>沿用现有的输送线、称重台和扫码器，对接仓库管理系统。先选一个工位试点，在真实班次中验证处理速度、成功率和人工介入频率。</p>
+        </div>
+          <img loading="lazy" class="page-art" src="assets/home/framer/10-picking-1280.webp" alt="" width="1280" height="1200">
         </div>
 
         <!-- Product & Workstation Matrix -->
         <div class="block-sec">
           <div class="block-head">
-            <h2 data-en>Workstation &amp; Platform Matrix</h2>
-            <h2 data-zh>核心工位与通用本体矩阵</h2>
-            <span data-en>SHARED HARDWARE &amp; SKILL PLATFORM · CONFIGURABLE BY ROLE</span>
-            <span data-zh>同一底层通用平台 · 按岗位模块化配置</span>
+            <h2 data-en>Workstations and robots</h2>
+            <h2 data-zh>工位与机器人平台</h2>
+            <span data-en>Shared hardware &amp; skill platform · Configurable by role</span>
+            <span data-zh>按工序选择配置</span>
           </div>
 
           <div class="sol-list">
             <article class="sol-card">
               <div class="sol-main">
-                <span class="ws-status" data-en>Field Validation · First-Mile Logistics</span>
-                <span class="ws-status" data-zh>现场实测推进中 · 揽收与出库复核</span>
+                <span class="badge" data-en>Field Validation · First-Mile Logistics</span>
+                <span class="badge" data-zh>仓库试点 · 揽收与出库复核</span>
                 <h3 class="sol-title" data-en>Weighing, Dimensioning &amp; Scanning Workstation</h3>
-                <h3 class="sol-title" data-zh>称重量方扫码智能工位</h3>
+                <h3 class="sol-title" data-zh>称重、量方与扫码</h3>
                 <p class="sol-summary" data-en>
                   Designed for high-mix inbound and outbound checkweighing stations. Picks unordered soft polybags, padded envelopes, and boxes from bulk feed, orients barcodes upward, verifies scan &amp; weight handoff, and discharges cleanly onto downstream belts.
                 </p>
                 <p class="sol-summary" data-zh>
-                  面向高混流揽收分拨与出库复核环节。从散件来料中稳定抓取软包、气泡袋、文件封与纸箱，自动完成面单朝向调整、称重量方与扫码核验，并与下游输送线闭环联动。
+                  在揽收或出库复核时，机器人从混合来料中逐件取出包裹，翻正面单，配合称重台和扫码器完成核验，再将包裹交给下游输送线。
                 </p>
+                <button type="button" class="text-action" data-watch="weighing"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh>观看演示</span><span data-en>Watch demo</span></button>
               </div>
               <div class="sol-specs">
                 <div class="spec-row">
-                  <span class="spec-k" data-en>FIELD BASELINE</span><span class="spec-k" data-zh>现场实测基线</span>
-                  <span class="spec-v hi">1,200 pcs/hr · 95% pass</span>
+                  <span class="spec-k" data-en>Field test · Oct 2026</span><span class="spec-k" data-zh>2026 年 10 月实测</span>
+                  <span class="spec-v hi" data-en>1,200 pcs/hr · 95% pass</span><span class="spec-v hi" data-zh>1,200 件/小时 · 成功率 95%</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-k" data-en>PARCEL MIX</span><span class="spec-k" data-zh>适用包裹类型</span>
+                  <span class="spec-k" data-en>Parcel Mix</span><span class="spec-k" data-zh>适用包裹类型</span>
                   <span class="spec-v" data-en>Polybags, envelopes, cartons, irregulars</span>
                   <span class="spec-v" data-zh>软包、文件封、标准纸箱、异形件</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-k" data-en>LINE RETROFIT</span><span class="spec-k" data-zh>产线改造要求</span>
+                  <span class="spec-k" data-en>Line Retrofit</span><span class="spec-k" data-zh>产线改造要求</span>
                   <span class="spec-v" data-en>Drop-in over existing scale &amp; belt</span>
-                  <span class="spec-v" data-zh>直接对接既有称重台、扫码器与 WMS</span>
+                  <span class="spec-v" data-zh>对接现有称重台、扫码器与 WMS</span>
                 </div>
               </div>
             </article>
 
             <article class="sol-card">
               <div class="sol-main">
-                <span class="ws-status" data-en>Field Validation · Sorter Feeding</span>
-                <span class="ws-status" data-zh>现场实测推进中 · 分拣矩阵供包</span>
+                <span class="badge" data-en>Field Validation · Sorter Feeding</span>
+                <span class="badge" data-zh>仓库试点 · 分拣供包</span>
                 <h3 class="sol-title" data-en>Dynamic Parcel Singulation &amp; Induction Cell</h3>
-                <h3 class="sol-title" data-zh>动态分拣供包智能工位</h3>
+                <h3 class="sol-title" data-zh>动态分拣供包</h3>
                 <p class="sol-summary" data-en>
                   Feeds cross-belt and linear sorters from tangled bulk chutes. Separates overlapping parcels, smooths folded deformable mailers so labels scan reliably, and places items accurately onto moving induction belts.
                 </p>
                 <p class="sol-summary" data-zh>
-                  面向交叉带与直线分拣机供包台。在堆叠粘连来料中完成单件分离、褶皱软包抚平展平与面单朝上放置，确保单件上机与高读码率。
+                  适用于交叉带和直线分拣机。双臂拆开粘连的包裹、抚平折叠的软袋，再按输送带的节奏把包裹逐件放好，方便下游读码。
                 </p>
+                <button type="button" class="text-action" data-watch="induction"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh>观看演示</span><span data-en>Watch demo</span></button>
               </div>
               <div class="sol-specs">
                 <div class="spec-row">
-                  <span class="spec-k" data-en>FIELD PEAK</span><span class="spec-k" data-zh>现场实测峰值</span>
-                  <span class="spec-v hi">600 pcs/hr peak · 95% pass</span>
+                  <span class="spec-k" data-en>Peak · Oct 2026</span><span class="spec-k" data-zh>2026 年 10 月实测峰值</span>
+                  <span class="spec-v hi" data-en>600 pcs/hr peak · 95% pass</span><span class="spec-v hi" data-zh>600 件/小时 · 成功率 95%</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-k" data-en>EXCEPTION HANDLING</span><span class="spec-k" data-zh>异常自恢复</span>
+                  <span class="spec-k" data-en>Exception Handling</span><span class="spec-k" data-zh>异常自恢复</span>
                   <span class="spec-v" data-en>Auto flip, double-pick split, pouch flatten</span>
                   <span class="spec-v" data-zh>自动翻面、双抓分离、折叠软包抚平</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-k" data-en>SUPERVISION</span><span class="spec-k" data-zh>现场值守模式</span>
+                  <span class="spec-k" data-en>Supervision</span><span class="spec-k" data-zh>现场值守模式</span>
                   <span class="spec-v" data-en>1-to-N remote exception fallback</span>
-                  <span class="spec-v" data-zh>一人多机值守，长尾异常远程轻量接管</span>
+                  <span class="spec-v" data-zh>远程值守员可协助多台设备</span>
                 </div>
               </div>
             </article>
 
             <article class="sol-card">
               <div class="sol-main">
-                <span class="ws-status rnd" data-en>R&amp;D &amp; Customer Pilot Expansion</span>
-                <span class="ws-status rnd" data-zh>研发演示与试点拓展中</span>
+                <span class="badge warm" data-en>R&amp;D &amp; Customer Pilot Expansion</span>
+                <span class="badge warm" data-zh>研发演示 · 打包与换标</span>
                 <h3 class="sol-title" data-en>Bimanual Relabeling, Bagging &amp; Order Packing</h3>
-                <h3 class="sol-title" data-zh>双臂贴单、套保护袋与订单打包工位</h3>
+                <h3 class="sol-title" data-zh>装袋、贴单与打包</h3>
                 <p class="sol-summary" data-en>
                   Leverages true dual-arm coordination for deformable packaging workflows that single-arm suction robots cannot touch: opening protective sleeves, inserting items, order boxing, and precision relabeling.
                 </p>
                 <p class="sol-summary" data-zh>
-                  发挥双臂精细协同优势，覆盖传统单臂吸盘无法处理的柔性包装工序：撑开保护袋装袋、多品合单装箱以及跨境换标贴单。
+                  一只手撑开保护袋，另一只手放入商品。双臂还可以配合完成多件商品合箱、跨境换标和贴单。
                 </p>
+                <button type="button" class="text-action" data-watch="packing"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-zh>观看演示</span><span data-en>Watch demo</span></button>
               </div>
               <div class="sol-specs">
                 <div class="spec-row">
-                  <span class="spec-k" data-en>MANIPULATION</span><span class="spec-k" data-zh>核心作业能力</span>
+                  <span class="spec-k" data-en>Manipulation</span><span class="spec-k" data-zh>核心作业能力</span>
                   <span class="spec-v" data-en>Coordinated two-arm deformable handling</span>
                   <span class="spec-v" data-zh>双臂协同撑袋、装入、整理与贴标</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-k" data-en>TARGET DOMAINS</span><span class="spec-k" data-zh>适用业务场景</span>
+                  <span class="spec-k" data-en>Target Domains</span><span class="spec-k" data-zh>适用业务场景</span>
                   <span class="spec-v" data-en>E-commerce fulfillment, cosmetics, cross-border</span>
                   <span class="spec-v" data-zh>电商仓配、美妆个护、跨境换标打包</span>
                 </div>
@@ -2196,25 +1336,25 @@ footer{
 
             <article class="sol-card">
               <div class="sol-main">
-                <span class="ws-status rnd" data-en>Next-Gen General Hardware Platform</span>
-                <span class="ws-status rnd" data-zh>新一代自研通用双臂平台</span>
+                <span class="badge warm" data-en>FRAMER 01 · Mobile platform</span>
+                <span class="badge warm" data-zh>FRAMER 01 星阙 · 自研移动平台</span>
                 <h3 class="sol-title" data-en>360° Bimanual Mobile Manipulation Platform</h3>
                 <h3 class="sol-title" data-zh>360° 全向双臂移动操作平台</h3>
                 <p class="sol-summary" data-en>
                   Combines a compact omnidirectional base, 360° continuous-rotation column, and independent vertical lift for each arm—allowing two arms to collaborate at the same height or pick in parallel across high and low warehouse shelves.
                 </p>
                 <p class="sol-summary" data-zh>
-                  紧凑底盘结合立柱 360° 旋转与左右双臂独立升降机构：同高时双臂协同搬运与精细操作，错层时双臂各自在不同货架层高并行拣选，兼顾窄通道通过性与大作业空间。
+                  紧凑底盘便于在货架间移动。立柱可旋转 360°，左右臂独立升降，既能在同一高度协作，也能分别从不同层的货架取货。
                 </p>
               </div>
               <div class="sol-specs">
                 <div class="spec-row">
-                  <span class="spec-k" data-en>KINEMATICS</span><span class="spec-k" data-zh>机构特征</span>
+                  <span class="spec-k" data-en>Kinematics</span><span class="spec-k" data-zh>机构特征</span>
                   <span class="spec-v hi" data-en>360° column + dual independent lift</span>
                   <span class="spec-v hi" data-zh>360° 旋转立柱 + 双臂独立升降</span>
                 </div>
                 <div class="spec-row">
-                  <span class="spec-k" data-en>WORK MODES</span><span class="spec-k" data-zh>作业模式</span>
+                  <span class="spec-k" data-en>Work Modes</span><span class="spec-k" data-zh>作业模式</span>
                   <span class="spec-v" data-en>Co-level bimanual + split-level parallel</span>
                   <span class="spec-v" data-zh>同高双臂协同 / 错层双臂并行拣选</span>
                 </div>
@@ -2227,35 +1367,35 @@ footer{
         <div class="block-sec">
           <div class="block-head">
             <h2 data-en>How Exception Recovery Works on the Floor</h2>
-            <h2 data-zh>现场常见异常如何自主闭环</h2>
-            <span data-en>NO LINE STOPPAGES · VERIFIED BEFORE HANDOFF</span>
-            <span data-zh>结果实时核验 · 不卡停产线主流程</span>
+            <h2 data-zh>机器人如何处理异常？</h2>
+            <span data-en>No line stoppages · Verified before handoff</span>
+            <span data-zh>先核验，再放行</span>
           </div>
 
           <div class="rec-grid">
             <div class="rec-card">
-              <span class="rec-badge" data-en>CASE A · FACE-DOWN BARCODE</span>
+              <span class="rec-badge" data-en>Case A · Face-Down Barcode</span>
               <span class="rec-badge" data-zh>场景 A · 面单朝下或遮挡</span>
               <h3 data-en>Coordinated Flip &amp; Re-Scan</h3>
-              <h3 data-zh>双臂让位翻面并二次核验</h3>
+              <h3 data-zh>翻面后再次扫码</h3>
               <p data-en>When top cameras detect a missing barcode, one arm flips the parcel while the other clears the workspace, re-verifying scan success before release.</p>
               <p data-zh>视觉检测到面单未朝上时，一臂自动翻面、另一臂协同让位，扫码核验通过后再放行进入下游。</p>
             </div>
 
             <div class="rec-card">
-              <span class="rec-badge" data-en>CASE B · DOUBLE-PICK / STACKED ITEMS</span>
+              <span class="rec-badge" data-en>Case B · Double-Pick / Stacked Items</span>
               <span class="rec-badge" data-zh>场景 B · 双抓或包裹堆叠粘连</span>
               <h3 data-en>Autonomous Singulation</h3>
-              <h3 data-zh>台面单件分离保障计费准确</h3>
+              <h3 data-zh>分开包裹，逐件称重</h3>
               <p data-en>If two clinging polybags are lifted together, the system pauses discharge, separates the extra item with the second arm, and ensures strict single-piece induction.</p>
               <p data-zh>当两个软包粘连被同时抓起时，系统自动拦截放行，由另一臂剥离多余包裹，确保称重与供包严格单件化。</p>
             </div>
 
             <div class="rec-card">
-              <span class="rec-badge" data-en>CASE C · CRUMPLED SOFT MAILER</span>
+              <span class="rec-badge" data-en>Case C · Crumpled Soft Mailer</span>
               <span class="rec-badge" data-zh>场景 C · 软包折叠褶皱无法读码</span>
               <h3 data-en>Flatten, Retry &amp; 1-to-N Fallback</h3>
-              <h3 data-zh>抚平展平重扫 + 远程轻量兜底</h3>
+              <h3 data-zh>抚平后重扫，必要时请求协助</h3>
               <p data-en>Unfolds and smooths wrinkled pouches to expose deformed barcodes; if damaged labels remain unreadable, routes cleanly to a remote operator overseeing multiple cells.</p>
               <p data-zh>双臂自动展开抚平褶皱软包并重新触发扫码；遇条码破损等极端情况平滑转交远程值守员处理，一人可看护多台工位。</p>
             </div>
@@ -2266,35 +1406,35 @@ footer{
         <div class="block-sec">
           <div class="block-head">
             <h2 data-en>4-Step Low-Disruption Rollout</h2>
-            <h2 data-zh>四步低改造接入流程</h2>
-            <span data-en>HARDWARE + SKILL SUBSCRIPTION · PAID PILOT / LEASING OPTIONS</span>
+            <h2 data-zh>从试点到日常运营</h2>
+            <span data-en>Hardware + Skill Subscription · Paid Pilot / Leasing Options</span>
             <span data-zh>支持「整机 + 软件技能订阅」及「付费 POC / 租赁合作」</span>
           </div>
 
           <div class="steps-grid">
             <div class="step-cell">
-              <span class="step-tag" data-en>STEP 1</span><span class="step-tag" data-zh>第一步</span>
+              <span class="step-tag" data-en>Step 1</span><span class="step-tag" data-zh>第一步</span>
               <h3 data-en>Workstation Assessment</h3>
               <h3 data-zh>现场工位与 ROI 评估</h3>
               <p data-en>Audit parcel mix, cycle-time target, belt height, and WMS handshake on your existing floor.</p>
               <p data-zh>盘点包裹品类分布、目标节拍、既有台面空间与 WMS 接口，明确验收标准与回本测算。</p>
             </div>
             <div class="step-cell">
-              <span class="step-tag" data-en>STEP 2</span><span class="step-tag" data-zh>第二步</span>
+              <span class="step-tag" data-en>Step 2</span><span class="step-tag" data-zh>第二步</span>
               <h3 data-en>Drop-In Integration</h3>
-              <h3 data-zh>免改造嵌入与联调</h3>
+              <h3 data-zh>设备接入与联调</h3>
               <p data-en>Install bimanual cell alongside current conveyors and scanners without halting neighboring stations.</p>
               <p data-zh>直接嵌入既有皮带线与称重扫码设备，不影响相邻人工工位正常生产。</p>
             </div>
             <div class="step-cell">
-              <span class="step-tag" data-en>STEP 3</span><span class="step-tag" data-zh>第三步</span>
+              <span class="step-tag" data-en>Step 3</span><span class="step-tag" data-zh>第三步</span>
               <h3 data-en>Acceptance &amp; 1-to-N Ops</h3>
               <h3 data-zh>达标验收与一人多机运营</h3>
               <p data-en>Verify sustained shift throughput and exception recovery, transitioning to 1-to-N operator supervision.</p>
               <p data-zh>按真实班次核验吞吐量与成功率，跑通异常自恢复与一人多机常态化值守。</p>
             </div>
             <div class="step-cell">
-              <span class="step-tag" data-en>STEP 4</span><span class="step-tag" data-zh>第四步</span>
+              <span class="step-tag" data-en>Step 4</span><span class="step-tag" data-zh>第四步</span>
               <h3 data-en>OTA Upgrades &amp; Expansion</h3>
               <h3 data-zh>持续 OTA 升级与跨仓复制</h3>
               <p data-en>Receive continuous skill updates as new SKUs appear and replicate proven cells across warehouses.</p>
@@ -2309,51 +1449,40 @@ footer{
               <p data-en>Share your workflow (weighing, induction, packing, or picking) and target throughput—our deployment engineering team will follow up directly.</p>
               <p data-zh>欢迎告知您关注的作业环节（称重扫码、分拣供包、打包贴单或仓内拣选）与目标节拍，我们的交付工程团队将直接与您对接。</p>
             </div>
-            <a class="btn primary" href="mailto:contact@worldleap.ai?subject=WorldLeap%20Workstation%20Assessment%20%26%20Pilot">
-              <span data-en>Contact Deployment Team ↗</span>
-              <span data-zh>联系交付团队预约评估 ↗</span>
-            </a>
+            <button type="button" class="action light" data-contact><span data-zh>预约工位评估</span><span data-en>Discuss a pilot</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></button>
           </div>
         </div>
 
       </div>
     </div>
   </section>
-
-  <!-- =========================================================
-       VIEW 3: TECHNOLOGY & RESEARCH (INVESTOR & DEEP-TECH VIEW)
-       ========================================================= -->
-  <section class="view" id="view-technology" role="tabpanel" aria-labelledby="tab-technology" hidden>
+  <section class="view" id="view-technology" aria-labelledby="tab-technology" hidden>
     <div class="subpage-wrap">
       <div class="wrap-narrow subpage-inner">
 
         <div class="page-hero">
-          <span class="page-kicker" data-en>Full-Stack Physical AI Architecture &amp; Research</span>
-          <span class="page-kicker" data-zh>全栈物理智能架构与前沿研究</span>
-          <h1 class="page-h1" data-en>Co-designing reasoning, manipulation foundation models, and 7×24 hardware.</h1>
-          <h1 class="page-h1" data-zh>全栈自研贯通任务推理、操作基础模型与 7×24 工业级本体。</h1>
-          <p class="page-lead" data-en>
-            WorldLeap bridges the commercial loop and the learning loop on one unified architecture—isolating model adapters and robot HAL contracts so real-world deployment traces continuously improve foundation policies across the fleet.
-          </p>
-          <p class="page-lead" data-zh>
-            WorldLeap 在统一协议层之上打通「商业交付闭环」与「数据学习闭环」——向上兼容操作基础模型与编译式智能体演进，向下抽象跨构型本体控制，让真实产线数据持续转化为集群泛化能力。
-          </p>
+          <div class="page-title-copy">
+            <span class="page-kicker" data-en>Technology and research</span>
+          <span class="page-kicker" data-zh>技术与研究</span>
+          <h1 class="page-h1" data-en>How robots learn from work.</h1>
+          <h1 class="page-h1" data-zh>让机器人从<br>现场经验中学习</h1>
+          <p class="page-lead" data-en>Our team builds the robot, pretrains and fine-tunes manipulation models, and develops whole-body control. We turn failed grasps and human corrections into new training examples and tests.</p>
+          <p class="page-lead" data-zh>我们自己设计机器人本体，训练操作基础模型，开发全身控制系统。一次抓取失败、一次人工纠正，都能帮助团队改进动作策略，再用相同的任务检验新模型。</p>
+          <a class="text-action" style="justify-self:start" href="#leap-os">Leap OS Preview <svg class="icon" aria-hidden="true" style="transform:rotate(90deg)"><use href="#arrow"/></svg></a>
+        </div>
+          <img loading="lazy" class="page-art" src="assets/home/framer/12-grip-surface-1280.webp" alt="" width="1280" height="1200">
         </div>
 
-        <!-- Full-Stack System 2 / System 1 / System 0 / Flywheel Manifest -->
+        <!-- Full-Stack System 2 / System 1 / System 0 / Flywheel Architecture -->
         <div class="block-sec">
           <div class="block-head">
             <h2 data-en>Full-Stack Architecture</h2>
-            <h2 data-zh>全栈技术体系（System 2 · System 1 · System 0 · Flywheel）</h2>
-            <span>UNIFIED INFRA &amp; ROBOT HAL</span>
+            <h2 data-zh>全栈技术体系</h2>
+            <span data-en>Unified Infrastructure &amp; Robot HAL</span>
+            <span data-zh>统一训练评测基础设施与硬件抽象层</span>
           </div>
 
-          <div class="code-card" aria-label="WorldLeap full-stack architecture">
-            <div class="code-bar">
-              <span class="file">worldleap/stack.manifest</span>
-              <span class="status" data-en>● COMMERCIAL_LOOP ⇄ LEARNING_LOOP :: ACTIVE</span>
-              <span class="status" data-zh>● 商业交付闭环 ⇄ 数据学习闭环 :: 全栈协同</span>
-            </div>
+          <div class="arch-card" aria-label="WorldLeap full-stack architecture">
             <div class="stack-rows">
               <div class="srow">
                 <span class="srow-id">SYSTEM 2</span>
@@ -2387,19 +1516,20 @@ footer{
           </div>
         </div>
 
-        <!-- Published Research Release 01: Leap OS Preview -->
+        <!-- Published Research Release: Leap OS Preview -->
         <div class="block-sec" id="leap-os-release">
           <div class="block-head">
             <h2 data-en>Published Research &amp; Technical Releases</h2>
             <h2 data-zh>公开发布研究与基准评测</h2>
-            <span>RELEASE_01 // OPEN CODE &amp; EVAL ARCHIVE</span>
+            <span data-en>Open code &amp; evaluation archive</span>
+            <span data-zh>开源代码与完整评测归档</span>
           </div>
 
           <article class="paper">
             <div class="res-hero-banner">
               <div class="res-hero-top">
-                <span class="paper-date">RELEASE_01 // 2026-12 · SYSTEM 2 / COMPILED RUA</span>
-                <span class="paper-tag">RoboDojo-Sim Verified v1.1 · Physical UR12e</span>
+                <span class="badge">System 2 · Compiled RUA</span>
+                <span class="badge neutral">December 2026 · RoboDojo-Sim Verified v1.1 · Physical UR12e</span>
               </div>
 
               <div>
@@ -2413,7 +1543,7 @@ footer{
                 </p>
               </div>
 
-              <div class="code-card" aria-label="Leap OS Preview execution model">
+              <div class="code-specimen" aria-label="Leap OS Preview execution model">
                 <div class="code-bar">
                   <span class="file">leap_os/pipeline.py</span>
                   <span class="status">● RUNTIME_LLM_CALLS = 0</span>
@@ -2465,33 +1595,36 @@ footer{
               </div>
             </div>
 
+            <p class="media-note" data-en>All videos 1× speed, fully autonomous execution.</p>
+            <p class="media-note" data-zh>以下全部视频均为 1× 原始倍速、全自主闭环运行实录。</p>
+
             <div class="media-row">
               <figure class="vid-box real" id="real-card">
                 <div class="vid-cap">
-                  <span data-en>PHYSICAL UR12E · ZERO-RETRAIN TRANSFER</span>
-                  <span data-zh>UR12E 真机工位 · 同一上层代码零重训直迁</span>
-                  <i data-en>1× · HOVER TO PLAY</i>
-                  <i data-zh>1× · 悬停即播</i>
+                  <span data-en>Physical UR12e · Zero-retrain transfer</span>
+                  <span data-zh>UR12e 真机工位 · 同一上层代码零重训直迁</span>
+                  <i data-en>1× speed</i>
+                  <i data-zh>1× 原速</i>
                 </div>
-                <video src="assets/fastener_real.mp4" poster="assets/fastener_real.jpg" muted loop playsinline controls preload="metadata"></video>
+                <video src="assets/fastener_real.mp4" poster="assets/fastener_real.jpg" muted loop playsinline controls preload="none"></video>
               </figure>
 
               <figure class="vid-box sim">
                 <div class="vid-cap">
-                  <span data-en>BIMANUAL SIM · RGB-ONLY</span>
+                  <span data-en>Bimanual Sim · RGB-only</span>
                   <span data-zh>双臂仿真 · 纯 RGB 闭环</span>
                   <i>ARX X5</i>
                 </div>
-                <video id="sim-vid" src="assets/put_bottles_v5r_ep26.mp4" poster="assets/put_bottles_v5r_ep26.jpg" muted loop playsinline controls preload="metadata"></video>
+                <video id="sim-vid" src="assets/put_bottles_v5r_ep26.mp4" poster="assets/put_bottles_v5r_ep26.jpg" muted loop playsinline controls preload="none"></video>
               </figure>
             </div>
 
             <div class="links-row">
-              <a class="btn primary" href="https://worldleap-ai.github.io/Leap-OS-Preview/" target="_blank" rel="noopener" data-en>Read Technical Report (EN) ↗</a>
-              <a class="btn primary" href="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" target="_blank" rel="noopener" data-zh>阅读中文技术报告 ↗</a>
-              <a class="btn" href="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" target="_blank" rel="noopener" data-en>中文报告 (ZH) ↗</a>
-              <a class="btn" href="https://worldleap-ai.github.io/Leap-OS-Preview/" target="_blank" rel="noopener" data-zh>Technical Report (EN) ↗</a>
-              <a class="btn" href="https://github.com/WorldLeap-AI/Leap-OS-Preview" target="_blank" rel="noopener">GitHub Code &amp; Eval Archive ↗</a>
+              <a class="pill-btn solid" href="https://worldleap-ai.github.io/Leap-OS-Preview/" target="_blank" rel="noopener" data-en>Read Technical Report (EN) ↗</a>
+              <a class="pill-btn solid" href="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" target="_blank" rel="noopener" data-zh>阅读中文技术报告 ↗</a>
+              <a class="pill-btn" href="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" target="_blank" rel="noopener" data-en>中文报告 (ZH) ↗</a>
+              <a class="pill-btn" href="https://worldleap-ai.github.io/Leap-OS-Preview/" target="_blank" rel="noopener" data-zh>Technical Report (EN) ↗</a>
+              <a class="pill-btn" href="https://github.com/WorldLeap-AI/Leap-OS-Preview" target="_blank" rel="noopener">GitHub Code &amp; Eval Archive ↗</a>
             </div>
           </article>
         </div>
@@ -2499,48 +1632,27 @@ footer{
       </div>
     </div>
   </section>
-
-  <!-- =========================================================
-       VIEW 4: CAREERS (OPENAI × ARCHON MINIMALIST EDITORIAL STYLE)
-       ========================================================= -->
-  <section class="view" id="view-careers" role="tabpanel" aria-labelledby="tab-careers" hidden>
+  <section class="view" id="view-careers" aria-labelledby="tab-careers" hidden>
     <div class="careers-wrap">
 
       <!-- Editorial Hero -->
       <div class="wrap c-hero">
+        <img loading="lazy" class="page-art" src="assets/home/framer/13-suction-1280.webp" alt="" width="1280" height="1406">
         <div class="c-hero-inner">
-          <div class="eyebrow-tag">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span data-en>Careers at WorldLeap · Campus · Intern · Experienced</span>
-            <span data-zh>加入 WorldLeap · 校园招聘 · 实习 · 社招</span>
-          </div>
+          <span class="badge neutral" data-en>Careers at WorldLeap · Campus · Intern · Experienced</span>
+          <span class="badge neutral" data-zh>加入 WorldLeap · 校园招聘 · 实习 · 社招</span>
 
           <h1 class="c-h1" data-en>Bring intelligence into the real world.</h1>
-          <h1 class="c-h1" data-zh>让智能走进真实世界。</h1>
+          <h1 class="c-h1" data-zh>让智能走进<br>真实世界</h1>
 
-          <p class="c-lead" data-en>
-            <strong>WorldLeap</strong> focuses on embodied AI, robot systems, and intelligent field delivery—connecting frontier algorithms, data, hardware, and live business environments. Whether you research VLA &amp; reinforcement learning, architect robot systems, or ship machines onto customer floors, your work defines the next generation of physical robots.
-          </p>
-          <p class="c-lead" data-zh>
-            <strong>WorldLeap</strong> 聚焦具身智能、机器人系统与智能交付，连接算法、数据、硬件与真实业务场景。无论是参与 VLA 与强化学习研究、构建机器人软硬件系统，还是完成真机调试与现场交付，你的每一行代码与每一次实验，都在推动技术真正落地。
-          </p>
-
-          <div class="c-chain" aria-label="Full-stack delivery chain">
-            <span data-en>Algorithms</span><span data-zh>算法</span>
-            <i>→</i>
-            <span data-en>Data</span><span data-zh>数据</span>
-            <i>→</i>
-            <span data-en>Hardware</span><span data-zh>硬件</span>
-            <i>→</i>
-            <span data-en>Real Scenarios</span><span data-zh>真实场景</span>
-          </div>
-
+          <p class="c-lead" data-en>Help us teach robots new skills and put them to work. Our teams build models, design hardware and test both on the warehouse floor.</p>
+          <p class="c-lead" data-zh>从训练模型、设计机器人，到和客户一起调试产线，加入 WorldLeap，把你在实验室里验证的想法带到仓库现场。</p>
           <div class="c-hero-actions">
-            <a class="btn primary" href="#careers-roles" id="jump-roles-btn">
+            <a class="pill-btn solid" href="#careers-roles" id="jump-roles-btn">
               <span data-en>View Open Roles ↓</span>
               <span data-zh>查看在招岗位 ↓</span>
             </a>
-            <a class="btn" href="mailto:recruit@qdrobotics.cn?subject=%E5%A7%93%E5%90%8D%2B%E5%BA%94%E8%81%98%E5%B2%97%E4%BD%8D%2B%E5%88%B0%E5%B2%97%E6%97%B6%E9%97%B4">
+            <a class="pill-btn" href="mailto:recruit@qdrobotics.cn?subject=%E5%A7%93%E5%90%8D%2B%E5%BA%94%E8%81%98%E5%B2%97%E4%BD%8D%2B%E5%88%B0%E5%B2%97%E6%97%B6%E9%97%B4">
               <span>recruit@qdrobotics.cn ↗</span>
             </a>
           </div>
@@ -2650,7 +1762,7 @@ footer{
         </div>
       </section>
 
-      <!-- Section 3: OpenAI-Style Open Roles Directory (5 Tracks + Internship Track) -->
+      <!-- Section 3: Open Roles Directory (5 Tracks + Internship Track) -->
       <section class="ed-sec" id="careers-roles" aria-labelledby="c-sec-roles">
         <div class="wrap ed-grid">
           <aside class="ed-aside">
@@ -2664,19 +1776,19 @@ footer{
 
           <div class="ed-main">
             <div class="c-filters" role="group" aria-label="Filter open roles">
-              <button class="c-filter-btn active" type="button" data-cfilter="all">
+              <button class="c-filter-btn active" aria-pressed="true" type="button" data-cfilter="all">
                 <span data-en>All (30)</span><span data-zh>全部 (30)</span>
               </button>
-              <button class="c-filter-btn" type="button" data-cfilter="hz">
+              <button class="c-filter-btn" aria-pressed="false" type="button" data-cfilter="hz">
                 <span data-en>Hangzhou</span><span data-zh>杭州</span>
               </button>
-              <button class="c-filter-btn" type="button" data-cfilter="sh">
+              <button class="c-filter-btn" aria-pressed="false" type="button" data-cfilter="sh">
                 <span data-en>Shanghai</span><span data-zh>上海</span>
               </button>
-              <button class="c-filter-btn" type="button" data-cfilter="sz">
+              <button class="c-filter-btn" aria-pressed="false" type="button" data-cfilter="sz">
                 <span data-en>Shenzhen</span><span data-zh>深圳</span>
               </button>
-              <button class="c-filter-btn" type="button" data-cfilter="intern">
+              <button class="c-filter-btn" aria-pressed="false" type="button" data-cfilter="intern">
                 <span data-en>Internships</span><span data-zh>实习生专项</span>
               </button>
             </div>
@@ -2688,7 +1800,7 @@ footer{
                 <div class="c-group-head">
                   <h3 data-en>Embodied AI Algorithms</h3>
                   <h3 data-zh>具身智能算法</h3>
-                  <span>4 ROLES</span>
+                  <span data-en>4 roles</span><span data-zh>4 个岗位</span>
                 </div>
                 <div class="c-role-list">
                   <a class="c-role-row" data-city="hz" data-type="ft" href="mailto:recruit@qdrobotics.cn?subject=%E5%A7%93%E5%90%8D%2B%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%AE%97%E6%B3%95%E5%B7%A5%E7%A8%8B%E5%B8%88-%E5%90%8E%E8%AE%AD/%E8%AF%84%E4%BC%B0%E6%96%B9%E5%90%91%2B%E5%88%B0%E5%B2%97%E6%97%B6%E9%97%B4">
@@ -2719,7 +1831,7 @@ footer{
                 <div class="c-group-head">
                   <h3 data-en>Robot Systems &amp; Control</h3>
                   <h3 data-zh>机器人系统与控制</h3>
-                  <span>3 ROLES</span>
+                  <span data-en>3 roles</span><span data-zh>3 个岗位</span>
                 </div>
                 <div class="c-role-list">
                   <a class="c-role-row" data-city="hz" data-type="ft" href="mailto:recruit@qdrobotics.cn?subject=%E5%A7%93%E5%90%8D%2B%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BF%90%E5%8A%A8%E6%8E%A7%E5%88%B6%E5%B7%A5%E7%A8%8B%E5%B8%88%2B%E5%88%B0%E5%B2%97%E6%97%B6%E9%97%B4">
@@ -2745,7 +1857,7 @@ footer{
                 <div class="c-group-head">
                   <h3 data-en>Simulation, Data &amp; Infrastructure</h3>
                   <h3 data-zh>仿真、数据与基础设施</h3>
-                  <span>4 ROLES</span>
+                  <span data-en>4 roles</span><span data-zh>4 个岗位</span>
                 </div>
                 <div class="c-role-list">
                   <a class="c-role-row" data-city="hz" data-type="ft" href="mailto:recruit@qdrobotics.cn?subject=%E5%A7%93%E5%90%8D%2B%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E4%BB%BF%E7%9C%9F%E5%B7%A5%E7%A8%8B%E5%B8%88%2B%E5%88%B0%E5%B2%97%E6%97%B6%E9%97%B4">
@@ -2776,7 +1888,7 @@ footer{
                 <div class="c-group-head">
                   <h3 data-en>Hardware &amp; Robotics Engineering</h3>
                   <h3 data-zh>硬件与机器人工程</h3>
-                  <span>5 ROLES</span>
+                  <span data-en>5 roles</span><span data-zh>5 个岗位</span>
                 </div>
                 <div class="c-role-list">
                   <a class="c-role-row" data-city="hz" data-type="ft" href="mailto:recruit@qdrobotics.cn?subject=%E5%A7%93%E5%90%8D%2B%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%A3%85%E9%85%8D%E8%B0%83%E8%AF%95%E5%B7%A5%E7%A8%8B%E5%B8%88%2B%E5%88%B0%E5%B2%97%E6%97%B6%E9%97%B4">
@@ -2812,7 +1924,7 @@ footer{
                 <div class="c-group-head">
                   <h3 data-en>Delivery &amp; Solutions</h3>
                   <h3 data-zh>交付与解决方案</h3>
-                  <span>6 ROLES</span>
+                  <span data-en>6 roles</span><span data-zh>6 个岗位</span>
                 </div>
                 <div class="c-role-list">
                   <a class="c-role-row" data-city="hz" data-type="ft" href="mailto:recruit@qdrobotics.cn?subject=%E5%A7%93%E5%90%8D%2B%E5%85%B7%E8%BA%AB%E8%BF%90%E7%BB%B4%E5%BC%80%E5%8F%91%E5%B7%A5%E7%A8%8B%E5%B8%88%2B%E5%88%B0%E5%B2%97%E6%97%B6%E9%97%B4">
@@ -2853,7 +1965,7 @@ footer{
                 <div class="c-group-head">
                   <h3 data-en>Internship Program</h3>
                   <h3 data-zh>实习生专项岗位</h3>
-                  <span>8 ROLES · HANGZHOU</span>
+                  <span data-en>8 roles · Hangzhou</span><span data-zh>8 个岗位 · 杭州</span>
                 </div>
                 <div class="c-role-list">
                   <a class="c-role-row" data-city="hz" data-type="intern" href="mailto:recruit@qdrobotics.cn?subject=%E5%A7%93%E5%90%8D%2B%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E5%AE%9E%E4%B9%A0%E7%94%9F%EF%BC%88VLA%E6%96%B9%E5%90%91%EF%BC%89%2B%E5%88%B0%E5%B2%97%E6%97%B6%E9%97%B4">
@@ -2905,7 +2017,7 @@ footer{
       </section>
 
       <!-- Section 4: Hiring Process & Recruiting Contact -->
-      <section class="ed-sec" aria-labelledby="c-sec-apply">
+      <section class="ed-sec no-border" aria-labelledby="c-sec-apply">
         <div class="wrap ed-grid">
           <aside class="ed-aside">
             <h2 class="ed-title" id="c-sec-apply">
@@ -2943,7 +2055,7 @@ footer{
                 <div class="c-field">
                   <span class="c-field-lbl" data-en>Resume Naming Format</span>
                   <span class="c-field-lbl" data-zh>简历命名格式</span>
-                  <div class="c-field-val sans">
+                  <div class="c-field-val">
                     <span data-en>Name + Role + Earliest Start Date</span>
                     <span data-zh>姓名 + 应聘岗位 + 到岗时间</span>
                   </div>
@@ -2952,8 +2064,8 @@ footer{
 
               <div class="c-contact-foot">
                 <span data-en>Your next chapter starts here—join WorldLeap to bring intelligence into the real world.</span>
-                <span data-zh>把热爱写进简历——与 WorldLeap 一起，让智能走进真实世界。</span>
-                <a class="btn primary" href="mailto:recruit@qdrobotics.cn?subject=%E5%A7%93%E5%90%8D%2B%E5%BA%94%E8%81%98%E5%B2%97%E4%BD%8D%2B%E5%88%B0%E5%B2%97%E6%97%B6%E9%97%B4">
+                <span data-zh>和 WorldLeap 一起，让机器人学会更多工作。</span>
+                <a class="pill-btn solid" href="mailto:recruit@qdrobotics.cn?subject=%E5%A7%93%E5%90%8D%2B%E5%BA%94%E8%81%98%E5%B2%97%E4%BD%8D%2B%E5%88%B0%E5%B2%97%E6%97%B6%E9%97%B4">
                   <span data-en>Send Resume ↗</span>
                   <span data-zh>立即邮件投递 ↗</span>
                 </a>
@@ -2972,10 +2084,13 @@ footer{
   <div class="wrap">
     <div class="foot-bottom">
       <span class="foot-brand">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <img class="brand-mark" src="assets/home/mark.webp" alt="" width="34" height="16">
         <span>WorldLeap © 2026</span>
       </span>
       <div class="foot-meta">
+        <a href="#solutions"><span data-en>Solutions</span><span data-zh>产品与方案</span></a>
+        <a href="#technology"><span data-en>Technology</span><span data-zh>技术与研究</span></a>
+        <a href="#careers"><span data-en>Careers</span><span data-zh>加入我们</span></a>
         <a href="mailto:contact@worldleap.ai">contact@worldleap.ai</a>
         <a href="https://github.com/WorldLeap-AI/Leap-OS-Preview" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
@@ -2983,165 +2098,46 @@ footer{
   </div>
 </footer>
 
-<script>
-(() => {
-  const html = document.documentElement;
-  const body = document.body;
-  const header = document.getElementById('site-header');
-  const tabBtns = document.querySelectorAll('[data-tab]');
-  const views = {
-    home: document.getElementById('view-home'),
-    solutions: document.getElementById('view-solutions'),
-    technology: document.getElementById('view-technology'),
-    careers: document.getElementById('view-careers'),
-  };
-  const simVid = document.getElementById('sim-vid');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+<dialog id="film" aria-labelledby="film-title">
+  <div class="film-head">
+    <h2 id="film-title"><span data-zh>工位演示</span><span data-en>Robots at work</span></h2>
+    <button type="button" class="dismiss" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg><span class="sr-only" data-zh>关闭</span><span class="sr-only" data-en>Close</span></button>
+  </div>
+  <video controls playsinline muted preload="none" id="demonstration"></video>
+  <div class="film-controls">
+    <button type="button" data-film="weighing"><span data-zh>称重扫码</span><span data-en>Weigh</span></button>
+    <button type="button" data-film="induction"><span data-zh>分拣供包</span><span data-en>Sort</span></button>
+    <button type="button" data-film="packing"><span data-zh>双臂打包</span><span data-en>Pack</span></button>
+    <span class="film-caption" aria-live="polite"><span data-zh></span><span data-en></span></span>
+  </div>
+</dialog>
 
-  function updateHeaderSolid() {
-    const isHome = body.getAttribute('data-view') === 'home';
-    header.classList.toggle('solid', !isHome || window.scrollY > 36);
-  }
-  window.addEventListener('scroll', updateHeaderSolid, { passive: true });
+<dialog id="assessment" aria-labelledby="assess-title">
+  <button class="dismiss" type="button"><svg class="icon" aria-hidden="true"><use href="#close"/></svg><span class="sr-only" data-zh>关闭</span><span class="sr-only" data-en>Close</span></button>
+  <h2 id="assess-title"><span data-zh>预约工位评估</span><span data-en>Plan a pilot</span></h2>
+  <p data-zh>选择工序，简单介绍你的现场。我们可以一起评估设备接入、所需节拍和试点验收标准。</p>
+  <p data-en>Pick a task and describe your setup. We can review integration, throughput and acceptance criteria together.</p>
+  <div class="form-fields">
+    <label><span data-zh>作业环节</span><span data-en>Task</span>
+      <select id="task" autofocus>
+        <option value="weighing" data-zh-name="称重扫码" data-en-name="Weighing and scanning">称重扫码</option>
+        <option value="induction" data-zh-name="分拣供包" data-en-name="Parcel induction">分拣供包</option>
+        <option value="packing" data-zh-name="双臂打包" data-en-name="Bimanual packing">双臂打包</option>
+        <option value="picking" data-zh-name="移动拣选" data-en-name="Mobile picking">移动拣选</option>
+        <option value="other" data-zh-name="其他需求" data-en-name="Other workflows">其他需求</option>
+      </select>
+    </label>
+    <label><span data-zh>现场情况（选填）</span><span data-en>Current setup (optional)</span>
+      <textarea id="task-detail" rows="3" maxlength="400" placeholder="例如，每小时约 800 件，软包和纸箱混线，已有扫码器。"></textarea>
+    </label>
+    <a class="action" id="compose" href="mailto:contact@worldleap.ai"><span data-zh>打开邮件草稿</span><span data-en>Open email draft</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+  </div>
+  <div class="copy-line">
+    <a href="mailto:contact@worldleap.ai">contact@worldleap.ai</a>
+    <button type="button" data-copy="contact@worldleap.ai" aria-live="polite"><span data-zh>复制邮箱</span><span data-en>Copy address</span></button>
+  </div>
+</dialog>
 
-  function normalizeRoute(raw) {
-    const clean = (raw || '').replace(/^#/, '');
-    if (clean === 'solutions') return { tab: 'solutions', target: null, hash: '#solutions' };
-    if (clean === 'technology') return { tab: 'technology', target: null, hash: '#technology' };
-    if (clean === 'research' || clean === 'leap-os' || clean === 'leap-os-release') {
-      return { tab: 'technology', target: 'leap-os-release', hash: '#leap-os' };
-    }
-    if (clean === 'careers') return { tab: 'careers', target: null, hash: '#careers' };
-    if (clean === 'workstations' || clean === 'partnerships' || clean === 'why-it-scales') {
-      return { tab: 'home', target: clean, hash: '#' + clean };
-    }
-    return { tab: 'home', target: null, hash: '#home' };
-  }
-
-  function setTab(name, opts = {}) {
-    const { pushHash = true, targetId = null } = opts;
-    const key = views[name] ? name : 'home';
-    body.setAttribute('data-view', key);
-    tabBtns.forEach(btn => {
-      const active = btn.dataset.tab === key;
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
-    Object.entries(views).forEach(([k, el]) => {
-      const active = k === key;
-      el.classList.toggle('active', active);
-      el.hidden = !active;
-    });
-    if (key === 'technology') {
-      if (simVid && !reduce) simVid.play().catch(() => {});
-    } else if (simVid) {
-      simVid.pause();
-    }
-    if (pushHash) {
-      const nextHash = targetId === 'leap-os-release' ? '#leap-os' : ('#' + key);
-      if (location.hash !== nextHash) history.replaceState(null, '', nextHash);
-    }
-    if (targetId) {
-      const targetEl = document.getElementById(targetId);
-      if (targetEl) {
-        setTimeout(() => targetEl.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth' }), 20);
-      } else {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
-    } else {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-    updateHeaderSolid();
-  }
-
-  tabBtns.forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
-
-  document.querySelectorAll('[data-nav]').forEach(el => {
-    el.addEventListener('click', e => {
-      e.preventDefault();
-      setTab(el.dataset.nav, { pushHash: true, targetId: el.dataset.target || null });
-    });
-  });
-
-  window.addEventListener('hashchange', () => {
-    const r = normalizeRoute(location.hash);
-    setTab(r.tab, { pushHash: false, targetId: r.target });
-  });
-
-  // Hover-to-play on physical UR12e card
-  const realCard = document.getElementById('real-card');
-  if (realCard) {
-    const v = realCard.querySelector('video');
-    realCard.addEventListener('mouseenter', () => { if (!reduce && v) v.play().catch(() => {}); });
-    realCard.addEventListener('mouseleave', () => { if (v) v.pause(); });
-  }
-
-  // Careers: smooth scroll to Open Roles, location/type filter, and 1-click copy
-  const jumpRolesBtn = document.getElementById('jump-roles-btn');
-  if (jumpRolesBtn) {
-    jumpRolesBtn.addEventListener('click', e => {
-      e.preventDefault();
-      const el = document.getElementById('careers-roles');
-      if (el) el.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth' });
-    });
-  }
-
-  const filterBtns = document.querySelectorAll('[data-cfilter]');
-  const roleGroups = document.querySelectorAll('#c-role-groups .c-group');
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.cfilter;
-      filterBtns.forEach(b => b.classList.toggle('active', b === btn));
-      roleGroups.forEach(grp => {
-        let visibleCount = 0;
-        grp.querySelectorAll('.c-role-row').forEach(row => {
-          const match =
-            f === 'all' ||
-            (f === 'intern' ? row.dataset.type === 'intern' : row.dataset.city === f);
-          row.hidden = !match;
-          if (match) visibleCount++;
-        });
-        grp.hidden = visibleCount === 0;
-      });
-    });
-  });
-
-  document.querySelectorAll('[data-copy]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const val = btn.dataset.copy;
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(val).then(() => {
-        const isZh = html.getAttribute('data-lang') === 'zh';
-        const prev = btn.innerHTML;
-        btn.textContent = isZh ? '已复制' : 'Copied';
-        setTimeout(() => { btn.innerHTML = prev; }, 1400);
-      }).catch(() => {});
-    });
-  });
-
-  // Language toggle (?lang=zh / ?lang=en)
-  const langBtn = document.getElementById('lang-toggle');
-  function setLang(lang) {
-    const next = lang === 'zh' ? 'zh' : 'en';
-    html.setAttribute('data-lang', next);
-    html.setAttribute('lang', next === 'zh' ? 'zh-CN' : 'en');
-    langBtn.textContent = next === 'zh' ? 'EN' : '中文';
-    document.title = next === 'zh'
-      ? 'WorldLeap — 为真实产线而生的通用双臂智能工位与物理智能'
-      : 'WorldLeap — Physical AI & Bimanual Workstations Built for Production';
-    try { localStorage.setItem('wl_lang', next); } catch (_) {}
-  }
-  langBtn.addEventListener('click', () => {
-    setLang(html.getAttribute('data-lang') === 'zh' ? 'en' : 'zh');
-  });
-
-  const params = new URLSearchParams(location.search);
-  const savedLang = (() => { try { return localStorage.getItem('wl_lang'); } catch (_) { return null; } })();
-  const initLang = params.get('lang') || savedLang || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
-  setLang(initLang);
-
-  const initRoute = normalizeRoute(location.hash);
-  setTab(initRoute.tab, { pushHash: false, targetId: initRoute.target });
-})();
-</script>
+<script src="assets/home/site.js"></script>
 </body>
 </html>
