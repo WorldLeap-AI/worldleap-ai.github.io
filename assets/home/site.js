@@ -41,6 +41,11 @@
   ]);
   function renderRoute() {
     const [page,anchor] = routes.get(location.hash.slice(1)) || ['home'];
+    const osOnly = anchor === 'leap-os-release';
+    const osReport = one('#leap-os-release');
+    if (!osOnly && !osReport.hidden) osReport.querySelectorAll('video').forEach(el => el.pause());
+    osReport.hidden = !osOnly;
+    one('.research-index').hidden = osOnly;
     const samePage = document.body.dataset.view === page;
     showMenu(false);
     all('dialog[open]').forEach(dialog => dialog.close());
@@ -55,7 +60,7 @@
       section.classList.toggle('active', !section.hidden);
     });
     const behavior = samePage && anchor && !reduceMotion.matches ? 'smooth' : 'instant';
-    if (anchor) document.getElementById(anchor).scrollIntoView({behavior});
+    if (anchor && !osOnly) document.getElementById(anchor).scrollIntoView({behavior});
     else window.scrollTo({top:0,behavior:'instant'});
     updateHeader();
   }
@@ -219,6 +224,9 @@
     root.dataset.lang = lang === 'zh' ? 'zh' : 'en';
     root.lang = isChinese() ? 'zh-CN' : 'en';
     describeAngle();
+    all('[data-href-zh]').forEach(link => {
+      link.href = isChinese() ? link.dataset.hrefZh : link.dataset.hrefEn;
+    });
     document.title = isChinese() ? 'WorldLeap — 让机器人学会应变' : 'WorldLeap — Robots that adapt';
     one('#lang-toggle').setAttribute('aria-label', isChinese() ? 'Switch to English' : '切换为中文');
     for (const option of task.options) option.textContent = isChinese() ? option.dataset.zhName : option.dataset.enName;

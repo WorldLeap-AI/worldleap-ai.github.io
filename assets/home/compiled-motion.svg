@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="448" viewBox="0 -62 900 448" fill="none">
+  <defs>
+    <linearGradient id="mint" gradientUnits="userSpaceOnUse" x1="288" x2="833" y1="404" y2="127">
+      <stop stop-color="#509080" stop-opacity=".12"/><stop offset=".44" stop-color="#7edfc2" stop-opacity=".6"/><stop offset=".86" stop-color="#c4fcdf"/><stop offset="1" stop-color="#5bb79d"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" x2=".9" y1=".9" y2="0">
+      <stop stop-color="#17554c" stop-opacity=".16"/><stop offset=".64" stop-color="#68e6b1" stop-opacity=".29"/><stop offset="1" stop-color="#addfca" stop-opacity=".14"/>
+    </linearGradient>
+    <pattern id="plane" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0L48 24M0 24L48 0" stroke="#a6f5d6" stroke-width=".65" opacity=".55"/>
+    </pattern>
+    <pattern id="dots" width="24" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 0h.1M12 6h.1" stroke="#8be6bd" stroke-width="2.4" stroke-linecap="round"/>
+    </pattern>
+    <radialGradient id="ground">
+      <stop stop-color="#d1ffdf"/><stop offset="1" stop-color="#cdfce8" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="fade"><ellipse cx="635" cy="370" rx="704" ry="252" fill="url(#ground)"/></mask>
+    <g id="tile">
+      <path d="M360 252L624 120L888 252L624 384Z" fill="url(#glass)" stroke="url(#mint)" stroke-width="1.5"/>
+      <path d="M360 252L624 120L888 252L624 384Z" fill="url(#plane)"/>
+      <path d="M360 252v5l264 132 264-132v-5L624 384Z" fill="#8cecca" opacity=".55"/>
+    </g>
+    <circle id="pin" r="5.4" stroke="#f8ffe9" fill="#d6ffd9" stroke-width="2"/>
+  </defs>
+  <path d="M-40 95H954V495H-40Z" fill="url(#dots)" mask="url(#fade)"/>
+  <g stroke="#aff6db" stroke-width="1" stroke-dasharray="3 6" opacity=".56">
+    <path d="M360 173V439M888 173V439M624 38V441M624 304V490M0 430L920 -30"/>
+  </g>
+  <use xlink:href="#tile" y="97" opacity=".58"/>
+  <use xlink:href="#tile" y="40" opacity=".76"/>
+  <use xlink:href="#tile" y="-17" opacity=".89"/>
+  <use xlink:href="#tile" y="-74"/>
+  <g stroke="url(#mint)" stroke-width="1.1" opacity=".72">
+    <path d="M0 355L230 240L360 305L542 214M0 373L230 258L360 323L471 267M0 391L230 276L360 341L524 259M0 409L230 294L360 359L546 266M0 427L230 312L360 377L492 311M0 445L230 330L360 395L480 335"/>
+  </g>
+  <path d="M-12 375L217 284L349 350L503 273V189L586 148L693 202L775 161V108L914 38" stroke="#b3f7cc" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M503 189L586 148L693 202L775 161" stroke="#f9ffda" stroke-width="3.6"/>
+  <g fill="#fff">
+    <use xlink:href="#pin" x="217" y="284"/><use xlink:href="#pin" x="349" y="350"/>
+    <use xlink:href="#pin" x="503" y="273"/><use xlink:href="#pin" x="503" y="189"/>
+    <use xlink:href="#pin" x="586" y="148"/><use xlink:href="#pin" x="693" y="202"/>
+    <use xlink:href="#pin" x="775" y="161"/><use xlink:href="#pin" x="775" y="108"/>
+  </g>
+  <g stroke="#edffda" opacity=".72"><circle cx="503" cy="189" r="15"/><circle cx="775" cy="108" r="15"/></g>
+</svg>

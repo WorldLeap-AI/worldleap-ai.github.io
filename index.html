@@ -426,97 +426,8 @@ html[data-lang="zh"] .page-h1{
 .comm-copy p{margin:0;font:400 14.2px/1.6 var(--sans);color:rgba(255,255,255,.70)}
 
 /* =========================================================
-   TAB 3: TECHNOLOGY & RESEARCH (ARCHITECTURAL STACK + LEAP OS)
+   Leap OS Preview · evaluation and demos
    ========================================================= */
-.arch-card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:18px;
-  overflow:hidden;
-}
-.arch-bar{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px 14px;
-  padding:13px 22px;
-  border-bottom:1px solid var(--line);
-  background:var(--surface);
-  font:450 12px/1.2 var(--mono);
-  color:var(--muted);
-}
-.arch-bar .file{color:var(--ink);font-weight:500}
-.arch-bar .status{color:var(--green-ink)}
-
-.stack-rows{display:grid}
-.srow{
-  display:grid;
-  grid-template-columns:7.5em minmax(0,13.5em) minmax(0,1fr);
-  gap:16px;
-  align-items:baseline;
-  padding:18px 22px;
-  border-top:1px solid var(--line);
-  font-size:14.2px;
-  line-height:1.6;
-}
-.srow:first-child{border-top:0}
-.srow-id{
-  font:500 11.5px/1.4 var(--mono);
-  color:var(--muted);
-  letter-spacing:.04em;
-}
-.srow-id.loop{color:var(--green-ink)}
-.srow-name{
-  font:500 15px/1.4 var(--sans);
-  letter-spacing:-.018em;
-  color:var(--ink);
-}
-.srow-desc{color:var(--sub)}
-
-.paper{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:30px 32px 32px;
-  display:grid;
-  gap:24px;
-  scroll-margin-top:96px;
-}
-.res-hero-banner{
-  background:var(--surface);
-  border-radius:16px;
-  padding:24px 24px 22px;
-  display:grid;
-  gap:18px;
-}
-.res-hero-top{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px 16px;
-}
-.res-hero-title{
-  margin:0;
-  font:500 clamp(23px,2.8vw,31px)/1.18 var(--sans);
-  letter-spacing:-.032em;
-  color:var(--ink);
-}
-.res-hero-sub{
-  margin:8px 0 0;
-  font:400 15px/1.6 var(--sans);
-  color:var(--sub);
-}
-.res-hero-sub code{
-  font:500 .88em var(--mono);
-  color:var(--green-ink);
-  background:var(--green-bg);
-  padding:1.5px 6px;
-  border-radius:5px;
-}
-
-/* Crisp Obsidian Code Specimen Frame */
 .code-specimen{
   background:var(--cinema);
   color:#d7dce2;
@@ -551,14 +462,6 @@ html[data-lang="zh"] .page-h1{
 .cm{color:rgba(255,255,255,.44)}
 .ok{color:#6ee7a8}
 
-.paper-abs{
-  margin:0;
-  font-size:15px;
-  line-height:1.72;
-  color:var(--sub);
-}
-.paper-abs b{color:var(--ink);font-weight:500}
-
 .kv-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -588,14 +491,9 @@ html[data-lang="zh"] .page-h1{
   color:var(--sub);
 }
 
-.media-note{
-  margin:0;
-  font:400 12.5px/1.3 var(--sans);
-  color:var(--muted);
-}
 .media-row{
   display:grid;
-  grid-template-columns:minmax(0,1.925fr) minmax(0,1fr);
+  grid-template-columns:minmax(0,2fr) minmax(0,1fr);
   gap:16px;
   align-items:stretch;
 }
@@ -984,7 +882,6 @@ footer{
   .c-contact-grid{grid-template-columns:1fr}
 }
 @media (max-width:740px){
-  .srow{grid-template-columns:1fr;gap:4px;padding:15px 18px}
   .steps-grid{grid-template-columns:1fr}
   .step-cell{border-left:0 !important;border-top:1px solid var(--line)}
   .step-cell:first-child{border-top:0}
@@ -993,8 +890,6 @@ footer{
   .kv:nth-child(n+3){border-top:1px solid var(--line)}
   .media-row{grid-template-columns:minmax(0,1fr)}
   .vid-box.sim{max-width:420px}
-  .paper{padding:20px 18px 24px}
-  .res-hero-banner{padding:18px 16px}
   .c-val-grid{grid-template-columns:1fr}
   .c-val{border-left:0 !important;padding-left:0 !important;border-top:1px solid var(--line)}
   .c-val:first-child{border-top:0}
@@ -1003,6 +898,7 @@ footer{
 }
 </style>
 <link rel="stylesheet" href="assets/home/site.css?v=logo06">
+<link rel="stylesheet" href="assets/home/research.css?v=reports1">
 </head>
 <body data-view="home">
 <svg class="icons" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
@@ -1018,7 +914,7 @@ footer{
     <nav id="nav-links" aria-label="WorldLeap">
       <a href="#home" data-tab="home" id="tab-home" aria-current="page"><span data-en>Home</span><span data-zh>首页</span></a>
       <a href="#solutions" data-tab="solutions" id="tab-solutions"><span data-en>Solutions</span><span data-zh>产品与方案</span></a>
-      <a href="#technology" data-tab="technology" id="tab-technology"><span data-en>Technology</span><span data-zh>技术与研究</span></a>
+      <a href="#technology" data-tab="technology" id="tab-technology"><span data-en>Research</span><span data-zh>技术与研究</span></a>
       <a href="#careers" data-tab="careers" id="tab-careers"><span data-en>Careers</span><span data-zh>加入我们</span></a>
     </nav>
     <div class="nav-actions">
@@ -1146,7 +1042,7 @@ footer{
                 <p data-en>Three bins travel with the mobile base. At a shelf the robot turns, adjusts its reach and places each item in the appropriate bin.</p>
               </div>
             </div>
-            <a href="#technology" class="text-action"><span data-zh>探索技术与研究</span><span data-en>Explore our technology</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#technology" class="text-action"><span data-zh>探索技术与研究</span><span data-en>Explore our research</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
@@ -1157,7 +1053,11 @@ footer{
         <div>
           <p data-zh>遇到机器人处理不了的情况，例如条码破损，远程值守员可以接手。我们将这些难题和人工纠正记录用于模型训练，再用相同场景检查新版本能否独立完成任务。</p>
           <p data-en>When a robot gets stuck, a remote operator can step in. We use those corrections to train the model, then test whether the next version can handle the same situation on its own.</p>
-          <a href="#leap-os" class="text-action"><span data-zh>研究发布 · Leap OS Preview</span><span data-en>Research · Leap OS Preview</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+          <div class="home-studies">
+            <a href="research/leap-0.5/?lang=zh" data-zh>Leap-0.5<span>与智能体共同演进的高效 System 1</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="research/leap-0.5/?lang=en" data-en>Leap-0.5<span>An efficient System 1 for agents</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://worldleap-ai.github.io/Leap-OS-Preview/" data-href-zh="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" data-href-en="https://worldleap-ai.github.io/Leap-OS-Preview/">Leap OS Preview<span data-zh>从推理到执行</span><span data-en>From reasoning to execution</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
         </div>
       </div>
     </section>
@@ -1459,122 +1359,115 @@ footer{
       </div>
     </div>
   </section>
+
   <section class="view" id="view-technology" aria-labelledby="tab-technology" hidden>
-    <div class="subpage-wrap">
-      <div class="wrap-narrow subpage-inner">
-
-        <div class="page-hero">
-          <div class="page-title-copy">
-            <span class="page-kicker" data-en>Technology and research</span>
-          <span class="page-kicker" data-zh>技术与研究</span>
-          <h1 class="page-h1" data-en>How robots learn from work.</h1>
-          <h1 class="page-h1" data-zh>让机器人从<br>现场经验中学习</h1>
-          <p class="page-lead" data-en>Our team builds the robot, pretrains and fine-tunes manipulation models, and develops whole-body control. We turn failed grasps and human corrections into new training examples and tests.</p>
-          <p class="page-lead" data-zh>我们自己设计机器人本体，训练操作基础模型，开发全身控制系统。一次抓取失败、一次人工纠正，都能帮助团队改进动作策略，再用相同的任务检验新模型。</p>
-          <a class="text-action" style="justify-self:start" href="#leap-os">Leap OS Preview <svg class="icon" aria-hidden="true" style="transform:rotate(90deg)"><use href="#arrow"/></svg></a>
+    <div class="research-index">
+      <div class="frame reports">
+        <h1><span data-zh>技术与研究</span><span data-en>Research</span></h1>
+        <div class="research-grid">
+          <a class="report-card" href="research/leap-0.5/?lang=en" data-href-zh="research/leap-0.5/?lang=zh" data-href-en="research/leap-0.5/?lang=en">
+            <div class="report-art art-policy">
+              <img src="assets/home/dual-arm-time.svg" width="900" height="448" alt="" loading="lazy">
+              <span>Leap<em>-0.5</em></span>
+            </div>
+            <h2><span data-zh>与智能体共同演进的高效 System 1</span><span data-en>An efficient System 1 that evolves with agents</span></h2>
+            <p data-zh>我们用 15,597 小时操作示范训练双臂策略，研究指令跟随、动态感知、任务理解、动作调速与跨本体迁移。</p>
+            <p data-en>We trained a bimanual policy on 15,597 hours of demonstrations to study instruction following, dynamic perception, task understanding, speed control and transfer across robots.</p>
+            <span class="read-report"><span data-zh>阅读报告</span><span data-en>Read report</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="report-card" href="https://worldleap-ai.github.io/Leap-OS-Preview/" data-href-zh="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" data-href-en="https://worldleap-ai.github.io/Leap-OS-Preview/">
+            <div class="report-art art-os">
+              <img src="assets/home/compiled-motion.svg" width="900" height="448" alt="" loading="lazy">
+              <span>Leap OS Preview</span>
+            </div>
+            <h2><span data-zh>把智能体的推理编译成控制程序</span><span data-en>Compiling agent reasoning into robot code</span></h2>
+            <p data-zh>编程智能体在仿真中定位错误、回滚并验证修复。生成的程序可直接控制真机，运行时无需调用大语言模型。</p>
+            <p data-en>A coding agent tests fixes in simulation and produces reusable programs. The same code runs on a physical robot without calling a language model.</p>
+            <span class="read-report"><span data-zh>阅读报告</span><span data-en>Read report</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
         </div>
-          <img loading="lazy" class="page-art" src="assets/home/framer/12-grip-surface-1280.webp" alt="" width="1280" height="1200">
-        </div>
+      </div>
 
-        <!-- Full-Stack System 2 / System 1 / System 0 / Flywheel Architecture -->
-        <div class="block-sec">
-          <div class="block-head">
-            <h2 data-en>Full-Stack Architecture</h2>
-            <h2 data-zh>全栈技术体系</h2>
-            <span data-en>Unified Infrastructure &amp; Robot HAL</span>
-            <span data-zh>统一训练评测基础设施与硬件抽象层</span>
+      <section class="frame study-stack" aria-labelledby="stack-title">
+        <div>
+          <h2 id="stack-title"><span data-zh>全栈技术体系</span><span data-en>Our robotics stack</span></h2>
+          <p class="study-copy" data-zh>从任务推理、动作学习到全身控制，我们同时研发模型与机器人本体。现场的失败和人工纠正为下一轮训练与评测提供样本。</p>
+          <p class="study-copy" data-en>We develop the models and the robot together, from task reasoning to whole-body control. Failures and corrections from the field inform the next round of training and evaluation.</p>
+          <a class="stack-link" href="#leap-os"><span data-zh>Leap OS 演示与评测</span><span data-en>Leap OS demos and benchmarks</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <dl class="research-layers">
+          <div>
+            <dt><span>System 2</span><span data-zh>任务推理与智能体</span><span data-en>Reasoning and agents</span></dt>
+            <dd data-zh>把作业目标拆成可以核验的步骤。遇到面单朝下或包裹重叠时，视觉语言模型可规划翻面、分件和重新检查的顺序。</dd>
+            <dd data-en>Divide a task into verifiable steps. When parcels overlap or a label faces down, a vision-language model can plan how to separate, turn and recheck each item.</dd>
           </div>
+          <div>
+            <dt><span>System 1</span><span data-zh>操作基础模型</span><span data-en>Manipulation policies</span></dt>
+            <dd data-zh>用双臂示范做预训练，再通过监督微调、DAgger 和强化学习改进策略。模型从多路异步 RGB 观测中预测连续的 B 样条运动轨迹。</dd>
+            <dd data-en>Pretrain on bimanual demonstrations and refine policies with supervised fine-tuning, DAgger and reinforcement learning. Asynchronous RGB observations inform continuous B-spline trajectories.</dd>
+          </div>
+          <div>
+            <dt><span>System 0</span><span data-zh>全身控制与自研本体</span><span data-en>Whole-body control and hardware</span></dt>
+            <dd data-zh>在安全约束内协调双臂、立柱和移动底盘。统一的硬件抽象层支持固定工位和立柱可旋转 360°、双臂独立升降的移动平台。</dd>
+            <dd data-en>Coordinate arms, column and base within safety constraints. A shared hardware interface supports fixed stations and mobile platforms with a rotating column and independent arm lifts.</dd>
+          </div>
+          <div>
+            <dt><span><span data-zh>数据与评测</span><span data-en>Data loop</span></span><span data-zh>从现场经验中学习</span><span data-en>Learning from deployment</span></dt>
+            <dd data-zh>从设备端和云端记录中提取失败、人工接管与恢复过程。将难例加入固定回归测试集，验证新模型后再分批发布。</dd>
+            <dd data-en>Collect failures, operator interventions and recoveries from edge and cloud logs. Turn these cases into regression tests and evaluate updates before a staged rollout.</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
 
-          <div class="arch-card" aria-label="WorldLeap full-stack architecture">
-            <div class="stack-rows">
-              <div class="srow">
-                <span class="srow-id">SYSTEM 2</span>
-                <span class="srow-name" data-en>Reasoning &amp; RUA</span>
-                <span class="srow-name" data-zh>任务推理与智能体</span>
-                <span class="srow-desc" data-en>Decomposes business objectives into verifiable subgoals; combines VLM exception planning with offline-compiled 0-LLM runtime skills for millisecond closed-loop recovery</span>
-                <span class="srow-desc" data-zh>将业务目标拆解为可核验子目标；结合 VLM 异常恢复规划与离线编译的 0-LLM 毫秒级执行技能，闭环处置翻面、分件与软包展平</span>
-              </div>
-              <div class="srow">
-                <span class="srow-id">SYSTEM 1</span>
-                <span class="srow-name" data-en>Foundation Policy</span>
-                <span class="srow-name" data-zh>操作基础模型</span>
-                <span class="srow-desc" data-en>Action-centric bimanual pre-training + SFT / DAgger / RL post-training over native asynchronous multi-camera RGB streams, outputting compact continuous B-spline trajectories</span>
-                <span class="srow-desc" data-zh>面向动作迁移的双臂预训练 + SFT / DAgger / RL 后训练；处理原生异步多视角 RGB 流并输出紧凑连续 B-spline 轨迹，兼顾跨物体泛化与高节拍</span>
-              </div>
-              <div class="srow">
-                <span class="srow-id">SYSTEM 0</span>
-                <span class="srow-name" data-en>Whole-Body &amp; Robot</span>
-                <span class="srow-name" data-zh>全身控制与自研本体</span>
-                <span class="srow-desc" data-en>High-rate whole-body trajectory decoding, safety constraints, unified Robot HAL, and 7×24 industrial bimanual hardware (fixed workcells &amp; 360° dual-lift mobile platform)</span>
-                <span class="srow-desc" data-zh>高频全身协调控制、安全包络约束与统一硬件抽象层（HAL），驱动覆盖固定工位与 360° 独立升降移动平台的 7×24 工业级双臂本体</span>
-              </div>
-              <div class="srow">
-                <span class="srow-id loop">FLYWHEEL</span>
-                <span class="srow-name" data-en>Auto Research Loop</span>
-                <span class="srow-name" data-zh>数据引擎与自动迭代</span>
-                <span class="srow-desc" data-en>Metadata-first edge-cloud data engine mines failure, intervention &amp; recovery traces into fixed regression suites, Auto Research training, and staged fleet releases</span>
-                <span class="srow-desc" data-zh>端云协同数据引擎定向挖掘失败、人工纠正与恢复轨迹，驱动固定回归评测集、Auto Research 自动训练验证与跨仓灰度发布</span>
-              </div>
+    <article class="os-study" id="leap-os-release" aria-labelledby="os-title" hidden>
+      <div class="frame">
+        <a class="os-return" href="#technology"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span data-zh>返回研究</span><span data-en>Back to research</span></a>
+        <div class="os-overview">
+          <div>
+            <p class="study-kicker"><span data-zh>编译执行</span><span data-en>Compiled execution</span><span>System 2</span></p>
+            <h1 id="os-title">Leap OS Preview</h1>
+            <p class="os-subtitle" data-zh>把智能体的推理编译成控制程序</p>
+            <p class="os-subtitle" data-en>Compiling agent reasoning into control programs</p>
+          </div>
+          <div>
+            <p class="study-copy" data-zh><span class="study-name">Leap-0.5</span> 探索如何从示范中学习动作，<span class="study-name">Leap OS Preview</span> 则研究如何在执行前生成控制程序。编程智能体在仿真中定位失败原因、回滚重试，最终生成可复用的 Python 程序。执行时无需调用大语言模型。</p>
+            <p class="study-copy" data-en><span class="study-name">Leap-0.5</span> learns coordinated motion from demonstrations. In a complementary study, <span class="study-name">Leap OS Preview</span> uses a coding agent to trace failures, rewind simulations and test fixes. It produces reusable Python programs that run without calling a language model.</p>
+            <div class="links-row">
+              <a class="pill-btn solid" href="https://worldleap-ai.github.io/Leap-OS-Preview/" target="_blank" rel="noopener" data-en>Read technical report ↗</a>
+              <a class="pill-btn solid" href="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" target="_blank" rel="noopener" data-zh>阅读中文技术报告 ↗</a>
+              <a href="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" target="_blank" rel="noopener" data-en>中文报告 ↗</a>
+              <a href="https://worldleap-ai.github.io/Leap-OS-Preview/" target="_blank" rel="noopener" data-zh>English report ↗</a>
+              <a href="https://github.com/WorldLeap-AI/Leap-OS-Preview" target="_blank" rel="noopener"><span data-zh>代码与评测 ↗</span><span data-en>Code &amp; evaluation ↗</span></a>
             </div>
           </div>
         </div>
-
-        <!-- Published Research Release: Leap OS Preview -->
-        <div class="block-sec" id="leap-os-release">
-          <div class="block-head">
-            <h2 data-en>Published Research &amp; Technical Releases</h2>
-            <h2 data-zh>公开发布研究与基准评测</h2>
-            <span data-en>Open code &amp; evaluation archive</span>
-            <span data-zh>开源代码与完整评测归档</span>
-          </div>
-
-          <article class="paper">
-            <div class="res-hero-banner">
-              <div class="res-hero-top">
-                <span class="badge">System 2 · Compiled RUA</span>
-                <span class="badge neutral">December 2026 · RoboDojo-Sim Verified v1.1 · Physical UR12e</span>
-              </div>
-
-              <div>
-                <h3 class="res-hero-title" data-en>Leap OS Preview: Compiling Robot-Use Agents into Generalizable Code Execution</h3>
-                <h3 class="res-hero-title" data-zh>Leap OS Preview：将 Robot-Use Agent 编译为可泛化的代码执行</h3>
-                <p class="res-hero-sub" data-en>
-                  Compiling offline agent reasoning &amp; state-restore debugging into <code>0-LLM</code> millisecond closed-loop execution for real-world industrial throughput.
-                </p>
-                <p class="res-hero-sub" data-zh>
-                  将离线智能体推理与仿真状态回滚调试编译为 <code>0-LLM</code> 毫秒级可泛化代码执行，兼顾跨场景泛化与产线高节拍。
-                </p>
-              </div>
-
-              <div class="code-specimen" aria-label="Leap OS Preview execution model">
-                <div class="code-bar">
-                  <span class="file">leap_os/pipeline.py</span>
-                  <span class="status">● RUNTIME_LLM_CALLS = 0</span>
-                </div>
-                <pre class="code-body" data-en><code><span class="ln">1</span><span class="cm"># Offline: agent diagnoses traces, rewinds sim states, compiles skills</span>
-<span class="ln">2</span>policy = <span class="fn">compile_offline</span>(agent=RUA, sim_rollouts=state_restore)
-<span class="ln">3</span>
-<span class="ln">4</span><span class="cm"># Runtime: pure parameterized Python loop on physical hardware</span>
-<span class="ln">5</span><span class="kw">while</span> workcell.active:
-<span class="ln">6</span>    obs = workcell.<span class="fn">read_rgb_and_joints</span>()          <span class="cm"># 3x RGB, no depth camera</span>
-<span class="ln">7</span>    cmd = policy.<span class="fn">step_closed_loop</span>(obs)            <span class="ok"># ms-rate, 0 token cost</span></code></pre>
-                <pre class="code-body" data-zh><code><span class="ln">1</span><span class="cm"># 离线阶段：智能体定位失败轨迹、回滚仿真状态，编译可复用控制程序</span>
-<span class="ln">2</span>policy = <span class="fn">compile_offline</span>(agent=RUA, sim_rollouts=state_restore)
-<span class="ln">3</span>
-<span class="ln">4</span><span class="cm"># 运行阶段：真机端直接运行参数化 Python 闭环程序（无大模型推理等待）</span>
-<span class="ln">5</span><span class="kw">while</span> workcell.active:
-<span class="ln">6</span>    obs = workcell.<span class="fn">read_rgb_and_joints</span>()          <span class="cm"># 仅普通 RGB，无需深度相机</span>
-<span class="ln">7</span>    cmd = policy.<span class="fn">step_closed_loop</span>(obs)            <span class="ok"># 毫秒级闭环，0 Token 成本</span></code></pre>
-              </div>
+        <div class="media-row">
+          <figure class="vid-box real" id="real-card">
+            <div class="vid-cap">
+              <span data-en>UR12e · Transfer without retraining</span>
+              <span data-zh>UR12e 真机 · 零重训迁移</span>
+              <i data-en>1× speed</i>
+              <i data-zh>1× 原速</i>
             </div>
+            <video aria-label="Leap OS Preview · UR12e" src="assets/fastener_real.mp4" poster="assets/fastener_real.jpg" muted loop playsinline controls preload="none"></video>
+          </figure>
 
-            <p class="paper-abs" data-en>
-              Most embodied agents still invoke an LLM or VLM online during execution, trading cycle rate for generalization, while black-box RL overfits simulator contact physics over millions of steps. <b>Leap OS Preview</b> moves the coding agent completely offline: it inspects failure traces, rewinds saved simulator states to test fixes, and compiles frozen open-world vision (SAM 3), active wrist 3D geometry, and closed-loop guards into <b>LLM-free Python programs</b> that rank <b>#1</b> on RoboDojo-Sim and transfer without neural retraining to a physical UR12e cell.
-            </p>
-            <p class="paper-abs" data-zh>
-              当前多数具身智能体在执行任务时仍需在线调用大模型，难以兼顾高节拍与零边际成本；黑盒强化学习（RL）则依赖百万步试错且易过拟合仿真接触参数。<b>Leap OS Preview</b> 将编程智能体完全移至离线编译阶段：通过失败轨迹诊断与仿真状态回滚测试，将冻结开放词汇视觉（SAM 3）、主动腕部三维几何与闭环恢复逻辑编译为<b>运行时零大模型调用的 Python 控制程序</b>，在 RoboDojo-Sim 刷新公开最高分纪录，并零重训直迁 UR12e 真机工位。
-            </p>
-
+          <figure class="vid-box sim">
+            <div class="vid-cap">
+              <span data-en>RGB-only simulation</span>
+              <span data-zh>双臂仿真 · 纯 RGB 闭环</span>
+              <i>ARX X5 · 1×</i>
+            </div>
+            <video id="sim-vid" aria-label="Leap OS Preview · ARX X5" src="assets/put_bottles_v5r_ep26.mp4" poster="assets/put_bottles_v5r_ep26.jpg" muted loop playsinline controls preload="none"></video>
+          </figure>
+        </div>
+        <details class="os-details">
+          <summary><span data-zh>查看评测数据与执行逻辑</span><span data-en>Benchmarks and execution model</span></summary>
+          <div class="os-method">
+            <p class="study-copy" data-zh>编程智能体将冻结的开放词汇视觉模型 SAM 3、腕部主动三维感知与闭环校验逻辑编译为控制程序。相同的上层程序可迁移到 UR12e 真机工位，无需重新训练神经网络。</p>
+            <p class="study-copy" data-en>The coding agent compiles frozen open-vocabulary vision (SAM 3), active wrist-based 3D geometry and closed-loop checks into control programs. The same high-level code transfers to a physical UR12e cell without neural retraining.</p>
+            <p class="evaluation-date">RoboDojo-Sim · Verified v1.1 · <span data-zh>2026 年 12 月</span><span data-en>December 2026</span></p>
             <div class="kv-grid" aria-label="Key benchmark results">
               <div class="kv">
                 <b class="hi">90.91</b>
@@ -1597,43 +1490,31 @@ footer{
                 <span data-zh>运行期大模型调用；同一上层代码零重训直迁 UR12e 真机</span>
               </div>
             </div>
-
-            <p class="media-note" data-en>All videos 1× speed, fully autonomous execution.</p>
-            <p class="media-note" data-zh>以下全部视频均为 1× 原始倍速、全自主闭环运行实录。</p>
-
-            <div class="media-row">
-              <figure class="vid-box real" id="real-card">
-                <div class="vid-cap">
-                  <span data-en>Physical UR12e · Zero-retrain transfer</span>
-                  <span data-zh>UR12e 真机工位 · 同一上层代码零重训直迁</span>
-                  <i data-en>1× speed</i>
-                  <i data-zh>1× 原速</i>
-                </div>
-                <video src="assets/fastener_real.mp4" poster="assets/fastener_real.jpg" muted loop playsinline controls preload="none"></video>
-              </figure>
-
-              <figure class="vid-box sim">
-                <div class="vid-cap">
-                  <span data-en>Bimanual Sim · RGB-only</span>
-                  <span data-zh>双臂仿真 · 纯 RGB 闭环</span>
-                  <i>ARX X5</i>
-                </div>
-                <video id="sim-vid" src="assets/put_bottles_v5r_ep26.mp4" poster="assets/put_bottles_v5r_ep26.jpg" muted loop playsinline controls preload="none"></video>
-              </figure>
+            <div class="code-specimen" aria-label="Leap OS Preview execution model">
+              <div class="code-bar">
+                <span class="file">leap_os/pipeline.py</span>
+                <span class="status">● RUNTIME_LLM_CALLS = 0</span>
+              </div>
+              <pre class="code-body" data-en><code><span class="ln">1</span><span class="cm"># Offline: agent diagnoses traces, rewinds sim states, compiles skills</span>
+<span class="ln">2</span>policy = <span class="fn">compile_offline</span>(agent=RUA, sim_rollouts=state_restore)
+<span class="ln">3</span>
+<span class="ln">4</span><span class="cm"># Runtime: pure parameterized Python loop on physical hardware</span>
+<span class="ln">5</span><span class="kw">while</span> workcell.active:
+<span class="ln">6</span>    obs = workcell.<span class="fn">read_rgb_and_joints</span>()          <span class="cm"># 3x RGB, no depth camera</span>
+<span class="ln">7</span>    cmd = policy.<span class="fn">step_closed_loop</span>(obs)            <span class="ok"># ms-rate, 0 token cost</span></code></pre>
+              <pre class="code-body" data-zh><code><span class="ln">1</span><span class="cm"># 离线阶段：智能体定位失败轨迹、回滚仿真状态，编译可复用控制程序</span>
+<span class="ln">2</span>policy = <span class="fn">compile_offline</span>(agent=RUA, sim_rollouts=state_restore)
+<span class="ln">3</span>
+<span class="ln">4</span><span class="cm"># 运行阶段：真机端直接运行参数化 Python 闭环程序（无大模型推理等待）</span>
+<span class="ln">5</span><span class="kw">while</span> workcell.active:
+<span class="ln">6</span>    obs = workcell.<span class="fn">read_rgb_and_joints</span>()          <span class="cm"># 仅普通 RGB，无需深度相机</span>
+<span class="ln">7</span>    cmd = policy.<span class="fn">step_closed_loop</span>(obs)            <span class="ok"># 毫秒级闭环，0 Token 成本</span></code></pre>
             </div>
-
-            <div class="links-row">
-              <a class="pill-btn solid" href="https://worldleap-ai.github.io/Leap-OS-Preview/" target="_blank" rel="noopener" data-en>Read Technical Report (EN) ↗</a>
-              <a class="pill-btn solid" href="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" target="_blank" rel="noopener" data-zh>阅读中文技术报告 ↗</a>
-              <a class="pill-btn" href="https://worldleap-ai.github.io/Leap-OS-Preview/zh.html" target="_blank" rel="noopener" data-en>中文报告 (ZH) ↗</a>
-              <a class="pill-btn" href="https://worldleap-ai.github.io/Leap-OS-Preview/" target="_blank" rel="noopener" data-zh>Technical Report (EN) ↗</a>
-              <a class="pill-btn" href="https://github.com/WorldLeap-AI/Leap-OS-Preview" target="_blank" rel="noopener">GitHub Code &amp; Eval Archive ↗</a>
-            </div>
-          </article>
-        </div>
-
+          </div>
+        </details>
       </div>
-    </div>
+    </article>
+
   </section>
   <section class="view" id="view-careers" aria-labelledby="tab-careers" hidden>
     <div class="careers-wrap">
@@ -2092,7 +1973,7 @@ footer{
       </span>
       <div class="foot-meta">
         <a href="#solutions"><span data-en>Solutions</span><span data-zh>产品与方案</span></a>
-        <a href="#technology"><span data-en>Technology</span><span data-zh>技术与研究</span></a>
+        <a href="#technology"><span data-en>Research</span><span data-zh>技术与研究</span></a>
         <a href="#careers"><span data-en>Careers</span><span data-zh>加入我们</span></a>
         <a href="mailto:contact@worldleap.ai">contact@worldleap.ai</a>
         <a href="https://github.com/WorldLeap-AI/Leap-OS-Preview" target="_blank" rel="noopener">GitHub ↗</a>
@@ -2141,6 +2022,6 @@ footer{
   </div>
 </dialog>
 
-<script src="assets/home/site.js"></script>
+<script src="assets/home/site.js?v=reports1"></script>
 </body>
 </html>
