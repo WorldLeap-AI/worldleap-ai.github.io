@@ -42,9 +42,9 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   gap:24px;height:var(--nav-h);padding-inline:var(--gutter);transition:height .3s;
 }
 .scrolled .nav-inner{height:72px}
-.brand,.foot-brand{display:inline-flex;align-items:center;gap:9px;width:fit-content}
-.brand{font:600 26px/1 var(--sans);letter-spacing:-1.3px}
-.brand-mark{width:1.74em;height:auto;flex:none}
+.brand{display:flex;align-items:center;width:fit-content;min-height:44px}
+.brand-logo{height:auto}
+.brand .brand-logo{width:clamp(114px,10.5vw,135px)}
 #nav-links,.nav-actions{display:flex;align-items:center}
 #nav-links{gap:clamp(28px,3.15vw,62px)}
 #nav-links a{font-size:15px;position:relative;padding:10px 0;font-weight:500;white-space:nowrap}
@@ -165,8 +165,7 @@ html[data-lang=en] #view-home h2{letter-spacing:-.055em;line-height:1.06}
 .closing p{max-width:32em;margin-top:22px;font-size:clamp(17px,1.35vw,24px)}
 footer .wrap,.wrap-narrow,.wrap{max-width:calc(var(--frame) + 2 * var(--gutter));padding-inline:var(--gutter)}
 .foot-bottom{padding:36px 0}
-.foot-brand{font-size:15px;font-weight:500;letter-spacing:-.02em}
-.foot-brand .brand-mark{width:34px}
+.foot-brand{gap:16px;font-size:13px;color:var(--muted)}
 
 /* Player and workstation enquiry */
 html:has(dialog[open]){overflow:hidden}
@@ -226,7 +225,6 @@ dialog[open]{animation:enter .3s var(--ease)}
   #nav-links{gap:23px}
   .nav-actions{gap:18px}
   .nav-inner{gap:12px}
-  .brand{font-size:23px}
   .cover-copy,.cover-floor{width:89%}
   .cover-copy p{max-width:39vw}
   .wide-break{display:none}
@@ -305,7 +303,7 @@ dialog[open]{animation:enter .3s var(--ease)}
 }
 @media(max-width:640px){
   :root{--nav-h:66px;--gutter:clamp(20px,5.6vw,32px)}
-  .brand{font-size:20px;gap:6px;letter-spacing:-1px}
+  .brand .brand-logo{width:clamp(90px,26vw,108px)}
   .scrolled .nav-inner{height:var(--nav-h)}
   .nav-actions{gap:14px}
   .nav-cta{padding:0 14px;font-size:13px;min-height:35px;gap:6px}
@@ -358,7 +356,6 @@ dialog[open]{animation:enter .3s var(--ease)}
 }
 @media(max-width:375px){
   .nav-actions{gap:9px}
-  .brand{font-size:18px}
   .nav-cta{padding-inline:10px;font-size:12px}
   .cover-actions,.closing-actions{column-gap:12px}
   .cover-actions .action,.closing-actions .action{padding-inline:12px}
@@ -408,7 +405,6 @@ dialog[open]{animation:enter .3s var(--ease)}
   .job p{max-width:32em}
 }
 @media(max-width:360px){
-  .brand{font-size:17px}
   .wide-break{display:none}
   .cover-copy p[data-zh]{text-wrap:pretty}
   .kv b{font-size:16px}
