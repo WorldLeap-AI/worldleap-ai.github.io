@@ -823,11 +823,12 @@ html[lang=zh] .lead-intro p{font-size:clamp(17px,1.4vw,23px);line-height:1.65;ma
 #models,#local-probes,#instruction-views,#speeds{scroll-margin-top:96px}
 .hed h1 span{color:#2356a3}
 .hero-idea{letter-spacing:0}
-.research-stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:37px;gap:20px;border-block:1px solid var(--rule);padding:25px 0}
+#rollouts .research-stats{grid-template-columns:1.24fr 1fr 1fr 1fr}
+.research-stats{display:grid;margin-top:37px;gap:20px;border-block:1px solid var(--rule);padding:25px 0}
 .research-stats>div{display:grid;gap:10px;align-content:start}
-.research-stats strong{font:500 clamp(35px,4vw,56px)/1.06 var(--sans);letter-spacing:-.045em;color:var(--blue)}
+.research-stats strong{font:500 clamp(34px,3.8vw,52px)/1.06 var(--sans);letter-spacing:-.045em;color:var(--blue)}
 .research-stats strong small{font-size:.54em}
-.research-stats>div:nth-child(2) strong,.budget>div:first-child b{white-space:nowrap}
+.research-stats strong,.budget>div:first-child b{white-space:nowrap}
 .research-stats>div>span{color:var(--mute);font-size:16px;line-height:1.42}
 #instruction-views,.demo-facts{margin-block:40px}
 .if-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -899,9 +900,10 @@ html[lang=zh] .rs-models>div{line-height:1.72}
  html[lang=zh] .rs-models>div>div:nth-child(2):before{content:'训练规模'}
  html[lang=zh] .rs-models>div>div:nth-child(3):before{content:'通用图文'}
  html[lang=zh] .rs-models>div>div:nth-child(4):before{content:'指令评测'}
- .research-stats{grid-template-columns:.72fr 1fr 1.1fr;gap:9px;padding:17px 0;margin-top:26px}
+ #rollouts .research-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding-block:20px;margin-top:26px}
  .research-stats>div{gap:6px}
- .research-stats strong{font-size:clamp(18px,4.85vw,30px)}
+ #rollouts .research-stats>div:nth-child(-n+2){border-top:0;padding-top:0}
+ #rollouts .research-stats strong{font-size:clamp(20px,5.9vw,34px)}
  .research-stats>div>span{font-size:12px}
  .if-trio{gap:6px}.if-trio strong{font-size:13px;min-height:2.7em;margin-bottom:5px}
  html[lang=zh] .if-trio strong{min-height:1.35em}
@@ -920,8 +922,6 @@ html[lang=zh] .rs-models>div{line-height:1.72}
 @media(max-width:680px){
  #models .rulehead,#local-probes .rulehead,#instruction-views .rulehead{align-items:flex-start;flex-direction:column;gap:8px;padding-bottom:16px}
  #models .rulehead h3,#local-probes .rulehead h3,#instruction-views .rulehead h3{max-width:none}
- .research-stats>div:nth-child(2) strong{font-size:clamp(15px,4.7vw,20px)}
- .research-stats div:last-child strong span[lang=en]{font-size:clamp(15px,4.4vw,23px);white-space:nowrap}
 }
 .if-trio video{background:#e9edef}
 #if-play:focus-visible,.pr-row a:focus-visible{outline-color:var(--blue)}
@@ -1054,11 +1054,12 @@ html[data-wl-jump]{scroll-behavior:auto}
  <h2><span lang="en">Instruction following</span><span lang="zh">指令跟随</span></h2>
  <p><span lang="en">For policy pretraining, we used robot and handheld manipulation demonstrations paired with task instructions. We added <b>zero general-purpose image–text or visual question-answering examples</b> at this stage. To test instruction following, we kept the scene fixed and changed the requested arm or target.</span><span lang="zh">策略预训练使用带任务指令的机器人和手持夹具操作示范。这个阶段<b>额外混入的通用图文和视觉问答样本为 0</b>。我们固定桌面场景，改变指令中指定的手臂或目标物，观察双臂的动作如何随指令变化。</span></p></div>
  <div class="wide research-stats">
-  <div><strong>0</strong><span><span lang="en">Added general VL examples in policy pretraining</span><span lang="zh">策略预训练额外通用图文样本</span></span></div>
   <div><strong><span lang="en">~17,000 <small>h</small></span><span lang="zh">约 1.7 万<small>小时</small></span></strong><span><span lang="en">Bimanual manipulation data</span><span lang="zh">双臂操作数据规模</span></span></div>
-  <div><strong><span lang="en">1.26 million</span><span lang="zh">约 126 万</span></strong><span><span lang="en">Demonstration segments</span><span lang="zh">示范片段</span></span></div>
+  <div><strong>0</strong><span><span lang="en">General VL examples added during policy pretraining</span><span lang="zh">策略预训练额外通用图文样本</span></span></div>
+  <div><strong><span lang="en">~1.06B</span><span lang="zh">约 1.06B</span></strong><span><span lang="en">Parameters updated during training</span><span lang="zh">训练中更新的参数量</span></span></div>
+  <div><strong><span lang="en">~5.5B</span><span lang="zh">约 5.5B</span></strong><span><span lang="en">Total model parameters</span><span lang="zh">模型总参数量</span></span></div>
  </div>
- <div class="copy"><p class="foot"><span lang="en">The zero count applies to additional general-purpose vision-language examples during policy pretraining. We started with pretrained DINOv3 and Qwen3-VL weights. We updated the visual backbone and kept Qwen3-VL frozen. The latter reads the current instruction and the most recent main view. We exclude the upstream training of both encoders. <a href="#models">Compare the training recipes</a>.</span><span lang="zh">上述 0 条只统计策略预训练时额外加入的通用图文和视觉问答样本。我们沿用预训练的 DINOv3 和 Qwen3-VL 权重，继续更新视觉主干，冻结负责读取当前指令和最新主视图的 Qwen3-VL。上游基础模型的训练数据另计。<a href="#models">查看五款模型的训练数据对照</a>。</span></p>
+ <div class="copy"><p class="foot"><span lang="en">The zero count refers to general-purpose image–text and visual question-answering examples added during policy pretraining. It excludes the upstream training data for DINOv3 and Qwen3-VL. <a href="#models">Compare training data across models</a>.</span><span lang="zh">这里的 0 仅统计策略预训练时额外加入的通用图文和视觉问答样本，不含 DINOv3 和 Qwen3-VL 的上游预训练数据。<a href="#models">查看五款模型的训练数据对照</a>。</span></p>
  <p><span lang="en">We reset the same simulated tabletop three times. With the 41,361-step checkpoint before YAM-300 adaptation, the robot approached the requested block on each side. Neither block left the table. A third request to hold still produced less motion but did not stop both arms.</span><span lang="zh">我们把同一张仿真桌面复位三次，使用尚未做 YAM-300 专项适配的 41,361 步权重。要求右手拿右块、左手拿左块时，双手分别靠近了指定目标。两次都没有把木块抬起来。第三次要求保持静止，两臂仍有移动。</span></p></div>
  <figure class="wide" id="instruction-views">
   <div class="rulehead"><h3><span lang="en">Three requests, one starting scene</span><span lang="zh">同一初始场景，三种指令</span></h3><span class="mono"><span lang="en">Simulation · Seed 0</span><span lang="zh">闭环仿真 · 种子 0</span></span></div>
@@ -1321,7 +1322,7 @@ html[data-wl-jump]{scroll-behavior:auto}
  <div class="copy">
  <p><span lang="en">From the end of FLORA to the end of Mid30, position RMSE fell from 78.45 to 60.51 mm under the same validation protocol. The last point, 55.78 mm, uses additional instruction context.</span><span lang="zh">在同一验证口径下，从 FLORA 末期到 Mid30 末期，位置 RMSE 从 78.45 毫米降到 60.51 毫米。最后的 55.78 毫米用到了额外的指令上下文。</span></p>
  <h3 class="subhead"><span lang="en">Trainable and frozen parameters</span><span lang="zh">可训练参数与冻结参数</span></h3>
- <p><span lang="en">The policy updates about <b>1.06 billion parameters</b>, including the visual backbone. The frozen language and vision encoder adds 4.44 billion parameters to the system. Freezing it keeps its gradients out of policy training, while its forward pass still contributes to inference cost.</span><span lang="zh">策略训练更新约 <b>10.6 亿个参数</b>，包含视觉主干。系统还使用约 44.4 亿参数的冻结图文编码器。冻结它可以省去这部分梯度更新，推理时仍要计算它的输出。</span></p>
+ <p><span lang="en">Leap-0.5 has about <b>5.5 billion parameters</b>. Policy training updates about <b>1.06 billion</b> of them (19.3%), including the visual backbone. The frozen vision-language encoder still runs at inference time.</span><span lang="zh">Leap-0.5 共有约 <b>55 亿个参数</b>。策略训练更新其中约 <b>10.6 亿个</b>，占 19.3%，包括视觉主干。冻结的图文编码器在推理时仍参与计算。</span></p>
  <details class="lab-more"><summary><span lang="en">Observation draws and compute accounting</span><span lang="zh">观测抽样次数与算力口径</span></summary>
  <p><span lang="en">The 41,361-step checkpoint inherited 18,000 earlier updates. Based on global batch sizes, its training path accounts for 18,000 × 49,152 + 41,361 × 8,192 = <b>1,223,565,312 observation draws</b>, including repeats. This excludes discarded branches and upstream foundation model training.</span><span lang="zh">41,361 步权重继承了此前 18,000 步的训练。按各阶段全局批量折算，主训练路径共 18,000 × 49,152 + 41,361 × 8,192，约 <b>12.24 亿次观测抽样</b>，含重复抽样。未计入其他训练分支、重跑或上游基础模型的训练。</span></p>
  <p><span lang="en">In a measured 6,894-update Mid30 interval, 128 H200 GPUs processed 56,475,648 observations in 96,200 seconds. That is about 60.6 H200 GPU-hours per million observation draws for this interval. We exclude evaluation and checkpoint writes. Total training cost and cost per successful deployment remain unmeasured.</span><span lang="zh">Mid30 连续 6,894 步中，128 张 H200 用约 96,200 秒处理 56,475,648 次观测。折算下来，这一段每百万次观测约消耗 60.6 个 H200 卡时，不含验证与存档。完整训练费用和部署后每次成功操作的成本仍待核算。</span></p></details></div>
