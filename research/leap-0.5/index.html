@@ -1015,8 +1015,8 @@ html[data-wl-jump]{scroll-behavior:auto}
  <nav class="feature-index" aria-label="Leap-0.5">
   <a href="#rollouts">
    <strong><span lang="zh">指令跟随</span><span lang="en">Instruction following</span></strong>
-   <span lang="zh">操作数据规模约 1.7 万小时。策略预训练额外混入的通用图文和视觉问答样本为 0。</span>
-   <span lang="en">About 17,000 hours of manipulation data. Policy pretraining added zero general-purpose vision-language examples.</span>
+   <span lang="zh">双臂操作数据规模约 1.7 万小时。策略预训练额外混入的通用图文和视觉问答样本为 0。</span>
+   <span lang="en">About 17,000 hours of bimanual manipulation data. Policy pretraining added zero general-purpose vision-language examples.</span>
   </a>
   <a href="#policy">
    <strong><span lang="zh">动态感知</span><span lang="en">Dynamic perception</span></strong>
@@ -1055,7 +1055,7 @@ html[data-wl-jump]{scroll-behavior:auto}
  <p><span lang="en">For policy pretraining, we used robot and handheld manipulation demonstrations paired with task instructions. We added <b>zero general-purpose image–text or visual question-answering examples</b> at this stage. To test instruction following, we kept the scene fixed and changed the requested arm or target.</span><span lang="zh">策略预训练使用带任务指令的机器人和手持夹具操作示范。这个阶段<b>额外混入的通用图文和视觉问答样本为 0</b>。我们固定桌面场景，改变指令中指定的手臂或目标物，观察双臂的动作如何随指令变化。</span></p></div>
  <div class="wide research-stats">
   <div><strong>0</strong><span><span lang="en">Added general VL examples in policy pretraining</span><span lang="zh">策略预训练额外通用图文样本</span></span></div>
-  <div><strong><span lang="en">~17,000 <small>h</small></span><span lang="zh">约 1.7 万<small>小时</small></span></strong><span><span lang="en">Manipulation data</span><span lang="zh">操作数据规模</span></span></div>
+  <div><strong><span lang="en">~17,000 <small>h</small></span><span lang="zh">约 1.7 万<small>小时</small></span></strong><span><span lang="en">Bimanual manipulation data</span><span lang="zh">双臂操作数据规模</span></span></div>
   <div><strong><span lang="en">1.26 million</span><span lang="zh">约 126 万</span></strong><span><span lang="en">Demonstration segments</span><span lang="zh">示范片段</span></span></div>
  </div>
  <div class="copy"><p class="foot"><span lang="en">The zero count applies to additional general-purpose vision-language examples during policy pretraining. We started with pretrained DINOv3 and Qwen3-VL weights. We updated the visual backbone and kept Qwen3-VL frozen. The latter reads the current instruction and the most recent main view. We exclude the upstream training of both encoders. <a href="#models">Compare the training recipes</a>.</span><span lang="zh">上述 0 条只统计策略预训练时额外加入的通用图文和视觉问答样本。我们沿用预训练的 DINOv3 和 Qwen3-VL 权重，继续更新视觉主干，冻结负责读取当前指令和最新主视图的 Qwen3-VL。上游基础模型的训练数据另计。<a href="#models">查看五款模型的训练数据对照</a>。</span></p>
@@ -1305,7 +1305,7 @@ html[data-wl-jump]{scroll-behavior:auto}
  <h2><span lang="en">Pretraining and compute costs</span><span lang="zh">预训练与计算成本</span></h2>
  <p><span lang="en">If three cameras record one second of movement, we count one second. We sample by usable duration, so splitting a long recording into many clips does not give it extra weight. Repeated sampling during training is counted separately.</span><span lang="zh">三台相机同时拍了一秒，数据量只记一秒。我们按有效时长抽样，同一段动作切成更多短片也不会因此占据更高权重。训练中同一时刻可能被反复抽到，另计抽样次数。</span></p>
 <div class="budget">
- <div><span><span lang="en">Manipulation data</span><span lang="zh">操作数据规模</span></span><b><span lang="en">~17,000 <small>hours</small></span><span lang="zh">约 1.7 万<small>小时</small></span></b></div>
+ <div><span><span lang="en">Bimanual manipulation data</span><span lang="zh">双臂操作数据规模</span></span><b><span lang="en">~17,000 <small>hours</small></span><span lang="zh">约 1.7 万<small>小时</small></span></b></div>
  <div><span><span lang="en">Mid30 throughput · 128 × H200</span><span lang="zh">Mid30 吞吐量 · 128 × H200</span></span><b>587 <small><span lang="en">observations/s</span><span lang="zh">观测 / 秒</span></small></b></div>
  <div><span lang="en">Throughput is the cluster average over 6,894 consecutive Mid30 training steps, excluding validation and checkpoint writes.</span><span lang="zh">吞吐量取 Mid30 阶段连续 6,894 步的全机群均值，不含验证与存档。</span></div>
 </div>
@@ -1329,7 +1329,7 @@ html[data-wl-jump]{scroll-behavior:auto}
  <div class="rulehead"><h3><span lang="en">Training data across policies</span><span lang="zh">不同策略的训练数据对比</span></h3><span class="mono"><span lang="en">Training disclosures</span><span lang="zh">训练口径与出处</span></span></div>
  <div class="rs-models">
   <div class="rs-head"><b><span lang="en">Model</span><span lang="zh">模型</span></b><b><span lang="en">Reported scale</span><span lang="zh">公开或实测规模</span></b><b><span lang="en">General VL mix</span><span lang="zh">通用图文混训</span></b><b><span lang="en">How instructions were tested</span><span lang="zh">指令相关证据</span></b></div>
-  <div><b>Leap-0.5</b><div><span lang="en">About 17,000 hours of manipulation data</span><span lang="zh">约 1.7 万小时操作数据</span></div><div><span lang="en">0 added examples during policy pretraining</span><span lang="zh">策略预训练额外混入 0 条</span></div><div><span lang="en">Our four-scene probe tests arm choice. Closed-loop tests also track reach and lift.</span><span lang="zh">四场景离线探针检查选臂。闭环另看接近目标和抬起。</span></div></div>
+  <div><b>Leap-0.5</b><div><span lang="en">About 17,000 hours of bimanual manipulation data</span><span lang="zh">双臂操作数据规模约 1.7 万小时</span></div><div><span lang="en">0 added examples during policy pretraining</span><span lang="zh">策略预训练额外混入 0 条</span></div><div><span lang="en">Our four-scene probe tests arm choice. Closed-loop tests also track reach and lift.</span><span lang="zh">四场景离线探针检查选臂。闭环另看接近目标和抬起。</span></div></div>
   <div><b><a href="https://ora-omni.github.io/#data" target="_blank" rel="noopener">Ora ↗</a></b><div><span lang="en">About 13,000 hours of robot experience, 808,000 training documents</span><span lang="zh">约 1.3 万小时机器人经验，80.8 万份训练文档</span></div><div><span lang="en">General VL data in mid-training</span><span lang="zh">中训混入通用图文</span></div><div><span lang="en">Amazon FAR shows the robot responding to changes of instruction within an episode.</span><span lang="zh">Amazon FAR 展示了同一回合中途改令的响应。</span></div></div>
   <div><b><a href="https://arxiv.org/html/2504.16054v1#S4.SS3" target="_blank" rel="noopener">π0.5 ↗</a></b><div><span lang="en">280,000 pretraining updates and 80,000 post-training updates</span><span lang="zh">预训练 28 万步，后训练 8 万步</span></div><div><span lang="en">Web images, captions, questions and object localization</span><span lang="zh">网页图文、问答与目标定位</span></div><div><span lang="en">High-level requests in unfamiliar homes, scored by task progress.</span><span lang="zh">在未见住宅中接受高层指令，按任务进度评分。</span></div></div>
   <div><b><a href="https://arxiv.org/html/2607.15330v2#S2.SS2" target="_blank" rel="noopener">XR1 ↗</a></b><div><span lang="en">Over 100,000 hours of UMI trajectories, then over 10,000 hours of cross-embodiment data</span><span lang="zh">预训练超 10 万小时 UMI，后训练超 1 万小时跨本体数据</span></div><div><span lang="en">VL and UMI sampled 1 to 9 in pretraining</span><span lang="zh">预训练中通用图文与 UMI 采样比为 1∶9</span></div><div><span lang="en">After adaptation, the policy executes familiar tasks with new objects and in new scenes.</span><span lang="zh">适配后测试新物体、新环境中的已学任务。</span></div></div>
